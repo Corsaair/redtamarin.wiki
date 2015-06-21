@@ -14,8 +14,7 @@ Here some templates to help you either contribute to the Redtamarin documentatio
 The Different Player Version
 ----------------------------
 
-The asdoc tag `@playerversion` is extremely important.
-
+The asdoc tag `@playerversion` is extremely important, it's what will allow you to communicate where your code can run.
 
 | code  | version | example        |
 |-------|---------|----------------|
@@ -27,6 +26,35 @@ The asdoc tag `@playerversion` is extremely important.
 | MAC   | +       | Macintosh only |
 | NIX   | +       | Linux only     |
 
+Basic code meant to run almost everywhere
+```as3
+/**
+ * @langversion 3.0
+ * @playerversion Flash 9
+ */
+```
+Yes, `Flash Player 9` is our bare minimum, it should also work with AIR and with Redtamarin.
+But be careful, when it come to documenting the Flash API, even if tagged `@playerversion Flash 9`,
+the code could not be available or running in Redtamarin.
+
+```as3
+/**
+ * @langversion 3.0
+ * @playerversion AIR 1.0
+ */
+```
+The minimum for AIR specific code, in general the version indicate when the feature got introduced.
+Same warning as before, the code could not be compatible with Redtamarin at all.
+The HTML will show a specific AIR icon for such documentation.
+
+```as3
+/**
+ * @langversion 3.0
+ * @playerversion AVM 0.4
+ */
+```
+Specific code available to Redtamarin and not available to the Flash player or AIR.
+The HTML will show a specific Redtamarin icon for such documentation.
 
 The Strict Minimum
 ------------------
