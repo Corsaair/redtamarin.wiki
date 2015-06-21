@@ -20,6 +20,18 @@ Special Characters
 Standard Tags
 -------------
 
+#### @copy _reference_
+Copies an ASDoc comment from the referenced location.
+```as3
+/**
+ * @copy #stop
+ */
+public function terminate():void
+{
+    //...
+}
+```
+
 | tag               | description | example |
 |-------------------|-------------|---------|
 | @copy _reference_ | Copies an ASDoc comment from the referenced location. | `@copy #stop` |
