@@ -63,7 +63,7 @@ test
 #### @return _description_
 test
 
-#### @see _reference_
+#### @see _reference_ _[text]_
 test
 
 #### @since _text_
