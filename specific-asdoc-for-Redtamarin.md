@@ -76,7 +76,7 @@ The functionality is available since Flash Player 11 and since AIR 3.0
  * @playerversion POSIX +
  */
 ```
-Available only for Redtamarin Linux and Macintosh, in a general a POSIX feature that Windows does not have.
+Available only for Redtamarin Linux and Macintosh, in general a POSIX feature that Windows does not have.
 
 ```as3
 /**
@@ -105,6 +105,7 @@ Available only for Redtamarin Macintosh.
 ```
 Available only for Redtamarin Linux.
 
+
 The Strict Minimum
 ------------------
 
@@ -117,3 +118,54 @@ The Strict Minimum
  */
 ```
 
+If you want to contribute documentation to Redtamarin, that's the minimum we ask
+  - one line description of what it does
+  - always use the tag `@langversion 3.0`
+  - use at least one tag `@playerversion`
+
+Now depending on where you want to contribute documentation we may ask for more.
+
+
+The Strict Minimum for the C Library
+------------------------------------
+
+```as3
+/**
+ * One line description of the functionality.
+ * 
+ * <p>
+ * Detailed paragraph of what it does.
+ * </p>
+ * 
+ * @example Usage
+ * <listing>
+ * // few line of examples
+ * 
+ * // with inline comments
+ * 
+ * </listing>
+ * 
+ * @param name description
+ * @param name description
+ * @return description
+ * 
+ * @throws C.errno.CError EAGAIN description
+ * @throws C.errno.CError EBADF description
+ * @throws C.errno.CError EINVAL description
+ * 
+ * @langversion 3.0
+ * @playerversion AVM 0.4
+ * 
+ * @see http://pubs.opengroup.org/onlinepubs/9699919799/functions/NAME.html
+ * @see NON STANDARD EXTENSION
+ */
+```
+
+For the C libraries we ask a bit more
+  - at least one paragraph to give more details and context
+  - at least one usage example
+  - all parameters need to be documented
+  - return value need to be documented
+  - all throw errors have to be documented
+  - at least one link towards a C or C++ reference documentation
+  - if the function is not standard mark it with `@see NON STANDARD EXTENSION`
