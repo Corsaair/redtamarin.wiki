@@ -21,6 +21,7 @@ Standard Tags
 -------------
 
 | tag               | description | example |
+|-------------------|-------------|---------|
 | @copy _reference_ | Copies an ASDoc comment from the referenced location. | `@copy #stop` |
 | @default _value_  | | |
 | @eventType _package.class.CONSTANT_ | | |
