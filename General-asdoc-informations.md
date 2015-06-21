@@ -6,4 +6,4 @@ Special Characters
 | char | asdoc | comment |
 |------|-------|---------|
 | <    | &lt;  |         |
-| &    | &#38; | do not use &amp; |
+| &    | \&#38; | do not use \&amp; |
