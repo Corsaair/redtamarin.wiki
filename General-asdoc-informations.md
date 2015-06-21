@@ -32,20 +32,42 @@ public function terminate():void
 }
 ```
 
-| tag               | description | example |
-|-------------------|-------------|---------|
-| @copy _reference_ | Copies an ASDoc comment from the referenced location. | `@copy #stop` |
-| @default _value_  | | |
-| @eventType _package.class.CONSTANT_ | | |
-| @eventType _String_ | | |
-| @example _exampleText_ | | |
-| @exampleText _string_ | | |
-| @includeExample _textFile_ | | |
-| @inheritDoc | | |
-| @internal _text_ | | |
-| @param _name_ _description_ | | |
-| @private | | |
-| @return _description_ | | |
-| @see _reference_ | | |
-| @since _text_ | | |
-| @throws _package.class.className_  _description_ | | |
+
+#### @default _value_
+test
+
+#### @eventType _package.class.CONSTANT_<br />@eventType _String_
+test
+
+#### @example _exampleText_
+test
+
+#### @exampleText _string_
+test
+
+#### @includeExample _textFile_
+test
+
+#### @inheritDoc
+test
+
+#### @internal _text_
+test
+
+#### @param _name_ _description_
+test
+
+#### @private
+test
+
+#### @return _description_
+test
+
+#### @see _reference_
+test
+
+#### @since _text_
+test
+
+#### @throws _package.class.className_  _description_
+test
