@@ -14,6 +14,9 @@ Here some templates to help you either contribute to the Redtamarin documentatio
 The Different Player Version
 ----------------------------
 
+The asdoc tag `@playerversion` is extremely important.
+
+
 | code  | version | example        |
 |-------|---------|----------------|
 | Flash | 9       | Flash Player 9 |
