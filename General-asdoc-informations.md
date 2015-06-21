@@ -11,8 +11,8 @@ Special Characters
 | *    | \&#42;    |                   |
 | ?    | \&#x2014; | Em dash           |
 | ™    | \&#x99;   | Trademark symbol  |
-|      | \&#xA0;   | Nonbreaking space |
+| &#xA0;    | \&#xA0;   | Nonbreaking space |
 | ®    | \&#xAE;   | Registered trademark symbol |
-| &#xB0; | \&#xB0; | Degree symbol     |
+| °    | \&#xB0;   | Degree symbol     |
 | @    | \&#64;    |                   |
 
