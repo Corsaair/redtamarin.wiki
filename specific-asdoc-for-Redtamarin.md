@@ -45,7 +45,7 @@ the code could not be available or running in Redtamarin.
  */
 ```
 The minimum for AIR specific code, in general the version indicate when the feature got introduced.
-Same warning as before, the code could not be compatible with Redtamarin at all.
+Same warning as before, the code could not be compatible with Redtamarin at all.  
 The HTML will show a specific AIR icon for such documentation.
 
 #### Redtamarin only 
@@ -55,7 +55,7 @@ The HTML will show a specific AIR icon for such documentation.
  * @playerversion AVM 0.4
  */
 ```
-Specific code available to Redtamarin and not available to the Flash player or AIR.
+Specific code available to Redtamarin and not available to the Flash player or AIR.  
 The HTML will show a specific Redtamarin icon for such documentation.
 
 The Strict Minimum
