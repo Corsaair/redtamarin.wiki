@@ -37,6 +37,7 @@ Yes, `Flash Player 9` is our bare minimum, it should also work with AIR and with
 But be careful, when it come to documenting the Flash API, even if tagged `@playerversion Flash 9`,
 the code could not be available or running in Redtamarin.
 
+
 ```as3
 /**
  * @langversion 3.0
@@ -46,6 +47,7 @@ the code could not be available or running in Redtamarin.
 The minimum for AIR specific code, in general the version indicate when the feature got introduced.
 Same warning as before, the code could not be compatible with Redtamarin at all.
 The HTML will show a specific AIR icon for such documentation.
+
 
 ```as3
 /**
