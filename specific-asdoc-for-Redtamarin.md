@@ -58,6 +58,53 @@ The HTML will show a specific AIR icon for such documentation.
 Specific code available to Redtamarin and not available to the Flash player or AIR.  
 The HTML will show a specific Redtamarin icon for such documentation.
 
+#### Mixed runtimes
+```as3
+/**
+ * @langversion 3.0
+ * @playerversion Flash 11
+ * @playerversion AIR 3.0
+ */
+```
+The functionality is available since Flash Player 11 and since AIR 3.0
+
+### Mixed platforms
+```as3
+/**
+ * @langversion 3.0
+ * @playerversion AVM 0.4
+ * @playerversion POSIX +
+ */
+```
+Available only for Redtamarin Linux and Macintosh, in a general a POSIX feature that Windows does not have.
+
+```as3
+/**
+ * @langversion 3.0
+ * @playerversion AVM 0.4
+ * @playerversion WIN +
+ */
+```
+Available only for Redtamarin Windows.
+
+```as3
+/**
+ * @langversion 3.0
+ * @playerversion AVM 0.4
+ * @playerversion MAC +
+ */
+```
+Available only for Redtamarin Macintosh.
+
+```as3
+/**
+ * @langversion 3.0
+ * @playerversion AVM 0.4
+ * @playerversion NIX +
+ */
+```
+Available only for Redtamarin Linux.
+
 The Strict Minimum
 ------------------
 
