@@ -66,6 +66,13 @@ test
 #### @see _reference_ _[text]_
 test
 
+| tag usage                  | description     |
+|----------------------------|-----------------|
+| `@see http://www.google.com` | external web site |
+| `@see http://www.google.com Visit Google` | external web site with text dexcription |
+| `@see https://www.google.com` | HTTPS link will not work |
+
+
 #### @since _text_
 test
 
