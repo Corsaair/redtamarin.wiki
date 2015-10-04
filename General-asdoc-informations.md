@@ -68,7 +68,6 @@ test
 
 | tag usage                  | description                |
 |----------------------------|----------------------------|
-| &#xA0;&#xA0;&#xA0;&#xA0;&#xA0;&#xA0;&#xA0;&#xA0;&#xA0;&#xA0;&#xA0;&#xA0;&#xA0;&#xA0;&#xA0;&#xA0; | &#xA0;&#xA0;&#xA0;&#xA0;&#xA0;&#xA0;&#xA0;&#xA0;&#xA0;&#xA0;&#xA0;&#xA0;&#xA0;&#xA0;&#xA0;&#xA0; |
 | `@see "some text"` | text string |
 | `@see http://www.google.com` | external web site |
 | `@see http://www.google.com Visit Google` | external web site with text description |
