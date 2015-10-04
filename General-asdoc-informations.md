@@ -70,17 +70,20 @@ test
 |----------------------------|----------------------------|
 | `@see "some text"` | text string |
 | `@see http://www.google.com` | external web site |
-| `@see http://www.google.com Visit Google` | external web site with text dexcription |
+| `@see http://www.google.com Visit Google` | external web site with text description |
 | ~~`@see https://www.google.com`~~ | HTTPS link will not work |
 | `@see page.html` | local HTML page |
 | `@see SomeClass` | class in same package |
 | `@see flash.display.TextField` | class in different package |
+| `@see flash.display.TextField TextField` | class in different package with text description |
 | `@see String` | top level class |
 | `@see String#charCodeAt()` | method in top level class |
+| `@see String#charCodeAt() String.charCodeAt()` | method in top level class with text description |
 | `@see #someMethod()` | method in same class of see tag |
 | `@see flash.util.#clearInterval()` | package level function |
 | `@see flash.ui.ContextMenu#customItems` | property in class in different package |
 | `@see C.stdio#EOF` | package level constant |
+| `@see C.stdio#EOF EOF` | package level constant with text description |
 
 
 #### @since _text_
