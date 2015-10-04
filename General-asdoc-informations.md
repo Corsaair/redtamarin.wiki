@@ -70,7 +70,7 @@ test
 |----------------------------|-----------------|
 | `@see "some text"` | text string |
 | `@see http://www.google.com` | external web site |
-| `@see http://www.google.com Visit Google` | external web site with text dexcription |
+| `@see http://www.google.com Visit&#xA0;Google` | external web site with text dexcription |
 | ~~`@see https://www.google.com`~~ | HTTPS link will not work |
 | `@see page.html` | local HTML page |
 | `@see SomeClass` | class in same package |
