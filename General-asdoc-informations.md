@@ -66,8 +66,9 @@ test
 #### @see _reference_ _[text]_
 test
 
-| tag usage &#xA0;&#xA0;&#xA0;&#xA0;&#xA0;&#xA0;&#xA0;&#xA0;                 | description &#xA0;&#xA0;&#xA0;&#xA0;&#xA0;&#xA0;&#xA0;&#xA0;               |
+| tag usage                  | description                |
 |----------------------------|----------------------------|
+| &#xA0;&#xA0;&#xA0;&#xA0;&#xA0;&#xA0;&#xA0;&#xA0; | &#xA0;&#xA0;&#xA0;&#xA0;&#xA0;&#xA0;&#xA0;&#xA0; |
 | `@see "some text"` | text string |
 | `@see http://www.google.com` | external web site |
 | `@see http://www.google.com Visit Google` | external web site with text description |
