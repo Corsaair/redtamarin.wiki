@@ -63,7 +63,9 @@ Adobe keep developing and releasing a AIR SDK which contains the ActionScript Co
 Compiling with Java
 -------------------
 
-### with ASC
+You can reuse any `asc.jar` from any SDK, they should work by default.
+
+But depending on which SDK you use the ASC may have slightly different options and/or capabilities.
 
 The ActionScript Compiler can be invoked in different ways
 
@@ -78,3 +80,6 @@ Here some examples:
 `$ java -jar asc.jar -abcfuture -builtin -apiversioning -import builtin.abc shell_toplevel.as Domain.as ByteArray.as ...`
 
 `$ java -ea -DAS3 -DAVMPLUS -classpath asc.jar macromedia.asc.embedding.ScriptCompiler -abcfuture -builtin -apiversioning -import builtin.abc -out shell_toplevel shell_toplevel.as Domain.as ByteArray.as ...`
+
+Some functionalities can be only activated using the ASC 2.0, for example if you need to use fastmem op (see [Faster byte array operations with ASC2](http://www.adobe.com/devnet/air/articles/faster-byte-array-operations.html)).
+
