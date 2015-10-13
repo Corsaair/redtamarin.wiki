@@ -7,3 +7,9 @@ All ActionScript 3.0 source code documentation is done with **asdoc**.
 All the rest is done in **markdown**.
 
 Each time a binary release is produced the documentation is published on http://docs.redtamarin.com/
+
+Getting Started
+---------------
+
+[What is Redtamarin?](Redtamarin)
+The one page that explains it all.
