@@ -11,5 +11,5 @@ Each time a binary release is produced the documentation is published on http://
 Getting Started
 ---------------
 
-[What is Redtamarin?](Redtamarin)
+[What is Redtamarin?](Redtamarin)  
 The one page that explains it all.
