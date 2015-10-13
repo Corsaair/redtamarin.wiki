@@ -217,7 +217,7 @@ Second solution is to compile against ABC libraries but then compile your final 
 
 Here you can see a SWF file as a container of multiple ABC.
 
-see [How to organise a Redtamarin project]().
+see [How to organise a Redtamarin project](OrganiseRedtamarinProject).
 
 
 ### 6. ASC can not use SWC as libraries
