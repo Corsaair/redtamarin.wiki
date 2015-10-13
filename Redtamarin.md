@@ -112,7 +112,7 @@ for Windows, Mac OS X and Linux in 32-bit and 64-bit
 (Program, Runtime, OperatingSystem, etc.)
 * Redtamarin provides **implementations of the Flash and AIR API**  
 (ByteArray, Proxy, Workers, etc.)
-* Redtamarin produces shell executable: **redshell**
+* Redtamarin produces a runtime: **redshell**
 * Redshell can **execute ABC, AS and SWF files**
 * a SWF file is a container of **multiple ABC files**
 * you can merge the redshell with an ABC file  
