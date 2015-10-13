@@ -1,0 +1,92 @@
+What is Redtamarin?
+===================
+
+The one page that explains it all.
+
+Redtamarin is a project that span many outlets,
+is it a tool?, is it a new AS3 library?, is it a server-side technology?
+does it display things on the screen? what can I do with it? where can I use it?
+and many more questions...
+
+This page is here to answer everything in a simple manner.
+
+The Redtamarin project
+----------------------
+
+In 2006 Adobe open sourced the ActionScript Virtual Machine 2 (**AVM2**)
+under a project named [Tamarin](http://www-archive.mozilla.org/projects/tamarin/), that you can find now on Github under the name [avmplus](https://github.com/adobe-flash/avmplus).
+
+> The goal of the "Tamarin" project is to implement a high-performance, open source implementation of the ECMAScript 4th edition (ES4) language specification. The Tamarin virtual machine will be used by Mozilla within SpiderMonkey, the core JavaScript engine embedded in Firefox®, and other products based on Mozilla technology. The code will continue to be used by Adobe as part of the ActionScript™ Virtual Machine within Adobe® Flash® Player.
+
+> The Tamarin virtual machine currently implements the ECMAScript 3rd edition language standard that is the basis for JavaScript, Adobe ActionScript, and Microsoft Jscript, plus some of the new language features proposed in the ECMAScript 4th edition specification. By working on an open source implementation of ES4 with the community, Adobe and Mozilla hope to accelerate the adoption of a standard language for creating engaging Web applications. We hope the Tamarin project accelerates the ability of developers to create and deliver richer, more interactive experiences that work across multiple platforms.
+
+In 2008, I started the [redtamarin](https://code.google.com/p/redtamarin/) open source project based on the code base of Tamarin.
+
+But the goal was different, it was (and still is) about providing native implementations and other libraries to support the use of the ActionScript 3.0 language for command-line tools, shell scripts
+and server-side programming.
+
+Simply put, even if Tamarin/avmplus is about the implementation of a a Virtual Machine, Redtamarin focus is about reusing this VM to write programs and so provide the tools and libraries for the developers to be able to write those programs.
+
+The Similarities
+----------------
+
+The Tamarin project is the open source **AVM2**, this ActionScript Virtual Machine is used by runtimes such as the [Flash Player plugin](https://www.adobe.com/products/flashplayer.html) and [Adobe AIR](https://www.adobe.com/products/air.html).
+
+Redtamarin, same as Tamarin, is mainly C/C++ and ActionScript 3.0 source code, and produce another runtime: the Redtamarin shell or **redshell**.
+
+Those 3 runtimes share in common the use of **AVM2** as their main engine and the possibility to interpret and execute ActionScript 3.0 programs compiled as ActionScript ByteCode (**ABC**) or **SWF** (binary format that can contains many ABC and other assets).
+
+All those runtimes understand the built-ins ActionScript 3.0 classes like: `Boolean`, `String`, `Number`, `Date`, etc. as well as more advanced classes like `ByteArray`, `Dictionary`, `Proxy`, `Workers`, etc.
+
+All those runtimes depend on the same compilers to produce the **ABC** or **SWF**: the ActionScript Compiler (**ASC**), the MXML Compiler (**MXMLC**), the Component Compiler (**COMPC**) that you can find in the open source [Apache Flex](http://flex.apache.org/) project.
+
+
+The Differences
+---------------
+
+The **Flash Player** is a runtime meant to run as a plugin inside a web browser and use a specific set of native libraries that we can call the **Flash API**.
+
+The **Adobe AIR** runtime is meant to run out-of-browser as an independent runtime that can run under Windows, Mac OS X, Linux for the desktop and under iOS and Android for mobile. AIR stand for "Adobe Integrated Runtime", you can see as Flash but without the browser and also use a specific set of native libraries that we can call the **AIR API**.
+
+The Redtamarin runtime or **redshell** is meant to run only on the command-line without a GUI (Graphical User Interface). Redshell is very similar to AIR as an independent runtime it can run under Windows, Mac OS X and Linux, and because there is no GUI can integrate where the Flash Player and Adobe AIR can not run: system process, service, daemon, shell scripts, server-side, etc. It also uses a specific set of native libraries that we call the **Redtamarin API**.
+
+Those 3 runtimes reuse the same compiler tools but at different level.
+
+With Flash and AIR you use in general **MXMLC** to produce **SWF** files.
+
+And with **redshell** you use in general **ASC** to produce **ABC** files.
+
+In general, with redshell you do things at a lower level.
+
+The main differences will be about the API available to each runtimes:
+AIR can reuse all of the Flash API but Flash can not use the AIR API,
+redshell provide an API which can includes some compatibilities  (for convenience)
+with the Flash and/or AIR API (see **avmglue**) but the main goal of the Redtamarin API
+is to be a cross-platform lower-level API (see our [libraries](Libraries)).
+
+
+What are the Benefits?
+----------------------
+
+Redtamarin allow you to reuse your ActionScript 3.0 knowledge and source code to produce programs that works in environments where Flash and AIR could not run.
+
+Even if your focus is mainly to build SWF file for the web and/or AIR applications for the desktop and/or mobile, you will probably need a 3rd component: a server.
+
+The same logic that made you pick up Adobe AIR to produce mobile apps, eg. "We don't want to write 2x the same program, one for iOS and one for Android" can also be applied to the server-side or backend programming, **you simply want to reuse your code** not rewrite for another language.
+
+Another kind of logic is **to be fast**, you can write shell scripts in Bash but you would probably produce faster results by reusing a language you know well like ActionScript 3.0, everything from automation, to custom tools to use in production and even server-side dynamic pages can benefit from reusing AS3.
+
+
+What are the Non-Goals?
+-----------------------
+
+Redtamarin is not here to replace the Flash Player or Adobe AIR but to complete and/or accompany them.
+
+Our focus on the command-line is based on our will to be useful where we are used.
+
+When you run a shell script to automate some tasks on a server you will be more happy as a developer to be able to access POSIX functions than to be able to create and render an animated MovieClip.
+
+With Redtamarin we reuse the **AVM2**, we reuse **ActionScript 3.0** but we don't want to copy what already exists and works pretty well, eg. Flash and AIR.
+
+For all those reasons supporting graphics, GUI and/or any kind graphical rendering is out of question.
+
