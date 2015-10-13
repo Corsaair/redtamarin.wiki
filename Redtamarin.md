@@ -118,3 +118,59 @@ for Windows, Mac OS X and Linux in 32-bit and 64-bit
 * you can merge the redshell with an ABC file  
 to produce a **static binary**
 * the Redtamarin API allow you to **eval AS3 source code** at runtime
+
+
+What can you do with it?
+------------------------
+
+You can use redtamarin to run
+- command-line programs  
+  `$ redshell myprogram.abc`
+- static binaries  
+  `$ myprogram`
+- shell scripts  
+  `$ myscript`
+- server-side programs  
+  ```apache
+AddHandler cgi-script .abc
+Options +ExecCGI
+
+RewriteEngine On
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^ index.abc [QSA,L]
+  ```
+
+Those are the tip of iceberg examples, the command-line provide great power to a programmer
+but in general this power come with a price: complexity.
+
+Redtamarin will at the same time provide access to this complexity but also help make it less complex.
+
+For example, as a developer you may need to write a command-line tool, you may start by learning **C**, how to compile it with **gcc**, then learn **make**, and bit by bit write your program.
+
+But writing a C program for the command-line can be a whole other world, depending on the complexity of this program you will probably have to deal with pointers, learn to allocate and manipulate strings, make it work for Windows and Linux, etc.
+
+All these can be big "barrier to entry" and sometimes can lead you to give up because of the complexity.
+
+Redtamarin allow you to reuse something familiar like ActionScript 3.0 and reuse the **redshell** as runtime to run your program wether in 32-bit or 64-bit or in Windows, Mac OS X or Linux; in fact when you produce a `program.abc` it will work everywhere the runtime can run.
+
+Also depending on taste or convenience you may prefer to generate
+- a static binary  
+  one single independent executable  
+  easy to distribute on a particular system
+- a shell script  
+  no need to compile the AS3 you can directly run it  
+  you will need to install **as3shebang**
+- an ABC file  
+  you need the **redshell** to run it  
+  but it can easily be shared between different systems
+- a SWF file  
+  same you need the **redshell** to run it  
+  but it allow to reuse ABC libraries to build your program
+
+Where can you use it?
+---------------------
+
+By default Redtamarin supports Windows, Mac OS X and Linux in both 32-bit and 64-bit.
+
+Technically we can port Redtamarin to different architectures and operating systems like ARM, Sun Solaris, etc. we don't do it yet for lack of resources.
+
