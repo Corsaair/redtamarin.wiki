@@ -244,3 +244,43 @@ You will need to compile with the following
 
 But then, because the redshell runtime already embed the Redtamarin API
 you can then directly run your program with `$ redshell program.abc` (eg. redshell contains and initialise first `redtamarin.abc`).
+
+### 7. ASC can compile SWF but with limitations
+
+You do have the option `-swf classname,width,height[,fps] = emit a SWF file`
+but it will work only with the `*.as` files you are compiling, not with the ABC libraries you are importing.
+
+There is no options in ASC that allow you to take different ABC files
+and merge them together inside one SWF file.
+
+
+Redbean
+-------
+
+As part of the Redtamarin SDK we provide a build tool named **redbean**.
+
+This tool is here to polish all those rough edges and make compilation easier.
+
+Mainly you have
+```as3
+// Compiles ActionScript 3.0 source files with ASC
+public function compile( filepath:String, options:ASC = null, libraries:Array = null ):void
+
+// Creates a SWF file from ABC files.
+public function makeswf( compress:Boolean = false, abcfiles:Array = null ):ByteArray
+
+// Creates an executable projector.
+public function projector( name:String, debug:Boolean = false, target:OS = null, filepath:Array = null ):void
+
+// Runs files with the redshell runtimes.
+public function shell( filepath:String, debug:Boolean = false, options:Array = null, libraries:Array = null ):void
+
+// Generates include lines from a source path.
+public function generateIncludes( path:String, ignore:Array = null, extensions:Array = null ):Array
+```
+
+See [the redbean tool page](http://www.redtamarin.com/tools/redbean).
+
+
+
+
