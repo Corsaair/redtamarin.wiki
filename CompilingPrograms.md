@@ -63,9 +63,9 @@ Adobe keep developing and releasing a AIR SDK which contains the ActionScript Co
 Compiling with Java
 -------------------
 
-You can reuse any `asc.jar` from any SDK, they should work by default.
+You can reuse any `asc.jar` from any SDK, any should work by default.
 
-But depending on which SDK you use the ASC may have slightly different options and/or capabilities.
+But depending on which SDK you use the ASC may have slightly different options and/or capabilities (which would only matter if you do super duper advanced stuff).
 
 The ActionScript Compiler can be invoked in different ways
 
