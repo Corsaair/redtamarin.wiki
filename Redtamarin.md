@@ -90,3 +90,31 @@ With Redtamarin we reuse the **AVM2**, we reuse **ActionScript 3.0** but we don'
 
 For all those reasons supporting graphics, GUI and/or any kind graphical rendering is out of question.
 
+
+Clarifications of Stuff
+-----------------------
+
+Here a list of few quick facts and stuff about all that technology.
+
+* AVM2 is the **ActionScript Virtual Machine 2.0**
+* AVM2 is what interpret **ActionScript Bytecode** (ABC)  
+inside the Flash player, the AIR runtime and the Redtamarin shell.
+* you create ABC files by compiling **ActionScript 3.0** source code
+* **Tamarin** is the open source AVM2
+* Tamarin does not contain the sources  
+of the Flash or AIR API (no UI, no sound, no image, etc.)
+* **Redtamarin** is an open source project
+* Redtamarin **extends Tamarin** with native code (C++)  
+for Windows, Mac OS X and Linux in 32-bit and 64-bit
+* Redtamarin provides a **POSIX / C API**  
+(stdlib, stdio, unistd, socket, etc.)
+* Redtamarin provides **native classes**  
+(Program, Runtime, OperatingSystem, etc.)
+* Redtamarin provides **implementations of the Flash and AIR API**  
+(ByteArray, Proxy, Workers, etc.)
+* Redtamarin produces shell executable: **redshell**
+* Redshell can **execute ABC, AS and SWF files**
+* a SWF file is a container of **multiple ABC files**
+* you can merge the redshell with an ABC file  
+to produce a **static binary**
+* the Redtamarin API allow you to **eval AS3 source code** at runtime
