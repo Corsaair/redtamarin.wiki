@@ -174,3 +174,10 @@ By default Redtamarin supports Windows, Mac OS X and Linux in both 32-bit and 64
 
 Technically we can port Redtamarin to different architectures and operating systems like ARM, Sun Solaris, etc. we don't do it yet for lack of resources.
 
+When we say "Windows, Mac OS X and Linux" it means it will work as well on the client-side than the server-side as long as you plan to run it on the command-line.
+
+Yes, the command-line is our focus.
+
+At this point if you're still not sure see it like that:  
+if the Flash Player or Adobe AIR can do whatever you want to do then use those tools  
+but if the Flash Player or Adobe AIR can not run "there" Redtamarin is probably the right tool.
