@@ -180,4 +180,5 @@ Yes, the command-line is our focus.
 
 At this point if you're still not sure see it like that:  
 if the Flash Player or Adobe AIR can do whatever you want to do then use those tools  
-but if the Flash Player or Adobe AIR can not run "there" Redtamarin is probably the right tool.
+but if the Flash Player or Adobe AIR can not run "there" Redtamarin is probably the tool you want to use.
+
