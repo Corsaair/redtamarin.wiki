@@ -83,3 +83,8 @@ Here some examples:
 
 Some functionalities can be only activated using the ASC 2.0, for example if you need to use fastmem op (see [Faster byte array operations with ASC2](http://www.adobe.com/devnet/air/articles/faster-byte-array-operations.html)).
 
+
+Important Things to Know
+------------------------
+
+TODO
