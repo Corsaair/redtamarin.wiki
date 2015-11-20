@@ -35,8 +35,8 @@ Windows
 | 8.1              | NT 6.3  | yes       | yes       | intel | 32-bit |
 | 8.1              | NT 6.3  | yes       | yes       | intel | 64-bit |
 | RT 8.1           | NT 6.3  | no        | no        | ARM   | 32-bit |
-| 10               | NT 10   | yes       | yes       | intel | 32-bit |
-| 10               | NT 10   | yes       | yes       | intel | 64-bit |
+| 10               | NT 10   | yes?      | yes?      | intel | 32-bit |
+| 10               | NT 10   | yes?      | yes?      | intel | 64-bit |
 
 
 Mac OS X
@@ -48,8 +48,8 @@ Mac OS X
 | 10.1     | Puma          | no        | no        | PPC   | 32-bit |
 | 10.2     | Jaguar        | no        | no        | PPC   | 32-bit |
 | 10.3     | Panther       | no        | no        | PPC   | 32-bit |
-| 10.4     | Tiger         | yes       | no        | PPC   | 32-bit |
-| 10.4     | Tiger         | yes       | no        | PPC   | 64-bit |
+| 10.4     | Tiger         | yes?      | no        | PPC   | 32-bit |
+| 10.4     | Tiger         | yes?      | no        | PPC   | 64-bit |
 | 10.5     | Leopard       | yes       | no        | PPC   | 32-bit |
 | 10.5     | Leopard       | yes       | no        | PPC   | 64-bit |
 | 10.6     | Snow Leopard  | yes       | no        | Intel | 32-bit |
@@ -67,3 +67,35 @@ Mac OS X
 
 Linux
 -----
+
+| Linux            | version    | codename         | can build | supported | CPU   | Arch   |
+|------------------|------------|------------------|-----------|-----------|-------|--------|
+| Debian           | 5.0        | Lenny            | yes?      | no        | Intel | 32-bit |
+| Debian           | 6.0        | Squeeze          | yes?      | no        | Intel | 32-bit |
+| Debian           | 7.0        | Wheezy           | yes?      | no*       | Intel | 32-bit |
+| Debian           | 7.0        | Wheezy           | yes?      | no*       | Intel | 64-bit |
+| Debian           | 8.0        | Jessie           | yes?      | yes       | Intel | 32-bit |
+| Debian           | 8.0        | Jessie           | yes?      | yes       | Intel | 64-bit |
+| Ubuntu           |  8.04 LTS  | Hardy Heron      | yes       | no        | Intel | 32-bit |
+| Ubuntu           |  8.10      | Intrepid Ibex    | yes       | no        | Intel | 32-bit |
+| Ubuntu           |  9.04      | Jaunty Jackalope | yes       | no        | Intel | 32-bit |
+| Ubuntu           |  9.10      | Karmic Koala     | yes       | no        | Intel | 32-bit |
+| Ubuntu           | 10.04 LTS  | Lucid Lynx       | yes       | no        | Intel | 32-bit |
+| Ubuntu           | 10.10      | Maverick Meerkat | yes       | no        | Intel | 32-bit |
+| Ubuntu           | 11.04      | Natty Narwhal    | yes       | no        | Intel | 32-bit |
+| Ubuntu           | 11.10      | Oneiric Ocelot   | yes       | no        | Intel | 32-bit |
+| Ubuntu           | 12.04 LTS  | Precise Pangolin | yes       | no        | Intel | 32-bit |
+| Ubuntu           | 12.10      | Quantal Quetzal  | yes       | no        | Intel | 32-bit |
+| Ubuntu           | 13.04      | Raring Ringtail  | yes       | no        | Intel | 32-bit |
+| Ubuntu           | 13.10      | Saucy Salamander | yes       | no        | Intel | 32-bit |
+| Ubuntu           | 14.04 LTS  | Trusty Tahr      | yes       | yes       | Intel | 32-bit |
+| Ubuntu           | 14.10      | Utopic Unicorn   | yes       | yes       | Intel | 32-bit |
+| Ubuntu           | 15.04      | Vivid Vervet     | yes?      | yes?      | Intel | 32-bit |
+| Ubuntu           | 15.10      | Wily Werewolf    | yes?      | yes?      | Intel | 32-bit |
+| Ubuntu           | 16.04 LTS  | Xenial Xerus     | yes?      | yes?      | Intel | 32-bit |
+| RedHat           | x.y.z      | ???              | yes?      | yes?      | Intel | 32-bit |
+| CentOS           | x.y.z      | ???              | yes?      | yes?      | Intel | 32-bit |
+| Gentoo           | x.y.z      | ???              | ???       | no        | x     | x      |
+| Slackware        | x.y.z      | ???              | ???       | no        | x     | x      |
+| SuSE             | x.y.z      | ???              | ???       | no        | x     | x      |
+| Arch             | x.y.z      | ???              | ???       | no        | x     | x      |
