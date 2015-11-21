@@ -91,6 +91,7 @@ Mac OS X
 | 10.11    | El Capitan    | yes       | yes       | Intel | 32-bit |
 | 10.11    | El Capitan    | yes       | yes       | Intel | 64-bit |
 
+
 Linux
 -----
 
@@ -126,3 +127,48 @@ Linux
 | Slackware        | x.y.z      | ???              | ???       | no        | x     | x      |
 | SuSE             | x.y.z      | ???              | ???       | no        | x     | x      |
 | Arch             | x.y.z      | ???              | ???       | no        | x     | x      |
+
+
+Other
+-----
+
+Here a couple of examples of what kind of work would be needed to support more OS.
+
+=== Mac OS X 10.5 on PPC
+
+This would not be too hard as the support was already there in the Tamarin build,
+we would mainly need to compile with the flag `-mmacosx-version-min=10.5` and it should work.
+
+But the more Redtamarin will grow and use native API the more such "old" build should be maintained
+or at least tested for the odd thing that would need a special treatment to be able to compile.
+
+So it is not a "one shot", even if it take a week or so (maybe) to check everything is in place and working
+it would need a dedicated developer to maintain this particular platform on a regular basis.
+
+Considering the amount of users using it (very low) I can't and won't do it, but if you know someone who want to commit to such development yeah sure no problem.
+
+
+=== Sun Solaris on SPARC
+
+This one would be much more difficult, for example
+a SPARC T7-1 Server starts around *$40,000* (if you want to support what is current) or you could have an old sparc server found on eBay for a couple hundred dollars, my point is you would need the hardware to test this particular OS and CPU.
+
+And then you would need to write and implement a lot of code to provide support for Solaris,
+look into [src/platform/unix/](https://github.com/Corsaair/redtamarin/tree/master/src/platform/unix) and search for `SOLARIS`, `AVMPLUS_SPARC`, `AV_SPARC_V8PLUS`, `AV_SPARC_VIS`, `AV_SPARC_VIS2`, etc.
+
+Just search for "solaris" in the [source code](https://github.com/Corsaair/redtamarin/search?utf8=%E2%9C%93&q=solaris), yep that a lot of code to patch, update, and maintain.
+
+On top of that you would have to probably re-implement or at least re-test all the Redtamarin native implementations like the POSIX library, this is weeks if not months of hard work.
+
+So yeah that would be a lot of work and you would need to know Solaris pretty well, which explains exactly why I don't support it.
+
+The only way I could see such platform supported would be for someone to sponsor such development, not gonna be me and pretty sure never gonna happen.
+
+
+=== Windows RT on ARM
+
+This one is also a particular case, in the sources you can see some references to RT with `src/platform/winrt`, `AVMSYSTEM_WINDOWSSTOREAPP` but clearly a lot of things are not implemented.
+
+Again, this would require a dedicated hardware and a lot of work to support.
+
+
