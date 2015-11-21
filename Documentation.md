@@ -13,3 +13,6 @@ Getting Started
 
 [What is Redtamarin?](Redtamarin)  
 The one page that explains it all.
+
+[Supported Operating System](SupportedOperatingSystem)  
+The gory details of supporting a runtime for multiple platform.
