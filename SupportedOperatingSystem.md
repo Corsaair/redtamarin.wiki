@@ -172,3 +172,18 @@ This one is also a particular case, in the sources you can see some references t
 Again, this would require a dedicated hardware and a lot of work to support.
 
 
+### Conclusion
+
+Let's be pragmatic, for now there is one guy (me) developing Redtamarin and already supporting Windows, Mac OS X and Linux is already hard and time consuming, I personally can not support more "as is".
+
+For anything as an "easy fix", sure I will look into it, already happened in the past with CentOS for example,
+I made a little mistake in a native class, someone complained it was not working with CentOS x.y version, so I installed CentOS under a VM, fixed the thing and republished an updated version.
+
+This took about 2h, it's not that hard to do but still time consuming.
+
+My general approach will be if you really really need/want a particular OS supported you will need to find a platform "champion" for this OS.
+
+It could be you or someone else, but someone willing to check out the Redtamarin sources and compile it under that particular platform, simply put: someone ready to invest time to maintain this particular combination of OS and CPU.
+
+Maybe later, if/when Redtamarin become useful and popular some people or organisation will be able to sponsor the support of some particular platform, but don't hold your breath it could take some time.
+
