@@ -134,7 +134,7 @@ Other
 
 Here a couple of examples of what kind of work would be needed to support more OS.
 
-=== Mac OS X 10.5 on PPC
+### Mac OS X 10.5 on PPC
 
 This would not be too hard as the support was already there in the Tamarin build,
 we would mainly need to compile with the flag `-mmacosx-version-min=10.5` and it should work.
@@ -148,7 +148,7 @@ it would need a dedicated developer to maintain this particular platform on a re
 Considering the amount of users using it (very low) I can't and won't do it, but if you know someone who want to commit to such development yeah sure no problem.
 
 
-=== Sun Solaris on SPARC
+### Sun Solaris on SPARC
 
 This one would be much more difficult, for example
 a SPARC T7-1 Server starts around *$40,000* (if you want to support what is current) or you could have an old sparc server found on eBay for a couple hundred dollars, my point is you would need the hardware to test this particular OS and CPU.
@@ -165,7 +165,7 @@ So yeah that would be a lot of work and you would need to know Solaris pretty we
 The only way I could see such platform supported would be for someone to sponsor such development, not gonna be me and pretty sure never gonna happen.
 
 
-=== Windows RT on ARM
+### Windows RT on ARM
 
 This one is also a particular case, in the sources you can see some references to RT with `src/platform/winrt`, `AVMSYSTEM_WINDOWSSTOREAPP` but clearly a lot of things are not implemented.
 
