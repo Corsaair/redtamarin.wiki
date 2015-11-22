@@ -171,7 +171,39 @@ $ make
   To make a debug shell use this command:  
     `$ ../configure.py --enable-debug --arm-arch=armv7-a --target=arm-android`
 
+
 ### Using Cross-Platform scripts in CYGWIN on Windows:
+
+**Prerequisites:** You need Python 2.5 or later and GNU make 3.81 or later. (**GNU make 3.80 does not work.** Nor does any other brand of make.)
+
+**Setup:**
+
+  - If you normally work in a cygwin mounted place (eg /home/user/...) then you must cd around to the cygdrive path equivalent (eg /cygdrive/c/cygwin/home/user/).
+  - Setup the shell environment with the following environment variables:  
+```bash
+# NOTE: The INCLUDE, LIB and LIBPATH must contain windows path information and separator and not cygwin paths.
+VS_HOME_PATH="/cygdrive/c/Program Files/Microsoft Visual Studio 9.0"
+VS_HOME="c:\Program Files\Microsoft Visual Studio 9.0"
+
+export PATH="$VS_HOME_PATH/Common7/IDE:$VS_HOME_PATH/VC/bin:$VS_HOME_PATH/Common7/Tools:$VS_HOME_PATH/VC/VCPackages:$PATH"
+export INCLUDE="$VS_HOME\VC\atlmfc\include;$VS_HOME\VC\include;C:\Program Files\Microsoft SDKs\Windows\v6.0A\Include;"
+export LIB="$VS_HOME\VC\atlmfc\lib;$VS_HOME\VC\lib;C:\Program Files\Microsoft SDKs\Windows\v6.0A\Lib"
+export LIBPATH="$VS_HOME\VC\atlmfc\lib;$VS_HOME\VC\lib;C:\Program Files\Microsoft SDKs\Windows\v6.0A\Lib"
+```  
+  With the above setup you should now be able to build:  
+```bash
+$ hg clone http://hg.mozilla.org/tamarin-central/
+$ cd tamarin-central
+$ mkdir objdir-release
+$ cd objdir-release
+$ python ../configure.py 
+$ make
+...
+$ shell/avmshell.exe
+shell 1.0 build cyclone
+...
+```
+
 
 ### Microsoft Visual Studio
 
