@@ -74,14 +74,14 @@ Mac OS X
 | 10.1     | Puma          | no        | no        | PPC   | 32-bit |
 | 10.2     | Jaguar        | no        | no        | PPC   | 32-bit |
 | 10.3     | Panther       | no        | no        | PPC   | 32-bit |
-| 10.4     | Tiger         | yes?      | no        | PPC   | 32-bit |
-| 10.4     | Tiger         | yes?      | no        | PPC   | 64-bit |
-| 10.5     | Leopard       | yes       | no        | PPC   | 32-bit |
-| 10.5     | Leopard       | yes       | no        | PPC   | 64-bit |
-| 10.6     | Snow Leopard  | yes       | no        | Intel | 32-bit |
-| 10.6     | Snow Leopard  | yes       | no        | Intel | 64-bit |
-| 10.7     | Lion          | yes       | no        | Intel | 32-bit |
-| 10.7     | Lion          | yes       | no        | Intel | 64-bit |
+| 10.4     | Tiger         | no        | no        | PPC   | 32-bit |
+| 10.4     | Tiger         | no        | no        | PPC   | 64-bit |
+| 10.5     | Leopard       | no        | no        | PPC   | 32-bit |
+| 10.5     | Leopard       | no        | no        | PPC   | 64-bit |
+| 10.6     | Snow Leopard  | no        | no        | Intel | 32-bit |
+| 10.6     | Snow Leopard  | no        | no        | Intel | 64-bit |
+| 10.7     | Lion          | no        | no        | Intel | 32-bit |
+| 10.7     | Lion          | no        | no        | Intel | 64-bit |
 | 10.8     | Mountain Lion | yes       | yes       | Intel | 32-bit |
 | 10.8     | Mountain Lion | yes       | yes       | Intel | 64-bit |
 | 10.9     | Mavericks     | yes       | yes       | Intel | 32-bit |
@@ -147,6 +147,20 @@ it would need a dedicated developer to maintain this particular platform on a re
 
 Considering the amount of users using it (very low) I can't and won't do it, but if you know someone who want to commit to such development yeah sure no problem.
 
+**Note:**  
+In some case it is possible to build it even if marked "can build? no"
+but this would require patching the code.
+
+Recently I needed to compile for Mac OS X 10.7.5 Lion
+and even by using `--mac-sdk=107` I encountered
+some errors related to `dirfd` and `mach_task_basic_info`.
+
+Nothing impossible to solve but still it creates more complex
+branching in the code than necessary, for ex not only
+you need to test for `AVMSYSTEM_MAC` but then you need to test
+also for the SDK version number with `__MAC_OS_X_VERSION_MIN_REQUIRED < __MAC_10_8` etc.
+and we definitively do not want that in the main source code.
+
 
 ### Sun Solaris on SPARC
 
@@ -182,6 +196,8 @@ I made a little mistake in a native class, someone complained it was not working
 This took about 2h, it's not that hard to do but still time consuming.
 
 My general approach will be if you really really need/want a particular OS supported you will need to find a platform "champion" for this OS.
+
+Also this OS should not be too old, for example: even if someone was willing to put a considerable amount of time to support Mac OS X 10.4, I would not be too hot to spread all the necessary patches to compile for this very old version.
 
 It could be you or someone else, but someone willing to check out the Redtamarin sources and compile it under that particular platform, simply put: someone ready to invest time to maintain this particular combination of OS and CPU.
 
