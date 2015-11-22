@@ -106,6 +106,46 @@ If ASC is not set, you will need to add ASC.jar to the utils directory in Tamari
 
 ### Building Tamarin for Android 2.3.3 on Mac
 
+#### Public sdk/ndk Setup
+
+To build Tamarin for Android you will need an sdk/ndk. The setup procedure below creates an android sdk/ndk entirely from publicly available sources. This sdk/ndk *must* be used if you've cloned tamarin at changeset 5844:92ad3ca84a0b or later and will be using the cross-compile build method.
+
+Steps to create a public sdk/ndk tree on a Mac:
+
+  - Create an sdk/ndk top folder under your main volume named /android-public.
+  - Download the Android 2.3.3 Mac sdk zip file from [http://developer.android.com/sdk/index.html](http://developer.android.com/sdk/index.html).  
+    Unzip to your sdk/ndk top folder.  
+    Make sure it's named 'android-sdk-mac_86'.
+  - Download the r5b Mac ndk zip file from [http://developer.android.com/sdk/ndk/index.html](http://developer.android.com/sdk/ndk/index.html).  
+    Unzip to your sdk/ndk top folder.  
+    Rename this folder to 'android-ndk'.
+  - Run the Android SDK/AVD Manager at `/android-public/android-sdk-mac_86/tools/android`  
+    and add Android SDK Platform-tools (to get adb),  
+    SDK Platform Android 2.3.3,  
+    and API 10 (samples and docs are optional).  
+    If you have trouble starting the app try this:  
+    `$ export ANDROID_SWT=$ANDROID_BUILD_TOP/android-sdk-mac_86/tools/lib/x86_64`  
+    where `$ANDROID_BUILD_TOP` is the full path to your sdk/ndk top folder
+  - Get the openssl-0.9.8r.tar (openssl-1.0.0c.tar.gz won't work) openssl files  
+    from http://www.openssl.org (use the Source link on the left).  
+    Unzip the file and put the /openssl main folder under your sdk/ndk top folder.  
+    Make sure its name is just "openssl".  
+    Then build as follows:
+    - Replace the Makefile in the main folder with the one attached to this page.
+    - Change the variable `ANDROID_DEVICE` in the makefile (near line 65) to point to your sdk/ndk top folder.
+    - Find the two instances of "android-ndk" and make sure they match your ndk's name (they should already).
+    Alternatively, run make, in which case the process will complete with errors when it tries to create the shared lib crt0.o:  
+    ```bash
+$ /android-public/android-ndk/toolchains/arm-eabi-4.4.0/prebuilt/darwin-x86/bin/../lib/gcc/arm-eabi/4.4.0/../../../../arm-eabi/bin/ld: crt0.o: 
+No such file: No such file or directory collect2: ld returned 1 exit status 
+make[2]: *** [link_app.] Error 1 
+make[1]: *** [openssl] Error 2 
+make: *** [build_apps] Error 1
+```
+
+- In a terminal window change to your /openssl folder and run make build_libs to create the necessary 'libcrypto.a' and 'libssl.a' static libraries.
+
+
 ### Using Cross-Platform scripts in CYGWIN on Windows:
 
 ### Microsoft Visual Studio
