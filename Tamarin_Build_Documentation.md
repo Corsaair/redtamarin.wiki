@@ -134,6 +134,7 @@ Steps to create a public sdk/ndk tree on a Mac:
     - Replace the Makefile in the main folder with the one attached to this page.
     - Change the variable `ANDROID_DEVICE` in the makefile (near line 65) to point to your sdk/ndk top folder.
     - Find the two instances of "android-ndk" and make sure they match your ndk's name (they should already).
+    - In a terminal window change to your /openssl folder and run make build_libs to create the necessary 'libcrypto.a' and 'libssl.a' static libraries.  
     Alternatively, run make, in which case the process will complete with errors when it tries to create the shared lib crt0.o:  
     ```bash
 $ /android-public/android-ndk/toolchains/arm-eabi-4.4.0/prebuilt/darwin-x86/bin/../lib/gcc/arm-eabi/4.4.0/../../../../arm-eabi/bin/ld: crt0.o: 
@@ -141,10 +142,36 @@ No such file: No such file or directory collect2: ld returned 1 exit status
 make[2]: *** [link_app.] Error 1 
 make[1]: *** [openssl] Error 2 
 make: *** [build_apps] Error 1
+```  
+    You can ignore these errors. The necessary static files 'libcrypto.a' and 'libssl.a' are made correctly and are present in the /openssl folder.  
+    More information on why this happens on Mac OS is here: http://developer.apple.com/library/mac/#qa/qa2001/qa1118.html
+  - Create a /frameworks/base/opengl/include/EGL folder under your sdk/ndk top folder.  
+    Get the ersion 1.4 EGL header files (egl.h, eglext.h and eglplatform.h) from http://www.khronos.org/registry/egl/ and save or copy them there. 
+
+#### Build Tamarin Release Shell
+
+  - Get tamarin-redux
+  - Export the following variables into the environment  
+    ```bash
+$ export ANDROID_TOOLCHAIN=<full path to your android sdk/ndk top folder>
+$ export ANDROID_NDK=$ANDROID_TOOLCHAIN/android-ndk
+$ export ANDROID_NDK_BIN=$ANDROID_NDK/toolchains/arm-linux-androideabi-4.4.3/prebuilt/darwin-x86/bin
+$ export ANDROID_SDK=$ANDROID_TOOLCHAIN/android-sdk-mac_86
+$ export PATH=$PATH:$ANDROID_SDK/platform-tools:$ANDROID_NDK_BIN
 ```
-
-- In a terminal window change to your /openssl folder and run make build_libs to create the necessary 'libcrypto.a' and 'libssl.a' static libraries.
-
+  - Example commands to build Tamarin:  
+    ```bash
+$ hg clone http://hg.mozilla.org/tamarin-redux  
+$ cd tamarin-redux  
+$ mkdir objdir-release  
+$ cd objdir-release  
+$ ../configure.py --arm-arch=armv7-a --target=arm-android  
+$ make
+```  
+    To make a debug shell use this command:  
+    ```bash
+$ ../configure.py --enable-debug --arm-arch=armv7-a --target=arm-android
+```
 
 ### Using Cross-Platform scripts in CYGWIN on Windows:
 
