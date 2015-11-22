@@ -207,6 +207,22 @@ shell 1.0 build cyclone
 
 ### Microsoft Visual Studio
 
+Visual Studio 2008 (VS2008) is the preferred Windows build environment. Visual Studio 2003 and 2005 are no longer supported.
+
+To build Tamarin:
+
+  1. copy tamarin/platform/win32/armasm.rules to c:/Program Files/Microsoft Visual Studio 9.0/VC/VCProjectDefaults
+  2. Build "builtin.h" following the instructions below in the section "Compiling and running applications"
+  3. Do the same for shell_toplevel.h, starting in avmplus/shell, using the command "python shell_toplevel.py"
+  4. open the Tamarin project file [platform/win32/avmplus2008.sln](http://hg.mozilla.org/tamarin-central/?file/tip/platform/win32/avmplus2008.sln).
+  5. Choose your desired configuration and target, and build.
+  6. Note: now that bug 478714 has been fixed, the name of the (shell) executable will always be "avm.exe" no matter which build configuration you select. The avm.exe file will be found in a directory reflecting your configuration choice. For example, if you chose the win32 Debug_Debugger configuration your build will be under \tamarin-redux\platform\win32\obj_9\shell\Debug_Debugger by default. Building the x64 Release_Debugger configuration will create avm.exe under \tamarin-redux\platform\win32\x64\Release_Debugger. Note the "\obj9" directory under \platform\win32 for the win32 builds and "\x64" directory under \platform\win32 for 64-bit builds; this looks a little odd but preserves previous behavior as much as possible to avoid initial disruption from the shell rename fix.
+
+You must install VS2008 with x64 support to build the 64-bit configurations.
+
+If you installed the Windows Mobile 6 SDK, you can build for Windows Mobile (ARM) targets.
+
+
 ### Apple XCode
 
 ### Eclipse (currently Mac only)
