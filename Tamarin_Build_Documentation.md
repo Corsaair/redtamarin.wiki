@@ -160,7 +160,7 @@ $ export ANDROID_SDK=$ANDROID_TOOLCHAIN/android-sdk-mac_86
 $ export PATH=$PATH:$ANDROID_SDK/platform-tools:$ANDROID_NDK_BIN
 ```
   - Example commands to build Tamarin:  
-  ```bash
+```bash
 $ hg clone http://hg.mozilla.org/tamarin-redux  
 $ cd tamarin-redux  
 $ mkdir objdir-release  
@@ -168,7 +168,7 @@ $ cd objdir-release
 $ ../configure.py --arm-arch=armv7-a --target=arm-android  
 $ make
 ```  
-    To make a debug shell use this command:  
+  To make a debug shell use this command:  
     `$ ../configure.py --enable-debug --arm-arch=armv7-a --target=arm-android`
 
 ### Using Cross-Platform scripts in CYGWIN on Windows:
