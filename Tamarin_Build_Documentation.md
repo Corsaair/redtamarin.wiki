@@ -84,7 +84,12 @@ $ make CPPFLAGS=-DAVMPLUS_VERBOSE
 (To build Tamarin-central on Mac please see previous cross-platform instructions here: 
 [https://developer.mozilla.org/index.php?title=En/Tamarin/Tamarin_Build_Documentation&revision=21](https://developer.mozilla.org/index.php?title=En/Tamarin/Tamarin_Build_Documentation&revision=21))
 
+The bug when building on Snow Leopard ([Bug 537817](https://bugzilla.mozilla.org/show_bug.cgi?id=537817)) has been fixed in the Tamarin-redux repo. The work for that fix also included some changes to the configure.py default behavior to decouple the `--target` switch from sdk choice: 
 
+  - There is a new switch, `--mac-sdk`, that selects the 10.4u, 10.5 or 10.6 sdk. Its options are '104u', '105' or '106' (Note: no '.')
+  - If you don't pass the `--mac-sdk` switch you will get no sdk in your build.
+  - If you pass `--mac-sdk=104u` you will also get gcc/g++ 4.0.
+  - If you pass `--mac-sdk=105` or `--mac-sdk=106` you will get the gcc/g++ default for the machine you're building on.
 
 
 ### Building Tamarin for Android 2.3.3 on Mac
