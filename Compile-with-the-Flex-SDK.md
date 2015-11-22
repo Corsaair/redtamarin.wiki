@@ -1,5 +1,7 @@
 This is a temporary solution, it will get better in the future.
 
+This is to compile ActionScript 3.0 projects, to compile the Redtamarin sources see [TODO](TODO).
+
 The Current Situation
 ---------------------
 
