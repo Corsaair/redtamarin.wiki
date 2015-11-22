@@ -3,6 +3,7 @@ Tamarin build documentation
 
 Copy of [Tamarin build documentation](https://developer.mozilla.org/en-US/docs/Archive/Mozilla/Tamarin/Tamarin_Build_Documentation) on Mozilla Developer Network.
 
+This is for reference only, some instructions do not work anymore and most of the links are dead.
 
 Tamarin source versions
 -----------------------
@@ -90,6 +91,17 @@ The bug when building on Snow Leopard ([Bug 537817](https://bugzilla.mozilla.org
   - If you don't pass the `--mac-sdk` switch you will get no sdk in your build.
   - If you pass `--mac-sdk=104u` you will also get gcc/g++ 4.0.
   - If you pass `--mac-sdk=105` or `--mac-sdk=106` you will get the gcc/g++ default for the machine you're building on.
+
+Example call to build on an x86_64 machine with the 10.5 sdk:
+
+```bash
+$ ../configure.py --mac-sdk=105 --target=x86_64-darwin
+```
+
+If ASC is not set, you will need to add ASC.jar to the utils directory in Tamarin-redux ([Bug 631641](https://bugzilla.mozilla.org/show_bug.cgi?id=631641)).
+
+  - Download [ftp://ftp.mozilla.org/pub/js/tamarin/builds/asc/latest/asc.jar](ftp://ftp.mozilla.org/pub/js/tamarin/builds/asc/latest/asc.jar)
+  - Put it in `utils/`
 
 
 ### Building Tamarin for Android 2.3.3 on Mac
