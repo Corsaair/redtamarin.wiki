@@ -81,4 +81,4 @@ The last talk I had were in those categories
 In every cases I end up spending way too much time answering emails.  
 I'm not gonna go into details here it would turn into a big rant.
 
-
+Only thing I can say is I'm working on this because it is useful to me.
