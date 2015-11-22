@@ -30,7 +30,7 @@ Getting the Tamarin source
 
 The Tamarin source resides in [Mercurial](http://www.selenic.com/mercurial/wiki/) at [Tamarin Central](http://hg.mozilla.org/tamarin-central).  Active development source resides at [Tamarin Redux](http://hg.mozilla.org/tamarin-redux).  In this document replace instances of tamarin-central with tamarin-redux to operate in the redux repository.  Use the following command to create a copy of the Tamarin repository:
 
-```sh
+```bash
 $ hg clone http://hg.mozilla.org/tamarin-central tamarin-central
 ```
 
