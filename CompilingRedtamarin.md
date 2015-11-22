@@ -48,8 +48,8 @@ The Redtamarin build is based on [Ant](http://ant.apache.org/) and drive many di
     - [Visual C++ 2008 Express Edition](https://go.microsoft.com/?linkid=7729279)
     - Visual C++ 2010 Express Edition (can not find a link)
     - [Visual Studio Community 2015](https://www.visualstudio.com/downloads/download-visual-studio-vs) (untested for now, need to update)
-    - configure cygwin bash, edit your `.bash_profile`  
-```bash
+  - configure cygwin bash, edit your `.bash_profile`  
+    ```bash
 # NOTE: The INCLUDE, LIB and LIBPATH must contain windows path information and separator and not cygwin paths.
 VS_HOME_PATH="/c/Program Files/Microsoft Visual Studio 9.0"
 VS_HOME="c:\Program Files\Microsoft Visual Studio 9.0"
