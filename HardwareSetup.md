@@ -156,7 +156,8 @@ Here the config I came up with:
     for ex: [GB-BXi7-4500](http://www.gigabyte.com/products/product-page.aspx?pid=4736#sp)
 
 So yeah it is a compromise, it's the logic of extending an already existing desktop  
-and not to replace it with a full blown desktop, I could have gone lower in the spec (4GB RAM, 60GB SSD)  
-but I would have stayed in the range `100€ - 200€`, going higher in the spec (16GB RAM, i7 CPU)  
-and there the price would go up in the range of `500€ - 700€`.
+and not to replace it with a full blown desktop, I could have gone lower in the spec  
+(4GB RAM, 60GB SSD) but I would have stayed in the range `100€ - 200€`,  
+going higher in the spec (16GB RAM, i7 CPU) and there the price would go up in the range of `500€ - 700€`.
 
+In short, you trade "time" (the time to assemble it, the time to install the OS) for a cheap price.
