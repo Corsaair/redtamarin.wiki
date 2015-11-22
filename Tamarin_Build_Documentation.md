@@ -152,7 +152,7 @@ make: *** [build_apps] Error 1
 
   - Get tamarin-redux
   - Export the following variables into the environment  
-  ```bash
+  ```
 $ export ANDROID_TOOLCHAIN=<full path to your android sdk/ndk top folder>
 $ export ANDROID_NDK=$ANDROID_TOOLCHAIN/android-ndk
 $ export ANDROID_NDK_BIN=$ANDROID_NDK/toolchains/arm-linux-androideabi-4.4.3/prebuilt/darwin-x86/bin
@@ -160,18 +160,16 @@ $ export ANDROID_SDK=$ANDROID_TOOLCHAIN/android-sdk-mac_86
 $ export PATH=$PATH:$ANDROID_SDK/platform-tools:$ANDROID_NDK_BIN
 ```
   - Example commands to build Tamarin:  
-  ```bash
+  ```
 $ hg clone http://hg.mozilla.org/tamarin-redux  
 $ cd tamarin-redux  
 $ mkdir objdir-release  
 $ cd objdir-release  
 $ ../configure.py --arm-arch=armv7-a --target=arm-android  
 $ make
-    ```  
+```  
     To make a debug shell use this command:  
-    ```bash
-$ ../configure.py --enable-debug --arm-arch=armv7-a --target=arm-android
-```
+    `$ ../configure.py --enable-debug --arm-arch=armv7-a --target=arm-android`
 
 ### Using Cross-Platform scripts in CYGWIN on Windows:
 
