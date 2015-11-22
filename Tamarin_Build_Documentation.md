@@ -225,12 +225,91 @@ If you installed the Windows Mobile 6 SDK, you can build for Windows Mobile (ARM
 
 ### Apple XCode
 
+The project files are designed for XCode 3.0. See [platform/mac/avmplus/avmplus.xcodeproj/](http://hg.mozilla.org/tamarin-central/?file/tip/platform/mac/avmplus/avmplus.xcodeproj/). XCode 2.2, 2.3, and 2.4 will not work.
+
+There are two targets in the XCode IDE, 'avm' for 32-bit builds and 'avm64' for 64-bit builds. There is also an aggregate target that will build both targets. Note that, whereas before when you selected the aggregate target you got a 'shell' 32-bit executable and a 'shell64' 64-bit executable in the same folder, now because of the fix to bug 478714 you will get an 'avm' executable in two separate folders, /Debug and /Debug64 respectively.
+
+The command to build from the Terminal is:  
+```bash
+$ cd tamarin-redux
+$ xcodebuild ARCHS=ppc -project platform/mac/avmshell/avmshell.xcodeproj
+```
+
+For a debug build, add '-configuration Debug' (note the capital D and no "="). Additional configurations are: Debug_Debugger, Release and Release_Debugger.
+
+The resulting Debug executable for the command above would be built at /platform/mac/avmshell/build/Debug/avm.
+
+Intel Macs build correctly by setting ARCHS=i386.
+
+
 ### Eclipse (currently Mac only)
+
+Eclipse (Galileo) / CDT (6.0) project for Tamarin (also works with Helios).
+
+The configurations in this initial version cover 32- and 64-bit builds for Mac OS with the GCC 4.0 toolchain (installed with Xcode 3.x).
+
+#### Preparing your Eclipse workspace and perspective
+
+  - Open the C/C++ perspective
+  - Open the 'C/C++ Projects' view (Window >> Show View >> C/C++ Projects)
+  - Add view filter 'Non-C Elements' (In the top-right of the 'C/C++ Projects' view, click the down-arrow, click 'Filters...', check 'Non-C elements')
+  - Increase the threshold for 'editor scalability mode' to 20000 lines. As some Tamarin source files have more than the Eclipse standard threshold of 5000, they do not appear as indexed. The threshold can be adjusted in Eclipse preferences >> C/C++ >> Editor >> Scalability.
+  - *IMPORTANT*  Project-specific settings for the CDT Indexer do not appear to work (it looks like a bug in Eclipse), so you have to set these manually/globally. What we want is to have the indexer track the currently selected build config (so the correct conditional compiles are highlighted in the editor). To enable this go to Eclipse preferences >> C/C++ >> Indexer, then select 'Use active build configuration' in the 'Build configuration for the indexer' section.
+
+#### Importing the project into Eclipse
+
+  - File >> Import >> General >> Existing Projects into Workspace
+  - Click next
+  - The root directory should be the full path to your top-level tamarin-redux directory
+  - Ensure the 'avmshell-project' project is checked in the 'Projects' list
+  - Uncheck 'Copy projects into workspace'
+  - Click finish
+
+#### Building in Eclipse
+
+8 build configurations are included for MacOS with the GCC 4.0 toolchain:
+
+  - Mac-32-Release
+  - Mac-64-Release
+  - Mac-32-Debug
+  - Mac-64-Debug
+  - Mac-32-Release-Debugger
+  - Mac-64-Release-Debugger
+  - Mac-32-Debug-Debugger
+  - Mac-64-Debug-Debugger
+
+The build location will be PROJECT_ROOT/BUILD_NAME/avm
+
+Note: As discussed above, the C++ indexer has been setup to track the current build config, so the correct conditional compiles are highlighted in the editor
+
+#### Run/Debug from Eclipse
+
+For test purposes, a launch config (running the HelloWorld test from esc) has been included for each of the build configs. All are available from the Run menu.
+
+Note: if you receive an error when trying to run/debug a newly imported project, try opening a file in the project first - Eclipse can sometimes get confused as to what the 'current project' actually is. Additional things to try are clicking on the project name then refreshing it (File/Refresh or right-click/Refresh) and/or quitting and restarting Eclipse.
+
 
 ### Linux and Unix
 
+Tamarin is tested on Linux but not on other Unix flavors. Nonetheless, it is possible to build Tamarin on Unix. 
+
+Execute the following commands to build:  
+```bash
+$ cd tamarin-central/platform/unix
+$ make
+```
+
+The resulting executable "shell" is built in the current directory.
+
+
 Compiling and running applications
 ----------------------------------
+
+Currently the only compiler for Tamarin is the Adobe ActionScript compiler. The source code for the ActionScript compiler, asc, has been open sourced as part of Adobe Flex®. This compiler is written in Java and will require the installation of a Java™ 1.4 or later JDK.
+
+A prototype self-hosting ECMAScript Edition 4 compiler, esc, is provided with Tamarin but it is not yet capable of bootstrapping itself or building applications. esc is under active development and will be able to generate Tamarin applications later this year.
+
+
 
 Running Tamarin Tests
 ---------------------
