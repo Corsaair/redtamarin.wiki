@@ -167,7 +167,7 @@ $ mkdir objdir-release
 $ cd objdir-release  
 $ ../configure.py --arm-arch=armv7-a --target=arm-android  
 $ make
-```  
+    ```  
     To make a debug shell use this command:  
     ```bash
 $ ../configure.py --enable-debug --arm-arch=armv7-a --target=arm-android
