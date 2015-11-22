@@ -160,7 +160,7 @@ $ export ANDROID_SDK=$ANDROID_TOOLCHAIN/android-sdk-mac_86
 $ export PATH=$PATH:$ANDROID_SDK/platform-tools:$ANDROID_NDK_BIN
 ```
   - Example commands to build Tamarin:  
-```bash
+  ```bash
 $ hg clone http://hg.mozilla.org/tamarin-redux  
 $ cd tamarin-redux  
 $ mkdir objdir-release  
