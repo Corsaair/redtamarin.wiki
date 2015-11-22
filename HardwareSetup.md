@@ -129,5 +129,10 @@ remote desktop onto the machines
 
 Here the config I came up with:
 
-  - Gigabyte GB-BXBT-2807  
-    http://ecx.images-amazon.com/images/I/41oiMXCjtlL._SY355_.jpg
+|          | Name           | Price    |
+|----------|----------------|----------|
+| <img src="http://ecx.images-amazon.com/images/I/41oiMXCjtlL._SY355_.jpg" width="100"> | Gigabyte [GB-BXBT-2807](http://www.gigabyte.com/products/product-page.aspx?pid=5038#ov)<br>BRIX / Ultra Compact PC kit | 120€ |
+| <img src="http://ecx.images-amazon.com/images/I/41Y2jST5F4L.jpg" width="100"> | Corsair [CMSO8GX3M1C1333C9](http://www.corsair.com/en/corsair-memory-8gb-1x8gb-1333mhz-cl9-ddr3l-sodimm-memory-cmso8gx3m1c1333c9)<br>8GB RAM | ~50€ |
+| <img src="http://ecx.images-amazon.com/images/I/71%2BRVGSaYHL._SL1500_.jpg" width="100"> | [SDSSDA-120G-G25](https://www.sandisk.com/home/ssd/ssd-plus)<br>SanDisk PLUS 120 GB Sata III SSD | ~50€ |
+|  | total cost | **220€** |
+
