@@ -2,7 +2,7 @@ Compiling Redtamarin
 ====================
 
 As a whole Redtamarin compile a lot of different things
-  - the ABC files: `builtin.abc`, `` and `redtamarin.abc`
+  - the ABC files: `builtin.abc`, `shell_toplevel.abc` and `redtamarin.abc`
   - the Component/SWC file: `redtamarin.swc`
   - the documentation (asdoc)
   - the C/C++ sources
@@ -79,4 +79,7 @@ export LIBPATH="$VS_HOME\VC\atlmfc\lib;$VS_HOME\VC\lib;C:\Program Files\Microsof
   - build-essential  
     `$ sudo apt-get install build-essential`
 
+How To Build
+------------
 
+TODO
