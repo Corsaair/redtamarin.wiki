@@ -100,7 +100,7 @@ The Smaller/Cheaper Machines
 
 In the 90s it's how you did it: you bought your motherboard,  
 your CPU, your RAM, your HDD, etc. and you assembled the whole  
-thing yourself (and how I started).
+thing yourself (how I started =)).
 
 But hey, thanks to decades of Windows PC hardware, it still works  
 you can still assemble your own machine on your own budget.
@@ -135,4 +135,28 @@ Here the config I came up with:
 | <img src="http://ecx.images-amazon.com/images/I/41Y2jST5F4L.jpg" width="100"> | Corsair [CMSO8GX3M1C1333C9](http://www.corsair.com/en/corsair-memory-8gb-1x8gb-1333mhz-cl9-ddr3l-sodimm-memory-cmso8gx3m1c1333c9)<br>8GB RAM | ~50€ |
 | <img src="http://ecx.images-amazon.com/images/I/71%2BRVGSaYHL._SL1500_.jpg" width="100"> | [SDSSDA-120G-G25](https://www.sandisk.com/home/ssd/ssd-plus)<br>SanDisk PLUS 120 GB Sata III SSD | ~50€ |
 |  | total cost | **220€** |
+
+**Pros:**  
+  - cheap price
+  - small size
+  - will boot from USB  
+    either Windows or Linux
+  - support
+    - Windows 7 64-bit
+    - Windows 8 32-bit / 64-bit
+    - Windows 8.1 32-bit / 64-bit
+    - Windows 10 64-bit
+
+**Cons:**  
+  - manual assembly
+  - manual install
+  - max 8GB RAM
+  - Intel Celeron  
+    other version supports i5, i7, etc.  
+    for ex: [GB-BXi7-4500](http://www.gigabyte.com/products/product-page.aspx?pid=4736#sp)
+
+So yeah it is a compromise, it's the logic of extending an already existing desktop  
+and not to replace it with a full blown desktop, I could have gone lower in the spec (4GB RAM, 60GB SSD)  
+but I would have stayed in the range `100€ - 200€`, going higher in the spec (16GB RAM, i7 CPU)  
+and there the price would go up in the range of `500€ - 700€`.
 
