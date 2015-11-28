@@ -16,7 +16,7 @@ We are under **Windows 8.1 Pro 64-bit**, you can see a [comparison chart](http:/
   - Remote Desktop (host)  
     you can not control a non-pro Windows 8.1
   - 64-bit  
-    to build both 32-bit and 63-bit executables
+    to build both 32-bit and 64-bit executables
 
 To remote control the machine
   - from Windows 7, 8, 8.1, 10  
