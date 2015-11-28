@@ -22,7 +22,7 @@ To remote control the machine
   - from Windows 7, 8, 8.1, 10  
     Remote Desktop (client) is available by default
   - from Mac OS X install  
-    [Microsoft Remote Desktop](https://itunes.apple.com/en/app/microsoft-remote-desktop/id715768417?mt=12).
+    [Microsoft Remote Desktop](https://itunes.apple.com/en/app/microsoft-remote-desktop/id715768417?mt=12)
   - from Linux Ubuntu install  
     [rdesktop](http://manpages.ubuntu.com/manpages/saucy/man1/rdesktop.1.html)  
     [GNOME frontend for the rdesktop client](https://apps.ubuntu.com/cat/applications/grdesktop/)
