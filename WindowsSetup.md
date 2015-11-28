@@ -3,16 +3,50 @@ Windows Setup
 
 Everything you have to install and setup to be able to compile Redtamarin under Windows.
 
+
 The Basic
 ---------
 
-TODO
+We are under **Windows 8.1 Pro 64-bit**, you can see a [comparison chart](http://www.thewindowsclub.com/windows-8-1-editions-comparison-chart) but here mainly why we want this version and no other.
+
+  - Install and run desktop apps (x86/x64)  
+    the command-line tools produced by Redtamarin would not run under Windows RT
+  - Maximum RAM 128GB  
+    be able to install at least 8GB of RAM
+  - Remote Desktop (host)  
+    you can not control a non-pro Windows 8.1
+  - 64-bit  
+    to build both 32-bit and 63-bit executables
+
+To remote control the machine
+  - from Windows 7, 8, 8.1, 10  
+    Remote Desktop (client) is available by default
+  - from Mac OS X install  
+    [Microsoft Remote Desktop](https://itunes.apple.com/en/app/microsoft-remote-desktop/id715768417?mt=12).
+  - from Linux Ubuntu install  
+    [rdesktop](http://manpages.ubuntu.com/manpages/saucy/man1/rdesktop.1.html)  
+    [GNOME frontend for the rdesktop client](https://apps.ubuntu.com/cat/applications/grdesktop/)
+
+The "optional", install whatever you need as a developer like Google Chrome, Flash Debug version, Adobe AIR, your preferred code editor, etc. 
 
 
 The Development Stack
 ---------------------
 
+From that point, we install what we consider the "essential", and yes it will certainly be biased toward specific tools but it's what we're going with because we know it works, if you don't install those for whatever reasons we will not be able to help or support you.
+
+#### Command-line
+
 TODO
+
+#### Visual Studio
+
+TODO
+
+#### SDK
+
+TODO
+
 
 
 Misc.
