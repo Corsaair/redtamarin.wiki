@@ -27,7 +27,7 @@ To remote control the machine
     [rdesktop](http://manpages.ubuntu.com/manpages/saucy/man1/rdesktop.1.html)  
     [GNOME frontend for the rdesktop client](https://apps.ubuntu.com/cat/applications/grdesktop/)
 
-The "optional", install whatever you need as a developer like Google Chrome, Flash Debug version, Adobe AIR, your preferred code editor, etc. 
+The "optional", install whatever you need as a developer like Windows Update, Google Chrome, Flash Debug version, Adobe AIR, your preferred code editor, etc. 
 
 
 The Development Stack
