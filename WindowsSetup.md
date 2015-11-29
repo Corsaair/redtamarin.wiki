@@ -234,6 +234,81 @@ The default install does not show all the "startup task", so right click the men
 
 Now go back to "Startup" and in "Specified named task" select `{Bash::CygWin bash x64 (1)}`.
 
+##### What do we ask from a Terminal?
+
+  - support POSIX
+    - the Bash Shell  
+      and the logic to configure it with  
+      `.profile`, `.bash_profile`, `.bash_rc`, etc.
+    - the [Filesystem Hierarchy Standard](https://en.wikipedia.org/wiki/Filesystem_Hierarchy_Standard) (FHS)  
+      so we have standards to where/how/etc.  
+      to install command-line tools, scripts, etc.
+  - support an easy way to install/remove/etc.  
+    other command-line tools
+    - under Windows with Cygwin we can use `$ apt-cyg install something`
+    - under Mac OS X we can use `$ port install something`
+    - under Linux Ubuntu we can use `$ apt-get install something`
+  - support a "common" way to package tools for distribution
+    - under Windows with Cygwin we can use `wpkg`
+    - under Mac OS X we can use `pkgbuild`
+    - under Linux Ubuntu we can use `dpkg`
+  - support UTF-8
+  - support ANSI colors
+  - support copy/paste, scrolling, etc.
+
+#### Configuring your environment
+
+  - Open a Terminal
+  - go to your home directory  
+    `$ cd ~` or `$ CD $HOME`
+  - check if you have a `.profile`  
+    `$ ls -la`
+    - if not, create a `.profile`  
+      `$ touch .profile`
+  - edit it  
+    `$ nano .profile`
+
+Right after `export LANG=$(locale -uU)` add
+```bash
+...
+export LANG=$(locale -uU)
+
+export EDITOR=nano
+export CLICOLOR=1
+export TERM=xterm-color
+export LSCOLORS=DxFxcxdxBxegedbxHxHcHd
+export LS_COLORS="di=01;33;40:ln=01;95;40:so=32;40:pi=33;40:ex=01;91;40:bd=34;46:cd=34;43:su=31;40:sg=01;97;40:tw=01;97;42:ow=01;97;43:"
+
+alias ls="ls --color=auto"
+alias tree="tree -C"
+
+# This file is not read by bash(1) if ~/.bash_profile or ~/.bash_login
+# exists.
+#
+# if running bash
+if [ -n "${BASH_VERSION}" ]; then
+  if [ -f "${HOME}/.bashrc" ]; then
+    source "${HOME}/.bashrc"
+  fi
+fi
+```
+
+To apply the changes  
+`$ source .profile`
+
+If you don't have `tree` installed  
+`$ apt-cyg install tree`
+
+Now try to do a `ls -la` or a `tree -L 1 /usr` and you should have some nice colors in your terminal.
+
+This is mainly about editing your `.profile` to add environment variables, if you want a custom color scheme use the [LSCOLORS configurator](http://geoff.greer.fm/lscolors/), also look at [Configuring LS_COLORS](http://www.bigsoft.co.uk/blog/index.php/2008/04/11/configuring-ls_colors) and [Colorizing the Terminal](http://krypted.com/tag/lscolors/).
+
+If you can not or struggle to apply such configuration you should stop here, not trying to discourage you but what's coming next is much much more complex and so maybe you should get familiar with the Bash Shell and the Terminal first (you can find tons of tutorial online).
+
+#### Java and Flex SDK
+
+TODO
+
 
 #### Visual Studio
 
