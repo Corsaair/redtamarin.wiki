@@ -48,6 +48,21 @@ Windows 64 bit
 
 #### Command-line
 
+Redtamarin is meant to run on the command-line and so we need to find a common ground of what kind of command line interface (CLI) we want to support.
+
+Under **Mac OS X** and **Linux** we have [POSIX](https://en.wikipedia.org/wiki/POSIX),
+the **Portable Operating System Interface** standards which define
+> the application programming interface (API),  
+> along with command line shells and utility interfaces,  
+> for software compatibility with variants of Unix and other operating systems
+
+One of the core API of Redtamarin implements most of those POSIX API, see the [clib](https://github.com/Corsaair/redtamarin/wiki/Libraries#clib).
+
+Following this logic we need and want to support the same POSIX features but at the shell level,
+and Windows "defaults" need to be replaced.
+
+This is why we will use Cygwin by default under Windows, not only for development but also for the final user (which is basically a developer who want to use ActionScript 3.0 on the command-line).
+
 > For a **Windows command prompt**, I will use  
 `C:\> some command`  
 you don't type `C:\>`, you only type `some command` and then ENTER.
@@ -157,6 +172,68 @@ type `clear` again, yep it works :)
   - you can even run `redsetup.bat` if you already installed Cygwin
   - from now on we will ONLY use a **Bash shell** and NEVER use the Windows command prompt ever again
   - we will need to install more things along the way and we will mostly use `$ apt-cyg install something` except for special cases
+
+#### Terminal
+
+Windows use by default the "Command Prompt" as **terminal** (or console)  
+and `cmd.exe` ([Wikipedia entry about cmd.exe](https://en.wikipedia.org/wiki/Cmd.exe)) as its **shell** (command line interpreter), and thanks but no thanks.
+
+We have already decided that we will ALWAYS use the Bash Shell, but for convenience and usability we want also to replace the Windows Command Prompt with a proper [Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator), and for that we have many options.
+
+##### cmd.exe
+
+Open a Windows Command Prompt (eg `cmd.exe`)  
+go to the cygwin directory  
+`C:\> cd /`  
+`C:\> cd cygwin`  
+run `Cygwin.bat`
+
+From that point we are in Bash Shell but many things are missing
+  - no support for UTF-8
+  - no support for ANSI (escape codes, colors, etc.)
+  - no support for scrolling, copy/paste, etc.
+  - this is the worst command-line experience you can get
+
+Here a list of alternatives, see this article  
+[What are the best terminal emulators for Windows?](http://www.slant.co/topics/1552/compare/~cmder_vs_conemu_vs_mintty)
+
+##### Mintty
+
+This is the default terminal installed with Cygwin and what we consider our strict minimum.
+
+You will find it in the Windows Apps screen under the category "Cygwin"
+and named as "Cygwin64 Terminal", you can run it from there or right-click it and "pin it" to the taskbar.
+
+You will differentiate it from the default command prompt by its "Cygwin icon" on the top left.
+
+Once launched, right-click on the menu bar and select "Options...", in the "Terminal" properties change the "Type" to "xterm-256color", this is to be able to display ANSI colors, all other options are for you to decide.
+
+By default, Mintty will directly starts the Bash Shell in your home directory (eg. `/home/username`) you will be able to copy/paste and other nice scrolling options etc.
+
+See the Mintty wiki for [Tips on setting up mintty and related programs](https://github.com/mintty/mintty/wiki).
+
+##### ConEmu
+
+Download it from its [Github releases page](https://github.com/Maximus5/ConEmu/releases), for example download `ConEmuSetup.151126.exe` and install.
+
+During the setup we advise to use this startup task `{Bash::CygWin bash x64 (1)}`, for color scheme if you don't know use "Ubuntu" (it can be changed later).
+
+Have a look at the [screencasts](https://conemu.github.io/en/Screencasts.html) to see a lot of powerful options.
+
+For example, it will support tabs, nice colors and scrolling with the middle mouse button.
+
+##### Cmder
+
+Based on ConEmu and [clink](https://mridgers.github.io/clink/), you can download it from the [main page](http://cmder.net/), select "Download mini" (as we do not want to mix the git installed by Cygwin and [the git for windows](https://git-for-windows.github.io/)).
+
+Unzip the file and place it in your `C:\Program File>`, to have shortcut right-click on the cmder.exe or also you can "pin it" to the taskbar.
+
+It's like ConEmu but with the menu set on the bottom, and some customisation on the icon, the color scheme, the font etc.
+
+The default install does not show all the "startup task", so right click the menubar and select "Settings...", then navigate to "Startup" then "Tasks" and click "Add default tasks..." answer "Yes" and from 3 default tasks you will get 11 and among them the one we want `{Bash::CygWin bash x64 (1)}`.
+
+Now go back to "Startup" and in "Specified named task" select `{Bash::CygWin bash x64 (1)}`.
+
 
 #### Visual Studio
 
