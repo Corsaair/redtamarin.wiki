@@ -7,7 +7,7 @@ Everything you have to install and setup to be able to compile Redtamarin under 
 The Basic
 ---------
 
-We are under **Windows 8.1 Pro 64-bit**, you can see a [comparison chart](http://www.thewindowsclub.com/windows-8-1-editions-comparison-chart) but here mainly why we want this version and no other.
+We are installing a **Windows 8.1 Pro 64-bit**, you can see a [comparison chart](http://www.thewindowsclub.com/windows-8-1-editions-comparison-chart) but here mainly why we want this version and no other.
 
   - Install and run desktop apps (x86/x64)  
     the command-line tools produced by Redtamarin would not run under Windows RT
@@ -17,6 +17,8 @@ We are under **Windows 8.1 Pro 64-bit**, you can see a [comparison chart](http:/
     you can not control a non-pro Windows 8.1
   - 64-bit  
     to build both 32-bit and 64-bit executables
+
+When you install Windows 8.1, be sure to choose a username without spaces.
 
 To remote control the machine
   - from Windows 7, 8, 8.1, 10  
@@ -35,9 +37,126 @@ The Development Stack
 
 From that point, we install what we consider the "essential", and yes it will certainly be biased toward specific tools but it's what we're going with because we know it works, if you don't install those for whatever reasons we will not be able to help or support you.
 
+#### Basic
+
+Install [Google Chrome](https://www.google.com/chrome/)  
+Windows 10/8/7 64-bit
+
+Install [Sublime Text](http://www.sublimetext.com/2)  
+Windows 64 bit
+
+
 #### Command-line
 
-TODO
+> For a **Windows command prompt**, I will use  
+`C:\> some command`  
+you don't type `C:\>`, you only type `some command` and then ENTER.
+
+> For a **Bash shell**, I will use  
+`$ some command`  
+you don't type `$`, you only type `some command` and then ENTER.
+
+
+Download [Cygwin](https://www.cygwin.com/)  
+this: [setup-x86_64.exe](https://www.cygwin.com/setup-x86_64.exe) (save, do not run)
+
+
+Now open a command prompt (WINKEY + X + C)  
+navigate to the download folder  
+`C:\> cd %HOMEPATH%/Downloads`  
+copy/paste the following batch script  
+(I name it `redsetup.bat` but you can name it whatever)
+```batch
+@ECHO OFF
+REM -- Automates cygwin installation
+REM -- for Redtamarin Windows Setup
+
+SETLOCAL
+
+REM -- Change to the directory of the executing batch file
+CD %~dp0
+
+REM -- Configure our paths
+REM -- by default we use a US mirror in California
+REM -- other mirrors can be found https://cygwin.com/mirrors.html
+SET SITE=http://mirrors.kernel.org/sourceware/cygwin/
+SET LOCALDIR=%LOCALAPPDATA%/cygwin
+SET ROOTDIR=C:/cygwin
+
+REM -- These are the packages we will install (in addition to the default packages)
+SET PACKAGES=bash,bash-completion,mintty,which,diffutils,patchutils,nano
+SET PACKAGES=%PACKAGES%,wget,hostname,openssh
+SET PACKAGES=%PACKAGES%,subversion,subversion-tools
+SET PACKAGES=%PACKAGES%,git,git-completion,git-svn
+SET PACKAGES=%PACKAGES%,mercurial
+
+REM -- Do it!
+ECHO *** INSTALLING PACKAGES
+setup-x86_64.exe -q -D -L -d -g -o -s %SITE% -l "%LOCALDIR%" -R "%ROOTDIR%" -C Base -P %PACKAGES%
+
+PAUSE
+REM -- Show what we did
+ECHO.
+ECHO.
+ECHO cygwin installation updated
+ECHO  - %PACKAGES%
+ECHO.
+
+REM -- Apt-cyg, an apt-get like tool for Cygwin
+REM -- https://github.com/transcode-open/apt-cyg
+ECHO installing apt-cyg
+set PATH=%ROOTDIR%/bin;%PATH%
+%ROOTDIR%/bin/bash.exe -c 'wget -P /bin https://raw.githubusercontent.com/transcode-open/apt-cyg/master/apt-cyg'
+%ROOTDIR%/bin/bash.exe -c 'chmod +x /bin/apt-cyg'
+ECHO apt-cyg installed
+
+ENDLOCAL
+ 
+PAUSE
+EXIT /B 0
+```
+
+You will see the Cygwin popup window  
+just wait for the download to complete.
+
+After that, type ENTER in the command-prompt  
+it will install [apt-cyg](https://github.com/transcode-open/apt-cyg), an apt-get like tool for Cygwin.
+
+Now let's test all that  
+still in the command prompt  
+go to the root directory  
+`C:\> cd /`  
+then go into the cygwin directory  
+`C:\> cd cygwin`  
+run `Cygwin.bat`  
+and you should obtain a bash prompt  
+```bash
+username@machine ~
+$ 
+```
+
+Type few commands, like `whoami`, `ls -la`, `hostname -I`, etc.  
+and oh wait, if you type `clear`  
+the screen does not clear and you get the error  
+`bash: clear: command not found`
+
+Search for `clear.exe`  
+`$ cygcheck -p 'clear.exe'`  
+now that you see it's inside the `ncurses` package  
+just install this package by typing  
+`$ apt-cyg install ncurses`  
+wait few seconds for it to install  
+type `clear` again, yep it works :)
+
+**Note:**
+  - you can run the `redsetup.bat` cygwin install script as many times you want
+    - if you never ran it, it will download/install everything
+    - if you already ran it, it will download/install nothing
+    - if you delete some binaries, it will download/install only the one missing
+    - if you ran it long long time ago, it will update the binaries to the latest versions
+  - you can even run `redsetup.bat` if you already installed Cygwin
+  - from now on we will ONLY use a **Bash shell** and NEVER use the Windows command prompt ever again
+  - we will need to install more things along the way and we will mostly use `$ apt-cyg install something` except for special cases
 
 #### Visual Studio
 
