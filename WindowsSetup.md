@@ -39,10 +39,15 @@ From that point, we install what we consider the "essential", and yes it will ce
 
 #### Basic
 
-Install [Google Chrome](https://www.google.com/chrome/)  
-Windows 10/8/7 64-bit
+We need as much as possible tools or programs that can run cross-platform
+  - Windows 8.1
+  - Mac OS X 10.10
+  - Linux Ubuntu 15.04
 
-Install [Sublime Text](http://www.sublimetext.com/2)  
+Install [Google Chrome](https://www.google.com/chrome/)  
+Windows 10/8/7 64-bit  
+
+Install [Sublime Text 2](http://www.sublimetext.com/2)  
 Windows 64 bit
 
 
@@ -194,7 +199,7 @@ From that point we are in Bash Shell but many things are missing
   - no support for scrolling, copy/paste, etc.
   - this is the worst command-line experience you can get
 
-Here a list of alternatives, see this article  
+We do not support `cmd.exe`, here a list of alternatives, see this article  
 [What are the best terminal emulators for Windows?](http://www.slant.co/topics/1552/compare/~cmder_vs_conemu_vs_mintty)
 
 ##### Mintty
@@ -256,6 +261,8 @@ Now go back to "Startup" and in "Specified named task" select `{Bash::CygWin bas
   - support ANSI colors
   - support copy/paste, scrolling, etc.
 
+For all those reasons either use **Mintty**, **ConEmu** or **Cmder** with a **Bash Shell**.
+
 #### Configuring your environment
 
   - Open a Terminal
@@ -305,9 +312,203 @@ This is mainly about editing your `.profile` to add environment variables, if yo
 
 If you can not or struggle to apply such configuration you should stop here, not trying to discourage you but what's coming next is much much more complex and so maybe you should get familiar with the Bash Shell and the Terminal first (you can find tons of tutorial online).
 
-#### Java and Flex SDK
+#### Java
 
-TODO
+We need Java to run **Ant** and compile with the **Flex SDK**.
+
+##### Java SDK
+Download a recent Java SDK (minimum Java 1.6)  
+[http://java.sun.com/javase/downloads/index.jsp](http://java.sun.com/javase/downloads/index.jsp)  
+[http://www.oracle.com/technetwork/java/javase/downloads/index.html](http://www.oracle.com/technetwork/java/javase/downloads/index.html)
+
+For example download [Java SE 8u65 / 8u66 SDK](http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html)  
+be sure to download the **Windows x64** version  
+[Java SE Development Kit 8u66](http://download.oracle.com/otn-pub/java/jdk/8u66-b18/jdk-8u66-windows-x64.exe)  
+once you clicked "Accept License Agreement",  
+click the link and it will download `jdk-8u66-windows-x64.exe`.
+
+Install `jdk-8u66-windows-x64.exe`  
+Remember the install path `C:\Program Files\Java\jdk1.8.0_66\`
+
+To be able to use Java from the command-line we need to configure our environment
+
+  - Open a Terminal
+  - go to your home directory  
+    `$ cd ~` or `$ CD $HOME`
+  - check if you have a `.profile`  
+    `$ ls -la`
+    - if not, create a `.profile`  
+      `$ touch .profile`
+  - edit it  
+    `$ nano .profile`
+
+**Alternatively** you can also edit `.profile` from Sublime Text  
+open the path `C:\cygwin\home\username\.profile`
+
+```bash
+export JAVA_HOME="/cygdrive/c/Program Files/Java/jdk1.8.0_66"
+
+export PATH="$JAVA_HOME/bin;$PATH"
+```
+**note:** don't forget the quotes, you need them to support spaces in the directory path eg. "Program Files"
+
+Apply the changes  
+`$ source .profile`
+
+Test Java  
+`$ java -version`
+
+You should obtain something like  
+```bash
+java version "1.8.0_66"
+Java(TM) SE Runtime Environment (build 1.8.0_66-b18)
+Java HotSpot(TM) 64-Bit Server VM (build 25.66-b18, mixed mode)
+```
+
+your `.profile` should look like the following (without comments)
+```bash
+export LANG=$(locale -uU)
+
+export EDITOR=nano
+export CLICOLOR=1
+export TERM=xterm-color
+export LSCOLORS=DxFxcxdxBxegedbxHxHcHd
+export LS_COLORS="di=01;33;40:ln=01;95;40:so=32;40:pi=33;40:ex=01;91;40:bd=34;46:cd=34;43:su=31;40:sg=01;97;40:tw=01;97;42:ow=01;97;43:"
+
+export JAVA_HOME="/cygdrive/c/Program Files/Java/jdk1.8.0_66"
+
+export PATH="$JAVA_HOME/bin;$PATH"
+
+alias ls="ls --color=auto"
+alias tree="tree -C"
+
+# if running bash
+if [ -n "${BASH_VERSION}" ]; then
+  if [ -f "${HOME}/.bashrc" ]; then
+    source "${HOME}/.bashrc"
+  fi
+fi
+```
+
+
+##### Ant
+
+Download Ant from [http://ant.apache.org/bindownload.cgi](http://ant.apache.org/bindownload.cgi).
+
+For example [apache-ant-1.9.6-bin.zip](http://apache.websitebeheerjd.nl//ant/binaries/apache-ant-1.9.6-bin.zip)
+
+**Optional:**  
+It would be nice to access download files form the command-line  
+in the terminal create a symlink  
+`$ ln -s /cygdrive/c/Users/$USER/Downloads downloads`  
+yes you can use an environmentvariable in the path  
+here `$USER` will resolve to your `username`
+
+Go to your download directory  
+`$ cd ~/downloads`
+
+Unzip the file  
+`$ unzip apache-ant-1.9.6-bin.zip`
+
+If you obtain  
+`-bash: unzip: command not found`  
+simply install it  
+`$ apt-cyg install unzip`
+
+Now we have many choices to install Ant
+  - move the directory to `C:\Program Files\`  
+    or even `C:\Program Files\Java\`
+  - move the directory to `/opt/local/share/java` (like with Mac OS X)
+  - move the directory to `/usr/share/ant` (like with Mac OS X)
+
+POSIX would want us to have an executable in `/usr/bin/ant`  
+so here what we gonna do  
+  - move the directory to `/usr/share/apache-ant-1.9.6`
+  - rename it to `/usr/share/ant`
+  - then add a symlink of `/usr/share/ant/bin/ant` to `/usr/bin/ant`
+  - then add the `ANT_HOME` env var to our `.profile`
+
+because it what seems the most POSIX standard way to do things.
+
+  - you are in the terminal
+  - you are in your `downloads` directory  
+    `$ cd ~/downloads`
+  - move the folder  
+    `$ mv apache-ant-1.9.6 /usr/share/apache-ant-1.9.6`
+  - you will get an error  
+    `mv: cannot move 'apache-ant-1.9.6' to '/usr/share/apache-ant-1.9.6': Permission denied`
+
+In fact, you would obtain the same error under Mac OS X and Linux,
+some directories and/or files can only be manipulated by the `root` user,
+and to do that you need to use the command `sudo`.
+
+The problem is that under Windows, there is no `root` user but an `Administrator` user.
+
+But ultimately you just need a way to elevate the privileges of your current user
+to be seen as the `root` user from the cygwin perspective.
+
+So let's do that and add a `sudo` command  
+(see [Stackoverflow - Root user/sudo equivalent in Cygwin?](http://stackoverflow.com/a/21024592/409685))
+
+go to the `bin` directory  
+`$ cd /bin`  
+create the `sudo` file  
+`$ touch sudo`  
+make it executable  
+`$ chmod +x sudo`  
+edit it  
+`$ nano sudo`
+
+with this content
+```bash
+#!/usr/bin/bash
+cygstart --action=runas "$@"
+```
+save and exit
+
+now let's try again
+  - you are in the terminal
+  - you are in your `downloads` directory  
+    `$ cd ~/downloads`
+  - move the folder  
+    `$ sudo mv apache-ant-1.9.6 /usr/share/apache-ant-1.9.6`  
+    you will get a popup, answer "Yes"
+  - now change your path to `/usr/share`  
+    `$ cd /usr/share`
+  - and rename `apache-ant-1.9.6` to `ant`  
+    you will get a popup, answer "Yes"
+  - you can go back to your home folder  
+    `$ cd ~`
+  - now create the symlink  
+    `$ ln -s /usr/share/ant/bin/ant /usr/bin/ant`
+
+Test if you can use Ant  
+`$ ant -version`
+
+You will obtain
+```bash
+Unable to locate tools.jar. Expected to find it in C:\Program Files\Java\jre1.8.0_66\lib\tools.jar
+Apache Ant(TM) version 1.9.6 compiled on June 29 2015
+```
+
+Something is missing, you need edit your `.profile`  
+`$ nano ~/.profile`
+
+add the following
+```bash
+export ANT_HOME=/usr/share/ant/
+```
+
+Apply the changes  
+`$ source ~/.profile`
+
+Try again  
+`$ ant -version`
+
+and now you should obtain  
+```bash
+Apache Ant(TM) version 1.9.6 compiled on June 29 2015
+```
 
 
 #### Visual Studio
