@@ -476,6 +476,7 @@ now let's try again
   - now change your path to `/usr/share`  
     `$ cd /usr/share`
   - and rename `apache-ant-1.9.6` to `ant`  
+    `$ sudo mv apache-ant-1.9.6/ ant`  
     you will get a popup, answer "Yes"
   - you can go back to your home folder  
     `$ cd ~`
@@ -491,7 +492,7 @@ Unable to locate tools.jar. Expected to find it in C:\Program Files\Java\jre1.8.
 Apache Ant(TM) version 1.9.6 compiled on June 29 2015
 ```
 
-Something is missing, you need edit your `.profile`  
+Something is missing, you need to edit your `.profile`  
 `$ nano ~/.profile`
 
 add the following
@@ -574,4 +575,3 @@ Here some more reference
   - Youtube [Gigabyte Brix GB-BXBT-2807 Fanless Mini PC - Disk Speed Test / Benhmark](https://www.youtube.com/watch?v=YKOjCUdMafs)  
     "pushing well over 250 megabytes per second in both reads and writes on an Intel 530 SSD"
   - [Geekbench Browser - GIGABYTE GB-BXBT-2807](http://browser.primatelabs.com/geekbench3/645197)
-
