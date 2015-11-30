@@ -531,7 +531,22 @@ For example: [Adobe Flex 4.6 SDK](http://download.macromedia.com/pub/flex/sdk/fl
     `$ unzip flex_sdk_4.6.zip -d 4_6`
   - do not delete "flex_sdk_4.6.zip"  
     we can reuse it in the future
+  - go into the "4_6" folder  
+    `$ cd 4_6/`
+  - test it  
+    `$ bin/mxmlc`
 
+You should get
+```bash
+Loading configuration file C:\sdk\flex\4_6\frameworks\flex-config.xml
+Adobe Flex Compiler (mxmlc)
+Version 4.6.0 build 23201
+Copyright (c) 2004-2011 Adobe Systems, Inc. All rights reserved.
+
+Error: a target file must be specified
+
+Use 'mxmlc -help' for information about using the command line.
+```
 
 Download the [Apache Flex SDK](http://flex.apache.org/download-binaries.html)  
 For example: [Apache Flex SDK 4.14.1](http://apache.mirrors.ovh.net/ftp.apache.org/dist/flex/4.14.1/binaries/apache-flex-sdk-4.14.1-bin.zip) (download from OVH)  
