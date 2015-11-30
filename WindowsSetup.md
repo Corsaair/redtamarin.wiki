@@ -428,8 +428,8 @@ so here what we gonna do
   - then add a symlink of `/usr/share/ant/bin/ant` to `/usr/bin/ant`
   - then add the `ANT_HOME` env var to our `.profile`
 
-because it what seems the most POSIX standard way to do things.
 
+Yep we do follow POSIX as much as we can, so let's do it:
   - you are in the terminal
   - you are in your `downloads` directory  
     `$ cd ~/downloads`
