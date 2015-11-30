@@ -591,6 +591,11 @@ Use 'mxmlc -help' for information about using the command line.
 
 #### Visual Studio
 
+Download [Visual Studio Community 2015](https://www.visualstudio.com/)  
+Install by clicking on `vs_community.exe`.
+
+
+
 TODO
 
 #### SDK
