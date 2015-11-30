@@ -511,6 +511,68 @@ and now you should obtain
 Apache Ant(TM) version 1.9.6 compiled on June 29 2015
 ```
 
+##### Flex SDK
+
+We want to install all SDK in the `C:\sdk` folder  
+and we want all Flex SDK to be in the `C:\sdk\flex` folder
+  - open the Terminal
+  - go to the C drive  
+    `$ cd /cygdrive/c`
+  - create the directories path  
+    `$ mkdir -p sdk/flex`
+
+Download the [Adobe Flex SDK](http://www.adobe.com/devnet/flex/flex-sdk-download.html)  
+For example: [Adobe Flex 4.6 SDK](http://download.macromedia.com/pub/flex/sdk/flex_sdk_4.6.zip)
+  - go into our flex sdk folders  
+    `$ cd /cygdrive/c/sdk/flex`
+  - download the Adobe Flex 4.6 SDK  
+    `$ wget http://download.macromedia.com/pub/flex/sdk/flex_sdk_4.6.zip`
+  - unzip it into the folder "4_6"  
+    `$ unzip flex_sdk_4.6.zip -d 4_6`
+  - do not delete "flex_sdk_4.6.zip"  
+    we can reuse it in the future
+
+
+Download the [Apache Flex SDK](http://flex.apache.org/download-binaries.html)  
+For example: [Apache Flex SDK 4.14.1](http://apache.mirrors.ovh.net/ftp.apache.org/dist/flex/4.14.1/binaries/apache-flex-sdk-4.14.1-bin.zip) (download from OVH)  
+List of mirrors: [mirrors Apache Flex SDK 4.14.1](http://www.apache.org/dyn/closer.lua/flex/4.14.1/binaries/apache-flex-sdk-4.14.1-bin.zip)
+  - go into our flex sdk folders  
+    `$ cd /cygdrive/c/sdk/flex`
+  - download the Apache Flex SDK 4.14.1  
+    `$ wget http://apache.mirrors.ovh.net/ftp.apache.org/dist/flex/4.14.1/binaries/apache-flex-sdk-4.14.1-bin.zip`
+  - unzip it into the folder "4_14_1"  
+    `$ unzip apache-flex-sdk-4.14.1-bin.zip -d 4_14_1`
+  - do not delete "apache-flex-sdk-4.14.1-bin.zip"  
+    we can reuse it in the future
+  - go into the "4_14_1" folder  
+    `$ cd 4_14_1/`
+  - complete the installation with the [Ant-based installer](https://cwiki.apache.org/confluence/display/FLEX/Installation+help#Installationhelp-Antinstaller)  
+    `$ ant -f installer.xml -Dair.sdk.version=3.0`
+    when asked questions answer "y" to all
+  - install the `playerglobal.swc`  
+    `$ mkdir -p frameworks/libs/player/11.1/`  
+    `$ wget http://download.macromedia.com/get/flashplayer/updaters/11/playerglobal11_1.swc -O frameworks/libs/player/11.1/playerglobal.swc`
+  - now create some environment properties  
+    `$ touch env.properties`  
+    `$ nano env.properties`  
+    add  
+    `env.PLAYERGLOBAL_HOME=c:/sdk/flex/4_14_1/frameworks/libs/player`
+  - make the binary files executable  
+    `$ chmod +x bin/*`
+  - test it  
+    `$ bin/mxmlc`
+
+You should get
+```bash
+Loading configuration file C:\sdk\flex\4_14_1\frameworks\flex-config.xml
+Apache Flex Compiler (mxmlc)
+Version 4.14.1 build 20150325
+Copyright 2015 The Apache Software Foundation.
+
+Error: a target file must be specified
+
+Use 'mxmlc -help' for information about using the command line.
+```
 
 #### Visual Studio
 
