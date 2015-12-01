@@ -592,7 +592,15 @@ Use 'mxmlc -help' for information about using the command line.
 #### Visual Studio
 
 Download [Visual Studio Community 2015](https://www.visualstudio.com/)  
-Install by clicking on `vs_community.exe`.
+Install it by double clicking on `vs_community.exe`.
+
+Let's remember the install path  
+`C:\Program Files (x86)\Microsoft Visual Studio 14.0`
+
+In [Choose the type of installation](https://msdn.microsoft.com/en-us/library/e2h7fzkw.aspx)  
+select **Custom**, then "Next"  
+select all (yes that's 35GB), then "Next"  
+click "Install" (yes it gonna take a while)
 
 
 
@@ -601,6 +609,19 @@ TODO
 #### SDK
 
 TODO
+
+Redtamarin
+----------
+
+We want to work from a folder named "work"
+  - open the Terminal
+  - go to the C drive  
+    `$ cd /cygdrive/c`
+  - create the directory "work"  
+    `$ mkdir work`
+
+TODO
+
 
 
 
