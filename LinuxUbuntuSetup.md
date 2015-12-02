@@ -1,4 +1,446 @@
 Linux Ubuntu Setup
 ==================
 
+Everything you have to install and setup to be able to compile Redtamarin under Ubuntu.
+
+The Basic
+---------
+
+We are installing a **Linux Ubuntu Desktop 15.10 64-bit**, simply [download an ISO from the Ubuntu web site](http://www.ubuntu.com/download/desktop).
+
+Once the system is installed, update  
+`$ sudo apt-get update`  
+`$ sudo apt-get upgrade`
+
+Also in "system settings / details"  
+check for available update  
+and update if necessary.
+
+Usually you would remote control a Linux desktop using [VNC](https://en.wikipedia.org/wiki/Virtual_Network_Computing),  
+but it is too slow, so we opted to use [RDP](https://en.wikipedia.org/wiki/Remote_Desktop_Protocol) instead (yes from Microsoft).
+
+First, install a SSH server  
+`$ sudo apt-get install openssh-server`  
+now from either Windows, Mac OS X or another Linux  
+you can ssh from a Bash Shell  
+`$ ssh username@192.168.0.123`.
+
+> ssh is convenient when you want to run something  
+without really using a GUI, like install a package, or run a build
+
+Second, let's install a RDP server  
+`$ sudo apt-get install xrdp`  
+> note: RDP listen on port 3389
+
+unless you see:  
+`Starting Remote Desktop Protocol Server    [ OK ]`  
+start the xrdp server  
+`$ sudo /etc/init.d/xrdp start`
+
+RDP work only with a 2D desktop   
+and so will not work with the default Unity desktop (which is 3D).
+
+install [Mate](http://wiki.mate-desktop.org)  
+$ sudo apt-get install ubuntu-mate-core ubuntu-mate-desktop
+
+Configure RDP to use a Mate session  
+`$ echo mate-session > ~/.xsession`  
+check the xrdp config to be sure we can reuse the session  
+`$ sudo nano /etc/xrdp/xrdp.ini`
+
+it should be  
+```bash
+[xrdp1]
+name=sesman-Xvnc
+lib=libvnc.so
+username=ask
+password=ask
+ip=127.0.0.1
+port=ask-1
+```
+if `port=ask`, change it to `port=ask-1`.
+
+now restart the server  
+`$ sudo service xrdp restart`
+
+to verify  
+`$ sudo /etc/init.d/xrdp status`  
+you should obtain
+```bash
+ * Checking status of Remote Desktop Protocol Server xrdp    [ OK ]
+ * Checking status of RDP Session Manager sesman             [ OK ]
+```
+
+When you will connect to this Linux from another machine using a RDP client,
+it may not work right from the first time, but try to reconnect a 2nd time
+and there it should work.
+
+Depending on your Ubuntu version you may run into issues,
+check this [c-nergy blog, Category: XRDP](http://c-nergy.be/blog/?cat=79)
+which contain lots of infos, setup etc. about xrdp config under Linux.
+
+
+To remote control the machine
+  - from Windows 7, 8, 8.1, 10  
+    Remote Desktop (client) is available by default
+  - from Mac OS X install  
+    [Microsoft Remote Desktop](https://itunes.apple.com/en/app/microsoft-remote-desktop/id715768417?mt=12)
+  - from Linux Ubuntu install  
+    [rdesktop](http://manpages.ubuntu.com/manpages/saucy/man1/rdesktop.1.html)  
+    [GNOME frontend for the rdesktop client](https://apps.ubuntu.com/cat/applications/grdesktop/)
+
+The "optional", install whatever you need as a developer like Windows Update, Google Chrome, Flash Debug version, Adobe AIR, your preferred code editor, etc. 
+
+
+The Development Stack
+---------------------
+
+From that point, we install what we consider the "essential", and yes it will certainly be biased toward specific tools but it's what we're going with because we know it works, if you don't install those for whatever reasons we will not be able to help or support you.
+
+
+#### Basic
+
+Install [Google Chrome](https://www.google.com/chrome/)  
+Linux 64 bit .deb (For Debian/Ubuntu)
+
+Install [Sublime Text 2](http://www.sublimetext.com/2)  
+Linux 64 bit
+
+In the Terminal   
+following [How to Install Sublime Text 2 on Ubuntu 14.04](http://monkeyhacks.com/post/how-to-install-sublime-text-2-on-ubuntu-14-04)
+  - go to your download directory  
+    `$ cd ~/Downloads`
+  - unzip it  
+    `$ tar xf Sublime\ Text\ 2.0.2\ x64.tar.bz2`
+  - move the files into your "opt" folder  
+    `$ sudo mv Sublime\ Text\ 2 /opt/`
+  - create a symlink so you can launch it from the Terminal  
+    `$ sudo ln -s /opt/Sublime\ Text\ 2/sublime_text /usr/bin/subl`
+
+Because we use Mate, adding a menu entry is done this way
+  - go into "System / Preferences / Look and Feel / main Menu"
+  - select "Applications"
+  - select "programming" (on the right) and check it
+  - select "programming" (on the left)
+  - click "New Item"
+  - input those infos
+    - name: "Sublime"
+    - command: "/opt/Sublime Text 2/sublime_text"
+    - you can double click the icon and change it  
+      look into `/opt/Sublime Text 2/Icon/48x48/`
+
+#### Command-line
+
+Everything is in place you already have a Terminal and a Bash Shell.
+
+To open the Terminal, click "Applications / System Tools / MATE Terminal".
+
+You should get a prompt looking like this
+```bash
+username@machine:~$
+```
+
+Now let's install some tools  
+`$ sudo apt-get install tree pkg-config unzip unrar`  
+`$ sudo apt-get install automake autoconf build-essential devscripts libtool patch`  
+`$ sudo apt-get install subversion ant mercurial git-all`  
+
+
+#### Configuring your environment
+
+  - Open a Terminal
+  - go to your home directory  
+    `$ cd ~` or `$ CD $HOME`
+  - check if you have a `.profile`  
+    `$ ls -la`
+    - if not, create a `.profile`  
+      `$ touch .profile`
+  - edit it  
+    `$ nano .profile`
+
+Right at the end of the file add
+```bash
+...
+
+# if running bash
+if [ -n "$BASH_VERSION" ]; then
+    # include .bashrc if it exists
+    if [ -f "$HOME/.bashrc" ]; then
+        . "$HOME/.bashrc"
+    fi
+fi
+
+# set PATH so it includes user's private bin if it exists
+if [ -d "$HOME/bin" ] ; then
+    PATH="$HOME/bin:$PATH"
+fi
+
+export EDITOR=nano
+export CLICOLOR=1
+export TERM=xterm-color
+export LSCOLORS=DxFxcxdxBxegedbxHxHcHd
+export LS_COLORS="di=01;33;40:ln=01;95;40:so=32;40:pi=33;40:ex=01;91;40:bd=34;46:cd=34;43:su=31;40:sg=01;97;40:tw=01;97;42:ow=01;97;43:"
+
+```
+
+To apply the changes  
+`$ source .profile`
+
+If you don't have `tree` installed  
+`$ apt-get install tree`
+
+Now try to do a `ls -la` or a `tree -L 1 /usr` and you should have some nice colors in your terminal.
+
+This is mainly about editing your `.profile` to add environment variables, if you want a custom color scheme use the [LSCOLORS configurator](http://geoff.greer.fm/lscolors/), also look at [Configuring LS_COLORS](http://www.bigsoft.co.uk/blog/index.php/2008/04/11/configuring-ls_colors) and [Colorizing the Terminal](http://krypted.com/tag/lscolors/).
+
+If you can not or struggle to apply such configuration you should stop here, not trying to discourage you but what's coming next is much much more complex and so maybe you should get familiar with the Bash Shell and the Terminal first (you can find tons of tutorial online).
+
+#### Java
+
+We need Java to run **Ant** and compile with the **Flex SDK**.
+
+##### Java SDK
+
+Install the default Java SDK  
+`$ sudo apt-get install default-jdk`
+
+Test Java  
+`$ java -version`
+
+You should obtain something lke
+```bash
+$ java -version
+java version "1.7.0_91"
+OpenJDK Runtime Environment (IcedTea 2.6.3) (7u91-2.6.3-0ubuntu0.15.04.1)
+OpenJDK 64-Bit Server VM (build 24.91-b01, mixed mode)
+```
+
+Test `JAVA_HOME`  
+`$ echo $JAVA_HOME`  
+if the result is empty we need to configure our environment
+
+But first we need to find where java is installed  
+`$ which java`  
+output: `/usr/bin/java`  
+`$ ls -la /usr/bin/java`  
+output: `/usr/bin/java -> /etc/alternatives/java`  
+`$ ls -la /etc/alternatives/java`  
+output: `/etc/alternatives/java -> /usr/lib/jvm/java-7-openjdk-amd64/jre/bin/java`
+
+  - Open a Terminal
+  - go to your home directory  
+    `$ cd ~` or `$ CD $HOME`
+  - check if you have a `.profile`  
+    `$ ls -la`
+    - if not, create a `.profile`  
+      `$ touch .profile`
+  - edit it  
+    `$ nano .profile`
+
+```bash
+export JAVA_HOME=/usr/lib/jvm/java-7-openjdk-amd64/
+
+export PATH="$JAVA_HOME/bin:$PATH"
+```
+
+Apply the changes  
+`$ source .profile`
+
+your `.profile` should look like the following (without comments)
+```bash
+# if running bash
+if [ -n "$BASH_VERSION" ]; then
+    # include .bashrc if it exists
+    if [ -f "$HOME/.bashrc" ]; then
+	. "$HOME/.bashrc"
+    fi
+fi
+
+# set PATH so it includes user's private bin if it exists
+if [ -d "$HOME/bin" ] ; then
+    PATH="$HOME/bin:$PATH"
+fi
+
+export EDITOR=nano
+export CLICOLOR=1
+export TERM=xterm-color
+export LSCOLORS=DxFxcxdxBxegedbxHxHcHd
+export LS_COLORS="di=01;33;40:ln=01;95;40:so=32;40:pi=33;40:ex=01;91;40:bd=34;46:cd=34;43:su=31;40:sg=01;97;40:tw=01;97;42:ow=01;97;43:"
+
+#export JAVA_HOME=/usr/lib/jvm/java-7-openjdk-amd64/
+
+#export PATH="$JAVA_HOME/bin:$PATH"
+```
+
+##### Ant
+
+Install Ant  
+`$ sudo apt-get install ant`
+
+Test if you can use Ant  
+`$ ant -version`
+
+You will obtain
+```bash
+Apache Ant(TM) version 1.9.4 compiled on January 27 2015
+```
+
+All is working but for "same config everywhere" sake  
+`$ nano ~/.profile`
+
+add the following
+```bash
+export ANT_HOME=/usr/share/ant/
+```
+
+##### Flex SDK
+
+We want to install all SDK in the `/sdk` folder  
+and we want all Flex SDK to be in the `/sdk/flex` folder
+  - open the Terminal
+  - go to the root  
+    `$ cd /`
+  - create the directories path  
+    `$ sudo mkdir -p /sdk/flex`
+  - make the directory and subdirectories accessible by anyone  
+    `$ sudo chmod -R 777 sdk/`
+
+Download the [Adobe Flex SDK](http://www.adobe.com/devnet/flex/flex-sdk-download.html)  
+For example: [Adobe Flex 4.6 SDK](http://download.macromedia.com/pub/flex/sdk/flex_sdk_4.6.zip)
+  - go into our flex sdk folders  
+    `$ cd /sdk/flex`
+  - download the Adobe Flex 4.6 SDK  
+    `$ wget http://download.macromedia.com/pub/flex/sdk/flex_sdk_4.6.zip`
+  - unzip it into the folder "4_6"  
+    `$ unzip flex_sdk_4.6.zip -d 4_6`
+  - do not delete "flex_sdk_4.6.zip"  
+    we can reuse it in the future
+  - go into the "4_6" folder  
+    `$ cd 4_6/`
+  - test it  
+    `$ bin/mxmlc`
+
+You should get
+```bash
+Loading configuration file /sdk/flex/4_6/frameworks/flex-config.xml
+Adobe Flex Compiler (mxmlc)
+Version 4.6.0 build 23201
+Copyright (c) 2004-2011 Adobe Systems, Inc. All rights reserved.
+
+Error: a target file must be specified
+
+Use 'mxmlc -help' for information about using the command line.
+```
+
+Download the [Apache Flex SDK](http://flex.apache.org/download-binaries.html)  
+For example: [Apache Flex SDK 4.14.1](http://apache.mirrors.ovh.net/ftp.apache.org/dist/flex/4.14.1/binaries/apache-flex-sdk-4.14.1-bin.zip) (download from OVH)  
+List of mirrors: [mirrors Apache Flex SDK 4.14.1](http://www.apache.org/dyn/closer.lua/flex/4.14.1/binaries/apache-flex-sdk-4.14.1-bin.zip)
+  - go into our flex sdk folders  
+    `$ cd /sdk/flex`
+  - download the Apache Flex SDK 4.14.1  
+    `$ wget http://apache.mirrors.ovh.net/ftp.apache.org/dist/flex/4.14.1/binaries/apache-flex-sdk-4.14.1-bin.zip`
+  - unzip it into the folder "4_14_1"  
+    `$ unzip apache-flex-sdk-4.14.1-bin.zip -d 4_14_1`
+  - do not delete "apache-flex-sdk-4.14.1-bin.zip"  
+    we can reuse it in the future
+  - go into the "4_14_1" folder  
+    `$ cd 4_14_1/`
+  - complete the installation with the [Ant-based installer](https://cwiki.apache.org/confluence/display/FLEX/Installation+help#Installationhelp-Antinstaller)  
+    `$ ant -f installer.xml -Dair.sdk.version=2.6`
+    when asked questions answer "y" to all
+  - install the `playerglobal.swc`  
+    `$ mkdir -p frameworks/libs/player/11.1/`  
+    `$ wget http://download.macromedia.com/get/flashplayer/updaters/11/playerglobal11_1.swc -O frameworks/libs/player/11.1/playerglobal.swc`
+  - now create some environment properties  
+    `$ touch env.properties`  
+    `$ nano env.properties`  
+    add  
+    `env.PLAYERGLOBAL_HOME=/sdk/flex/4_14_1/frameworks/libs/player`
+  - make the binary files executable  
+    `$ chmod +x bin/*`
+  - test it  
+    `$ bin/mxmlc`
+
+You should get
+```bash
+Loading configuration file /sdk/flex/4_14_1/frameworks/flex-config.xml
+Apache Flex Compiler (mxmlc)
+Version 4.14.1 build 20150325
+Copyright 2015 The Apache Software Foundation.
+
+Error: a target file must be specified
+
+Use 'mxmlc -help' for information about using the command line.
+```
+
+#### GCC
+
+Find your GCC version  
+`$ gcc --version`
+
+You should obtain something like
+```bash
+gcc (Ubuntu 4.9.2-10ubuntu13) 4.9.2
+Copyright (C) 2014 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+```
+
+List all the GCC installed  
+`$ dpkg -l | grep gcc | awk '{print $2}'`
+
+You should obtain something like
+```bash
+gcc
+gcc-4.8
+gcc-4.8-base:amd64
+gcc-4.9
+gcc-4.9-base:amd64
+gcc-5-base:amd64
+lib32gcc-4.9-dev
+lib32gcc1
+libgcc-4.8-dev:amd64
+libgcc-4.9-dev:amd64
+libgcc1:amd64
+libx32gcc-4.9-dev
+libx32gcc1
+```
+
+As you can see we have 2 versions: **4.8** and **4.9**.
+
+We want many things
+  - use gcc 4.8
+  - support 32-bit compilation
+  - support 64-bit compilation
+
 TODO
+
+To support 32-bit compilation we need  
+`$ sudo apt-get install libc6-dev-i386`
+
+and we also need the multilib to support  
+cross-compiling 32-bit and 64-bit  
+`$ sudo apt-get install gcc-multilib g++-multilib`
+
+
+TODO
+
+#### SDK
+
+TODO
+
+
+Redtamarin
+----------
+
+We want to work from a folder named "work"
+  - open the Terminal
+  - go to the root  
+    `$ cd /`
+  - create the directory "work"  
+    `$ sudo mkdir work`
+  - make the directory and subdirectories accessible by anyone  
+    `$ sudo chmod -R 777 work/`
+
+TODO
+
