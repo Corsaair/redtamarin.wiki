@@ -56,9 +56,9 @@ lib=libvnc.so
 username=ask
 password=ask
 ip=127.0.0.1
-port=ask-1
+port=-1
 ```
-if `port=ask`, change it to `port=ask-1`.
+if `port=ask` or `port=ask-1`, change it to `port=-1`.
 
 now restart the server  
 `$ sudo service xrdp restart`
