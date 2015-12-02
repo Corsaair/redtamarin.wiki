@@ -444,3 +444,70 @@ We want to work from a folder named "work"
 
 TODO
 
+Misc.
+-----
+
+#### Create a bootable USB to install Ubuntu
+
+Follow the instructions from [How to create a bootable USB stick on OS X](http://www.ubuntu.com/download/desktop/create-a-usb-stick-on-mac-osx).
+
+Under Mac OS X Yosemite I used
+> Create a bootable USB from the Terminal
+>
+>  1. Convert the .iso file to .img using the convert option of hdiutil  
+>     `$ hdiutil convert -format UDRW -o ubuntu-15.10-desktop-amd64.img ubuntu-15.10-desktop-amd64.iso`  
+>     `$ mv ubuntu-15.10-desktop-amd64.img.dmg ubuntu-15.10-desktop-amd64.img`
+>
+>  2. get the current list of devices  
+>     `$ diskutil list`
+>
+>  3. insert the USB key
+>
+>  4. get the current list of devices  
+>     `$ diskutil list`
+>
+>     determine the device node assigned to your flash media (e.g. /dev/disk2)
+>
+>     in my case:
+>     ```
+>		/dev/disk2
+>		   #:                       TYPE NAME                    SIZE       IDENTIFIER
+>		   0:     FDisk_partition_scheme                        *8.0 GB     disk2
+>		   1:                 DOS_FAT_32 TEST                    8.0 GB     disk2s1
+>    ```
+>  5. unmount the disk  
+>     `$ diskutil unmountDisk /dev/disk2`
+>
+>     you should get  
+>     `Unmount of all volumes on disk2 was successful`
+>
+>  6. write the img to the disk  
+>     `$ sudo dd if=ubuntu-15.10-desktop-amd64.img of=/dev/rdisk2 bs=1m`
+>
+>     wait ...
+>
+>     you should get
+>     ```
+>		1123+1 records in
+>		1123+1 records out
+>		1178386432 bytes transferred in 88.655119 secs (13291804 bytes/sec)
+>     ```
+>     and also a popup window  
+>     "The disk you inserted was not readable by this computer"  
+>      [initialize...]                        [ignore] [eject]  
+>      you can click ignore or eject
+>
+>  7. Eject the USB key  
+>     `$ diskutil eject /dev/disk2`
+
+
+#### Hardware
+This is related to the [Hardware Setup](HardwareSetup) with the Gigabyte GB-BXBT-2807.
+
+In the BIOS (firmware), see [Ubuntu UEFI help](https://help.ubuntu.com/community/UEFI)
+  - disable QuickBoot/FastBoot
+  - disable Intel Smart Response Technology (SRT)
+  - disable SecureBoot
+
+During the setup at "Allocate drive space", chose "Erase disk and install Ubuntu".
+
