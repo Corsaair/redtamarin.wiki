@@ -143,7 +143,7 @@ username@machine:~$
 Now let's install some tools  
 `$ sudo apt-get install tree pkg-config unzip unrar`  
 `$ sudo apt-get install automake autoconf build-essential devscripts libtool patch`  
-`$ sudo apt-get install subversion ant mercurial git-all`  
+`$ sudo apt-get install subversion ant mercurial git-core git-svn`  
 
 
 #### Configuring your environment
