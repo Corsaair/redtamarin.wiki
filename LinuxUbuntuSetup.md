@@ -619,6 +619,138 @@ The Subversion `trunk` is always synched with the Git `master` branch.
   - checkout the repo  
     `$ svn checkout https://github.com/Corsaair/redtamarin/trunk .`
 
+#### Running the Build and Compiling
+
+From the root of the project
+```bash
+.
+├── build
+├── build.xml
+├── changelog.txt
+├── extras
+├── license.txt
+├── README.md
+├── readme.txt
+└── src
+```
+
+Go into the `build/` directory
+```bash
+.
+├── ant
+├── common.properties
+├── comp
+├── compile.properties
+├── doc
+├── shell
+├── targets
+├── tasks
+├── tpl
+└── version.properties
+```
+
+Create your `user.properties`  
+`$ cp common.properties user.properties`
+
+The first thing you need to configure is the path of the Flex SDK  
+`FLEX_HOME_NIX = /sdk/flex/4_6`  
+by default we use the Flex SDK v4.6  
+but you can use any version  
+for ex: `FLEX_HOME_NIX = /sdk/flex/4_14_1`
+
+After that you need to scroll to  
+`#### BUILD OPTIONS ####`
+
+Here the main option categories
+```bash
+build.binaries = true
+build.documentation = false
+build.components = false
+build.sdk = false
+```
+
+Each category have more options
+
+`build.binaries`  
+compile the redtamarin shell binaries
+  - `build.32bit = true`  
+     compile 32-bit targets
+  - `build.64bit = false`  
+     compile 64-bit targets
+  - `build.release = true`  
+     compile the release targets  
+     eg. `redshell`
+  - `build.debug = false`  
+     compile the debug targets  
+     eg. `redshell_d`
+  - `build.debugger = false`  
+    compile the debugger targets
+     eg. `redshell_dd`
+
+All those sub-options are accumulable
+
+for example
+```bash
+build.binaries = true
+build.32bit = true
+build.64bit = false
+build.release = true
+build.debug = false
+build.debugger = false
+```
+will produce only 1x 32-bit executable: `redshell`
+
+another example
+```bash
+build.binaries = true
+build.32bit = true
+build.64bit = false
+build.release = true
+build.debug = true
+build.debugger = true
+```
+will produce only 3x 32-bit executable: `redshell`, `redshell_d` and `redshell_dd`
+
+yet another example
+```bash
+build.binaries = true
+build.32bit = true
+build.64bit = true
+build.release = false
+build.debug = false
+build.debugger = true
+```
+will produce only 1x 32-bit executable: `redshell_dd`  
+and will produce only 1x 64-bit executable: `redshell_dd`
+
+You will find the executables in `bin-release/linux`
+```bash
+.
+└── linux
+    ├── 32
+    │   ├── debug
+    │   │   └── redshell_d
+    │   ├── debugger
+    │   │   └── redshell_dd
+    │   └── release
+    │       └── redshell
+    └── 64
+        ├── debug
+        │   └── redshell_d
+        ├── debugger
+        │   └── redshell_dd
+        └── release
+            └── redshell
+```
+**note:**  
+with our [Hardware Setup](HardwareSetup)  
+each compilation take about 10 minutes,  
+if you compile all 6x targets it will then  
+take a bit more than 1 hour.
+
+
+
+
 #### Making a Pull Request
 
 If you prefer to work with git, you can make a pull request like with any other Github project.
