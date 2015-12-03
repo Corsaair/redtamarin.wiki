@@ -195,6 +195,50 @@ This is mainly about editing your `.profile` to add environment variables, if yo
 
 If you can not or struggle to apply such configuration you should stop here, not trying to discourage you but what's coming next is much much more complex and so maybe you should get familiar with the Bash Shell and the Terminal first (you can find tons of tutorial online).
 
+#### Configuring your environment for XRDP
+
+  - Open a Terminal
+  - edit the XRDP start script  
+    `$ sudo nano /etc/xrdp/startwm.sh`
+  - before the line `. /etc/X11/Xsession`  
+    add  
+    `. /etc/environment`  
+    `. /etc/profile`
+
+you should have something looking like
+```bash
+#!/bin/sh
+
+if [ -r /etc/default/locale ]; then
+  . /etc/default/locale
+  export LANG LANGUAGE
+fi
+
+. /etc/environment
+
+. /etc/profile
+
+. /etc/X11/Xsession
+
+```
+
+#### About Terminal, Shell and dotfiles
+
+If you use `ssh` to connect to a remote machine,  
+it will read your `.profile` because you "login".
+
+But if you open the Terminal or MATE Terminal within an RDP session  
+your `.profile` will not be read because you are already logged in,  
+eg. you're using a non-login interactive shell.
+
+We define all our config etc. in the `.profile`  
+so in this case you need to load the `.profile` manually  
+eg. `$ source .profile` (if you are already in your home directory)  
+or `$ source $HOME/.profile`  
+or `$ source ~/.profile`
+
+
+
 #### Java
 
 We need Java to run **Ant** and compile with the **Flex SDK**.
@@ -510,4 +554,3 @@ In the BIOS (firmware), see [Ubuntu UEFI help](https://help.ubuntu.com/community
   - disable SecureBoot
 
 During the setup at "Allocate drive space", chose "Erase disk and install Ubuntu".
-
