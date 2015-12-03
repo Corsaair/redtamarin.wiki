@@ -468,8 +468,6 @@ We want many things
   - support 32-bit compilation
   - support 64-bit compilation
 
-TODO
-
 Install gcc v4.8  
 `$ sudo apt-get install gcc-4.8`
 
@@ -587,7 +585,108 @@ We want to work from a folder named "work"
   - make the directory and subdirectories accessible by anyone  
     `$ sudo chmod -R 777 work/`
 
-TODO
+#### About Repositories and Workflow
+
+The RedTamarin sources are hosted on a private subversion server: http://dev.corsaair.com
+
+The code is mirrored on Github: https://github.com/Corsaair/redtamarin
+
+The Subversion `trunk` is always synched with the Git `master` branch.
+
+
+#### Checkout the Code with Git
+
+  - open a Terminal
+  - go to the work folder  
+    `$ cd /work`
+  - create a directory  
+    `$ mkdir redtamarin-git`
+  - enter it  
+    `$ cd redtamarin-git`
+  - clone the repo  
+    `$ git clone https://github.com/Corsaair/redtamarin.git .`
+
+#### Checkout the Code with Subversion
+
+  - open a Terminal
+  - go to the work folder  
+    `$ cd /work`
+  - create a directory  
+    `$ mkdir redtamarin-svn`
+  - enter it  
+    `$ cd redtamarin-svn`
+  - checkout the repo  
+    `$ svn checkout https://github.com/Corsaair/redtamarin/trunk .`
+
+#### Making a Pull Request
+
+If you prefer to work with git, you can make a pull request like with any other Github project.
+
+After review, comments etc. if the pull request is accepted here what happen
+  - I will grab the patch from `.../pull/123.patch` into a file `123.patch`
+  - apply it to the current `trunk/`
+  - test it
+  - then create a comment file `123.comment`
+  - and finally commit/merge into the `trunk/`
+
+From that point I move into the local git-svn clone  
+apply the changes  
+`$ git svn rebase --use-log-author`  
+and push back the changes to the git mirror  
+`$ git push origin master`
+
+By using `--use-log-author`, the changes will applied with your Github username
+
+> --use-log-author
+> When retrieving svn commits into Git (as part of fetch,
+> rebase, or dcommit operations), look for the first From:
+> or Signed-off-by: line in the log message and use that as
+> the author string.
+
+In the commits it will appears as "username committed with zwetan From 1ab2c3d4" (`username` being your user name) and you will appears in the list of commitors.
+
+After that I will close the pull request.
+
+
+#### Submitting a Patch
+
+If you prefer to work with subversion, you will need to create a patch.
+
+For example:  
+`$ svn diff redtamarin-svn > example.txt`  
+don't use the `.patch` extension,  
+use the `.txt` extension
+
+From there
+  - Create an issue in Github
+  - add your `example.txt` file as an attachment
+  - use the comment to describe your patch
+
+After review, comments etc. if the patch is accepted here what happen
+  - I will grab the patch from the attachment into a file `123.patch`
+  - apply it to the current `trunk/`
+  - test it
+  - then create a comment file `123.comment`  
+    starting with a "From: username <username@domain.com>"  
+    or starting with "From: username" (if you don't provide your email)  
+    followed by a copy/paste of the Github issue comment
+  - and finally commit/merge into the `trunk/`
+
+example:
+```txt
+From: username
+
+I modified some stuff that do this and that.
+```
+
+From that point I move into the local git-svn clone  
+apply the changes  
+`$ git svn rebase --use-log-author`  
+and push back the changes to the git mirror  
+`$ git push origin master`
+
+By using `--use-log-author`, the changes will applied with your Github username.
+
 
 Misc.
 -----
