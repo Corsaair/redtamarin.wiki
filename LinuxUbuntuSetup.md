@@ -443,33 +443,25 @@ Find your GCC version
 
 You should obtain something like
 ```bash
-gcc (Ubuntu 4.9.2-10ubuntu13) 4.9.2
-Copyright (C) 2014 Free Software Foundation, Inc.
+gcc (Ubuntu 5.2.1-22ubuntu2) 5.2.1 20151010
+Copyright (C) 2015 Free Software Foundation, Inc.
 This is free software; see the source for copying conditions.  There is NO
 warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
 ```
 
 List all the GCC installed  
-`$ dpkg -l | grep gcc | awk '{print $2}'`
+`$ dpkg -l | grep "gcc" | awk '{print $2}' | grep "gcc"`
 
 You should obtain something like
 ```bash
 gcc
-gcc-4.8
-gcc-4.8-base:amd64
-gcc-4.9
-gcc-4.9-base:amd64
+gcc-5
 gcc-5-base:amd64
-lib32gcc-4.9-dev
-lib32gcc1
-libgcc-4.8-dev:amd64
-libgcc-4.9-dev:amd64
+libgcc-5-dev:amd64
 libgcc1:amd64
-libx32gcc-4.9-dev
-libx32gcc1
 ```
 
-As you can see we have 2 versions: **4.8** and **4.9**.
+As you can see we have gcc v5.
 
 We want many things
   - use gcc 4.8
@@ -478,15 +470,105 @@ We want many things
 
 TODO
 
-To support 32-bit compilation we need  
-`$ sudo apt-get install libc6-dev-i386`
+Install gcc v4.8  
+`$ sudo apt-get install gcc-4.8`
 
-and we also need the multilib to support  
-cross-compiling 32-bit and 64-bit  
-`$ sudo apt-get install gcc-multilib g++-multilib`
+Install g++ v4.8  
+`$ sudo apt-get install g++-4.8`
 
+Verify the versions installed  
+`$ gcc --version`  
+```bash
+gcc (Ubuntu 5.2.1-22ubuntu2) 5.2.1 20151010
+Copyright (C) 2015 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+```
 
-TODO
+`$ g++ --version`  
+```bash
+g++ (Ubuntu 5.2.1-22ubuntu2) 5.2.1 20151010
+Copyright (C) 2015 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+```
+
+`$ ls -la /usr/bin/gcc`  
+output: `/usr/bin/gcc -> gcc-5`
+
+`$ ls -la /usr/bin/g++`  
+output: `/usr/bin/g++ -> g++-5`
+
+First we erase the current update-alternatives setup for gcc and g++  
+`$ sudo update-alternatives --remove-all gcc`  
+`$ sudo update-alternatives --remove-all g++`
+
+It's OK if you receive errors such as  
+`update-alternatives: error: no alternatives for gcc`  
+`update-alternatives: error: no alternatives for g++`
+
+Install the alternatives  
+
+```bash
+$ sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-4.8 10
+$ sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-5 20
+
+$ sudo update-alternatives --install /usr/bin/g++ g++ /usr/bin/g++-4.8 10
+$ sudo update-alternatives --install /usr/bin/g++ g++ /usr/bin/g++-5 20
+
+$ sudo update-alternatives --install /usr/bin/cc cc /usr/bin/gcc 30
+$ sudo update-alternatives --set cc /usr/bin/gcc
+
+$ sudo update-alternatives --install /usr/bin/c++ c++ /usr/bin/g++ 30
+$ sudo update-alternatives --set c++ /usr/bin/g++
+```
+
+Configure the alternatives  
+```bash
+$ sudo update-alternatives --config gcc
+$ sudo update-alternatives --config g++
+```
+
+It will show you a menu of different versions of gcc installed on the system, **select 4.8**
+```bash
+There are 2 choices for the alternative gcc (providing /usr/bin/gcc).
+
+  Selection    Path              Priority   Status
+------------------------------------------------------------
+* 0            /usr/bin/gcc-5     20        auto mode
+  1            /usr/bin/gcc-4.8   10        manual mode
+  2            /usr/bin/gcc-5     20        manual mode
+
+Press <enter> to keep the current choice[*], or type selection number: 1
+update-alternatives: using /usr/bin/gcc-4.8 to provide /usr/bin/gcc (gcc) in manual mode
+```
+
+now test the versions again
+
+`$ gcc --version`  
+```bash
+gcc (Ubuntu 4.8.5-1ubuntu1) 4.8.5
+Copyright (C) 2015 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+```
+
+`$ g++ --version`  
+```bash
+g++ (Ubuntu 4.8.5-1ubuntu1) 4.8.5
+Copyright (C) 2015 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+```
+
+Install the gcc v4.8 multilib  
+(which allow to compile for both 32-bit and 64-bit)  
+`$ sudo apt-get install gcc-4.8-multilib`
+
+Install the g++ v4.8 multilib  
+(which allow to compile for both 32-bit and 64-bit)  
+`$ sudo apt-get install g++-4.8-multilib`
+
 
 #### SDK
 
