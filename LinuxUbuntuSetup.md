@@ -254,13 +254,16 @@ We need Java to run **Ant** and compile with the **Flex SDK**.
 
 ##### Java SDK
 
-Install the default Java SDK  
+Verify if you have Java  
+`$ java -version`
+
+If not, install the default Java SDK  
 `$ sudo apt-get install default-jdk`
 
 Test Java  
 `$ java -version`
 
-You should obtain something lke
+You should obtain something like
 ```bash
 $ java -version
 java version "1.7.0_91"
@@ -301,6 +304,10 @@ Apply the changes
 
 your `.profile` should look like the following (without comments)
 ```bash
+export TERM=xterm-color
+export force_color_prompt=yes
+
+
 # if running bash
 if [ -n "$BASH_VERSION" ]; then
     # include .bashrc if it exists
@@ -320,9 +327,9 @@ export TERM=xterm-color
 export LSCOLORS=DxFxcxdxBxegedbxHxHcHd
 export LS_COLORS="di=01;33;40:ln=01;95;40:so=32;40:pi=33;40:ex=01;91;40:bd=34;46:cd=34;43:su=31;40:sg=01;97;40:tw=01;97;42:ow=01;97;43:"
 
-#export JAVA_HOME=/usr/lib/jvm/java-7-openjdk-amd64/
+export JAVA_HOME=/usr/lib/jvm/java-7-openjdk-amd64/
 
-#export PATH="$JAVA_HOME/bin:$PATH"
+export PATH="$JAVA_HOME/bin:$PATH"
 ```
 
 ##### Ant
