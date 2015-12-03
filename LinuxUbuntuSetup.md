@@ -637,7 +637,7 @@ and push back the changes to the git mirror
 
 By using `--use-log-author`, the changes will applied with your Github username
 
-> --use-log-author
+> --use-log-author  
 > When retrieving svn commits into Git (as part of fetch,
 > rebase, or dcommit operations), look for the first From:
 > or Signed-off-by: line in the log message and use that as
