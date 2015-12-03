@@ -6,7 +6,8 @@ Everything you have to install and setup to be able to compile Redtamarin under 
 The Basic
 ---------
 
-We are installing a **Linux Ubuntu Desktop 15.10 64-bit**, simply [download an ISO from the Ubuntu web site](http://www.ubuntu.com/download/desktop).
+We are installing a **Linux Ubuntu Desktop 15.10 64-bit**,  
+simply [download an ISO from the Ubuntu web site](http://www.ubuntu.com/download/desktop).
 
 Once the system is installed, update  
 `$ sudo apt-get update`  
@@ -41,7 +42,7 @@ RDP work only with a 2D desktop
 and so will not work with the default Unity desktop (which is 3D).
 
 install [Mate](http://wiki.mate-desktop.org)  
-$ sudo apt-get install ubuntu-mate-core ubuntu-mate-desktop
+`$ sudo apt-get install ubuntu-mate-core ubuntu-mate-desktop`
 
 Configure RDP to use a Mate session  
 `$ echo mate-session > ~/.xsession`  
