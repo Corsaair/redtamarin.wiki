@@ -638,9 +638,9 @@ and push back the changes to the git mirror
 By using `--use-log-author`, the changes will applied with your Github username
 
 > --use-log-author  
-> When retrieving svn commits into Git (as part of fetch,
-> rebase, or dcommit operations), look for the first From:
-> or Signed-off-by: line in the log message and use that as
+> When retrieving svn commits into Git (as part of fetch,  
+> rebase, or dcommit operations), look for the first From:  
+> or Signed-off-by: line in the log message and use that as  
 > the author string.
 
 In the commits it will appears as "username committed with zwetan From 1ab2c3d4" (`username` being your user name) and you will appears in the list of commitors.
@@ -687,6 +687,9 @@ and push back the changes to the git mirror
 
 By using `--use-log-author`, the changes will applied with your Github username.
 
+In the commits it will appears as "username committed with zwetan" (`username` being your user name) and you will appears in the list of commitors.
+
+After that I will close the issue.
 
 Misc.
 -----
