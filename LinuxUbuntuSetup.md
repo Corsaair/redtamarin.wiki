@@ -257,8 +257,11 @@ We need Java to run **Ant** and compile with the **Flex SDK**.
 Verify if you have Java  
 `$ java -version`
 
-If not, install the default Java SDK  
+Wether it is already there or not,  
+install the default Java SDK  
 `$ sudo apt-get install default-jdk`
+
+At best, it will install nothing, but usually it will install some missing files or fix a half-assed install.
 
 Test Java  
 `$ java -version`
