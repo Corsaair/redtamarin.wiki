@@ -232,11 +232,16 @@ your `.profile` will not be read because you are already logged in,
 eg. you're using a non-login interactive shell.
 
 We define all our config etc. in the `.profile`  
-so in this case you need to load the `.profile` manually  
-eg. `$ source .profile` (if you are already in your home directory)  
-or `$ source $HOME/.profile`  
-or `$ source ~/.profile`
-
+so in this case we need to load the `.profile`  
+automatically (even if not recommended)
+  - open a Terminal
+  - then "Edit / Profiles..."
+  - "Edit" your profile  
+    (eg. "Default" by default)
+  - in the tab "Title and Command"  
+    check "Run command as a login shell"
+  - with that each Terminal you will open  
+    will load the `.profile` by default
 
 
 #### Java
