@@ -161,6 +161,10 @@ Now let's install some tools
 Right at the end of the file add
 ```bash
 ...
+#umask 022
+
+export TERM=xterm-color
+export force_color_prompt=yes
 
 # if running bash
 if [ -n "$BASH_VERSION" ]; then
