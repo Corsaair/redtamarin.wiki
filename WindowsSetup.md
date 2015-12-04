@@ -826,6 +826,30 @@ for example in `/bin-release/windows/64/debugger/`
 result:  
 `redshell_dd.exe: PE32+ executable (console) x86-64, for MS Windows`
 
+Use `ldd` to check for dynamic libraries  
+for example in `/bin-release/windows/64/debugger/`  
+`$ ldd redshell_dd.exe`  
+result:
+```bash
+        ntdll.dll => /cygdrive/c/Windows/SYSTEM32/ntdll.dll (0x7ffc80820000)
+        KERNEL32.DLL => /cygdrive/c/Windows/system32/KERNEL32.DLL (0x7ffc7e540000)
+        KERNELBASE.dll => /cygdrive/c/Windows/system32/KERNELBASE.dll (0x7ffc7de90000)
+        WINMM.dll => /cygdrive/c/Windows/SYSTEM32/WINMM.dll (0x7ffc75800000)
+        ADVAPI32.dll => /cygdrive/c/Windows/system32/ADVAPI32.dll (0x7ffc7e250000)
+        WS2_32.dll => /cygdrive/c/Windows/system32/WS2_32.dll (0x7ffc7e300000)
+        PSAPI.DLL => /cygdrive/c/Windows/system32/PSAPI.DLL (0x7ffc7e520000)
+        WINMMBASE.dll => /cygdrive/c/Windows/SYSTEM32/WINMMBASE.dll (0x7ffc757b0000)
+        msvcrt.dll => /cygdrive/c/Windows/system32/msvcrt.dll (0x7ffc80410000)
+        USER32.dll => /cygdrive/c/Windows/system32/USER32.dll (0x7ffc806a0000)
+        sechost.dll => /cygdrive/c/Windows/SYSTEM32/sechost.dll (0x7ffc7e900000)
+        RPCRT4.dll => /cygdrive/c/Windows/system32/RPCRT4.dll (0x7ffc7e110000)
+        NSI.dll => /cygdrive/c/Windows/system32/NSI.dll (0x7ffc80170000)
+        cfgmgr32.dll => /cygdrive/c/Windows/SYSTEM32/cfgmgr32.dll (0x7ffc7e050000)
+        DEVOBJ.dll => /cygdrive/c/Windows/SYSTEM32/DEVOBJ.dll (0x7ffc7ca30000)
+        GDI32.dll => /cygdrive/c/Windows/system32/GDI32.dll (0x7ffc80180000)
+        IMM32.DLL => /cygdrive/c/Windows/system32/IMM32.DLL (0x7ffc7e8c0000)
+        MSCTF.dll => /cygdrive/c/Windows/system32/MSCTF.dll (0x7ffc802d0000)
+```
 
 #### SDK
 
