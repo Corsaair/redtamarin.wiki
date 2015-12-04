@@ -651,24 +651,186 @@ Use 'mxmlc -help' for information about using the command line.
 
 #### Visual Studio
 
-Download [Visual Studio Community 2015](https://www.visualstudio.com/)  
-Install it by double clicking on `vs_community.exe`.
+Download [Download Visual Studio 2010 Express All-in-One](https://go.microsoft.com/?linkid=9709969)  
+you will obtain `VS2010Express1.iso`
+  - select `VS2010Express1.iso`
+  - right click "Mount"  
+    it should show as "DVD Drive (E:) VS2010Express"
+  - double click the file `Setup.hta`
+  - click "Visual C++ 2010 Express"
+  - we don't need optional products like  
+    Silverlight and MS SQL Server etc...  
+    so just unselect them
+  - let's remember the install path  
+    `C:\Program Files (x86)\Microsoft Visual Studio 10.0\`
 
-Let's remember the install path  
-`C:\Program Files (x86)\Microsoft Visual Studio 14.0`
+We want to support 64-bit compilation
+> 64-bit tools are not available on Visual C++ 2010 Express by default
+  - [How to: Configure Visual C++ Projects to Target 64-Bit Platforms](https://msdn.microsoft.com/en-us/library/9yb4317s(v=vs.100).aspx)
+  - [How to: Enable a 64-Bit Visual C++ Toolset at the Command Line](https://msdn.microsoft.com/en-us/library/x4d2c09s(v=vs.100).aspx)
 
-In [Choose the type of installation](https://msdn.microsoft.com/en-us/library/e2h7fzkw.aspx)  
-select **Custom**, then "Next"  
-select all (yes that's 35GB), then "Next"  
-click "Install" (yes it gonna take a while)
+Download [Microsoft Windows SDK for Windows 7 and .NET Framework 4](https://www.microsoft.com/en-us/download/details.aspx?displaylang=en&id=8279)  
+(also known as Windows SDK v7.1)  
+you will obtain `winsdk_web.exe`
+  - double click `winsdk_web.exe`
+  - in the "Installation Options"  
+    in "Redistributable Packages"  
+    unselect "Microsoft Visual C++ 2010"
+  - install
+
+> you must also install KB2519277 to restore the 64-bit  
+> compilers and libraries. Otherwise, an error occurs  
+> when you attempt to configure a project to target a 64-bit platform.
+
+[KB2519277](https://support.microsoft.com/en-us/kb/2519277)
+> FIX: Visual C++ compilers are removed when you upgrade  
+> Visual Studio 2010 Professional or Visual Studio 2010 Express  
+> to Visual Studio 2010 SP1 if Windows SDK v7.1 is installed
+
+Download [Microsoft Visual C++ 2010 Service Pack 1 Compiler Update for the Windows SDK 7.1](http://www.microsoft.com/en-us/download/details.aspx?id=4422)  
+you will obtain `VC-Compiler-KB2519277.exe`, double click to install it.
+
+##### Configure your Visual Studio environment
+
+  - Open a Terminal
+  - go to your home directory  
+    `$ cd ~` or `$ CD $HOME`
+  - check if you have a `.profile`  
+    `$ ls -la`
+    - if not, create a `.profile`  
+      `$ touch .profile`
+  - edit it  
+    `$ nano .profile`
+
+add Visual Studio environment variables
+```bash
+# NOTE: The INCLUDE, LIB and LIBPATH must contain windows path information and separator and not cygwin paths.
+VS_HOME_PATH="/cygdrive/c/Program Files (x86)/Microsoft Visual Studio 10.0"
+VS_HOME="c:\Program Files (x86)\Microsoft Visual Studio 10.0"
+VS_SDK="C:\Program Files (x86)\Microsoft SDKs\Windows"
+
+export INCLUDE="$VS_HOME\VC\atlmfc\include;$VS_HOME\VC\include;$VS_SDK\v7.0A\Include"
+export LIB="$VS_HOME\VC\atlmfc\lib;$VS_HOME\VC\lib;$VS_SDK\v7.0A\Lib"
+export LIBPATH="$VS_HOME\VC\atlmfc\lib;$VS_HOME\VC\lib;$VS_SDK\v7.0A\Lib"
+```
+and edit your path
+```bash
+export PATH="$JAVA_HOME/bin:$VS_HOME_PATH/Common7/IDE:$VS_HOME_PATH/VC/bin:$VS_HOME_PATH/Common7/Tools:$VS_HOME_PATH/VC/vcpackages:$PATH"
+```
+
+To apply the changes  
+`$ source .profile`
+
+Let's test on the command-line  
+`$ cl`
+
+you should obtain
+```bash
+Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 16.00.40219.01 for 80x86
+Copyright (C) Microsoft Corporation.  All rights reserved.
+
+usage: cl [ option... ] filename... [ /link linkoption... ]
+
+```
+
+not good
+> Microsoft (R) **32-bit** C/C++ Optimizing Compiler Version 16.00.40219.01 for **80x86**
+
+If you try to compile a redtamarin 64-bit executable you will obtain an error
+about not finding `ml64.exe`.
+
+we want a 64-bit compiler, linker, etc.  
+change  
+`$VS_HOME_PATH/VC/bin`  
+to  
+`$VS_HOME_PATH/VC/bin/amd64`
+
+and edit your path
+```bash
+export PATH="$JAVA_HOME/bin:$VS_HOME_PATH/Common7/IDE:$VS_HOME_PATH/VC/bin/amd64:$VS_HOME_PATH/Common7/Tools:$VS_HOME_PATH/VC/vcpackages:$PATH"
+```
 
 
+Your profile should look like the following
+```bash
+...
+# This file is not read by bash(1) if ~/.bash_profile or ~/.bash_login
+# exists.
+#
+# if running bash
+if [ -n "${BASH_VERSION}" ]; then
+  if [ -f "${HOME}/.bashrc" ]; then
+    source "${HOME}/.bashrc"
+  fi
+fi
 
-TODO
+export EDITOR=nano
+export CLICOLOR=1
+export TERM=xterm-color
+export LSCOLORS=DxFxcxdxBxegedbxHxHcHd
+export LS_COLORS="di=01;33;40:ln=01;95;40:so=32;40:pi=33;40:ex=01;91;40:bd=34;46:cd=34;43:su=31;40:sg=01;97;40:tw=01;97;42:ow=01;97;43:"
+
+# NOTE: The INCLUDE, LIB and LIBPATH must contain windows path information and separator and not cygwin paths.
+VS_HOME_PATH="/cygdrive/c/Program Files (x86)/Microsoft Visual Studio 10.0"
+VS_HOME="c:\Program Files (x86)\Microsoft Visual Studio 10.0"
+VS_SDK="C:\Program Files (x86)\Microsoft SDKs\Windows"
+
+export INCLUDE="$VS_HOME\VC\atlmfc\include;$VS_HOME\VC\include;$VS_SDK\v7.0A\Include"
+export LIB="$VS_HOME\VC\atlmfc\lib;$VS_HOME\VC\lib;$VS_SDK\v7.0A\Lib"
+export LIBPATH="$VS_HOME\VC\atlmfc\lib;$VS_HOME\VC\lib;$VS_SDK\v7.0A\Lib"
+
+export JAVA_HOME="/cygdrive/c/Program Files/Java/jdk1.8.0_66"
+export ANT_HOME=/usr/share/ant/
+
+
+export PATH="$JAVA_HOME/bin:$VS_HOME_PATH/Common7/IDE:$VS_HOME_PATH/VC/bin/amd64:$VS_HOME_PATH/Common7/Tools:$VS_HOME_PATH/VC/vcpackages:$PATH"
+
+alias ls="ls --color=auto"
+alias tree="tree -C"
+```
+
+
+Test again on the command-line  
+`$ cl`
+
+you should obtain
+```bash
+Microsoft (R) C/C++ Optimizing Compiler Version 16.00.40219.01 for x64
+Copyright (C) Microsoft Corporation.  All rights reserved.
+
+usage: cl [ option... ] filename... [ /link linkoption... ]
+
+```
+
+that's what we want
+> Microsoft (R) C/C++ Optimizing Compiler Version 16.00.40219.01 for **x64**
+
+
+##### Building Tools
+
+Because the compilation depends on `make` we need to install it  
+`$ apt-cyg install make`
+
+Optional, but for case when we need a smaller exe  
+let's install a packer: [UPX - the Ultimate Packer for eXecutables](http://upx.sourceforge.net/)  
+`$ apt-cyg install upx`
+
+for example: with the redshell_dd.exe 64-bit  
+original size: `6.5M redshell_dd.exe` (6745600 bytes)  
+after `$ upx -9 redshell_dd.exe`  
+packed size: `1.3M redshell_dd.exe` (1351168 bytes)
+
+Use `file` to check the exe  
+for example in `/bin-release/windows/64/debugger/`  
+`$ file redshell_dd.exe`  
+result:  
+`redshell_dd.exe: PE32+ executable (console) x86-64, for MS Windows`
+
 
 #### SDK
 
 TODO
+
 
 Redtamarin
 ----------
