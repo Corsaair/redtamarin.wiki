@@ -417,7 +417,13 @@ Java HotSpot(TM) 64-Bit Server VM (build 25.66-b18, mixed mode)
 
 your `.profile` should look like the following (without comments)
 ```bash
-export LANG=$(locale -uU)
+...
+# if running bash
+if [ -n "${BASH_VERSION}" ]; then
+  if [ -f "${HOME}/.bashrc" ]; then
+    source "${HOME}/.bashrc"
+  fi
+fi
 
 export EDITOR=nano
 export CLICOLOR=1
@@ -431,13 +437,6 @@ export PATH="$JAVA_HOME/bin;$PATH"
 
 alias ls="ls --color=auto"
 alias tree="tree -C"
-
-# if running bash
-if [ -n "${BASH_VERSION}" ]; then
-  if [ -f "${HOME}/.bashrc" ]; then
-    source "${HOME}/.bashrc"
-  fi
-fi
 ```
 
 
@@ -559,6 +558,17 @@ Try again
 and now you should obtain  
 ```bash
 Apache Ant(TM) version 1.9.6 compiled on June 29 2015
+```
+
+you can check your different HOME env vars like that  
+`$ printenv | grep HOME`  
+result
+```bash
+HOMEPATH=\Users\zwetan
+ANT_HOME=/usr/share/ant/
+JAVA_HOME=/cygdrive/c/Program Files/Java/jdk1.8.0_66
+HOME=/home/zwetan
+HOMEDRIVE=C:
 ```
 
 ##### Flex SDK
