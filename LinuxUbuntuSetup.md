@@ -596,6 +596,50 @@ result:
 `redshell_dd: ELF 32-bit LSB executable, Intel 80386, version 1 (GNU/Linux), statically linked, stripped`
 
 
+Use `ldd` to check for dynamic libraries  
+for example in `/bin-release/linux/64/debugger/`  
+`$ ldd redshell_dd`  
+result:  
+```bash
+	linux-gate.so.1 =>  (0xf774c000)
+	libpthread.so.0 => /lib32/libpthread.so.0 (0xf770e000)
+	libstdc++.so.6 => /usr/lib32/libstdc++.so.6 (0xf7597000)
+	libm.so.6 => /lib32/libm.so.6 (0xf754a000)
+	libgcc_s.so.1 => /usr/lib32/libgcc_s.so.1 (0xf752c000)
+	libc.so.6 => /lib32/libc.so.6 (0xf7374000)
+	/lib/ld-linux.so.2 (0x565a2000)
+```
+
+**note:**  
+`upx` can change those results, as when you pack an exe  
+you create a stub which by nature is considered "statically linked"
+
+without upx:  
+`$ file redshell_dd`  
+result:  
+`redshell_dd2: ELF 32-bit LSB executable, Intel 80386, version 1 (GNU/Linux), dynamically linked, interpreter /lib/ld-linux.so.2, for GNU/Linux 2.6.32, BuildID[sha1]=52527e74b570a9b9036b0b7a85afec242689330f, stripped`  
+`$ ldd redshell_dd`  
+result:  
+```bash
+	linux-gate.so.1 =>  (0xf774c000)
+	libpthread.so.0 => /lib32/libpthread.so.0 (0xf770e000)
+	libstdc++.so.6 => /usr/lib32/libstdc++.so.6 (0xf7597000)
+	libm.so.6 => /lib32/libm.so.6 (0xf754a000)
+	libgcc_s.so.1 => /usr/lib32/libgcc_s.so.1 (0xf752c000)
+	libc.so.6 => /lib32/libc.so.6 (0xf7374000)
+	/lib/ld-linux.so.2 (0x565a2000)
+```
+
+with upx:  
+`$ file redshell_dd`  
+result:  
+`redshell_dd: ELF 64-bit LSB executable, x86-64, version 1 (GNU/Linux), statically linked, stripped`  
+`$ ldd redshell_dd`  
+result:  
+```bash
+	not a dynamic executable
+```
+
 #### SDK
 
 TODO
