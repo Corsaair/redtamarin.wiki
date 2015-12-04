@@ -498,6 +498,8 @@ output: `/usr/bin/gcc -> gcc-5`
 `$ ls -la /usr/bin/g++`  
 output: `/usr/bin/g++ -> g++-5`
 
+##### Configure GCC
+
 First we erase the current update-alternatives setup for gcc and g++  
 `$ sudo update-alternatives --remove-all gcc`  
 `$ sudo update-alternatives --remove-all g++`
@@ -567,6 +569,31 @@ Install the gcc v4.8 multilib
 Install the g++ v4.8 multilib  
 (which allow to compile for both 32-bit and 64-bit)  
 `$ sudo apt-get install g++-4.8-multilib`
+
+
+##### Building Tools
+
+Optional, but for case when we need a smaller exe  
+let's install a packer: [UPX - the Ultimate Packer for eXecutables](http://upx.sourceforge.net/)  
+`$ apt-get install upx`
+
+for example: with the redshell_dd 64-bit  
+original size: `37M redshell_dd` (38469216 bytes)  
+after `$ strip redshell_dd`  
+stripped size: `7.4M redshell_dd` (7683152 bytes)  
+after `$ upx -9 redshell_dd`  
+packed size: `1.6M redshell_dd` (1653184 bytes)
+
+Use `file` to check the exe  
+for example in `/bin-release/linux/64/debugger/`  
+`$ file redshell_dd`  
+result:  
+`redshell_dd: ELF 64-bit LSB executable, x86-64, version 1 (GNU/Linux), statically linked, stripped`
+
+for example in `/bin-release/linux/32/debugger/`  
+`$ file redshell_dd`  
+result:  
+`redshell_dd: ELF 32-bit LSB executable, Intel 80386, version 1 (GNU/Linux), statically linked, stripped`
 
 
 #### SDK
