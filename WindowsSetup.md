@@ -275,20 +275,9 @@ For all those reasons either use **Mintty**, **ConEmu** or **Cmder** with a **Ba
   - edit it  
     `$ nano .profile`
 
-Right after `export LANG=$(locale -uU)` add
+Right at the end of the file add
 ```bash
 ...
-export LANG=$(locale -uU)
-
-export EDITOR=nano
-export CLICOLOR=1
-export TERM=xterm-color
-export LSCOLORS=DxFxcxdxBxegedbxHxHcHd
-export LS_COLORS="di=01;33;40:ln=01;95;40:so=32;40:pi=33;40:ex=01;91;40:bd=34;46:cd=34;43:su=31;40:sg=01;97;40:tw=01;97;42:ow=01;97;43:"
-
-alias ls="ls --color=auto"
-alias tree="tree -C"
-
 # This file is not read by bash(1) if ~/.bash_profile or ~/.bash_login
 # exists.
 #
@@ -298,6 +287,15 @@ if [ -n "${BASH_VERSION}" ]; then
     source "${HOME}/.bashrc"
   fi
 fi
+
+export EDITOR=nano
+export CLICOLOR=1
+export TERM=xterm-color
+export LSCOLORS=DxFxcxdxBxegedbxHxHcHd
+export LS_COLORS="di=01;33;40:ln=01;95;40:so=32;40:pi=33;40:ex=01;91;40:bd=34;46:cd=34;43:su=31;40:sg=01;97;40:tw=01;97;42:ow=01;97;43:"
+
+alias ls="ls --color=auto"
+alias tree="tree -C"
 ```
 
 To apply the changes  
@@ -311,6 +309,58 @@ Now try to do a `ls -la` or a `tree -L 1 /usr` and you should have some nice col
 This is mainly about editing your `.profile` to add environment variables, if you want a custom color scheme use the [LSCOLORS configurator](http://geoff.greer.fm/lscolors/), also look at [Configuring LS_COLORS](http://www.bigsoft.co.uk/blog/index.php/2008/04/11/configuring-ls_colors) and [Colorizing the Terminal](http://krypted.com/tag/lscolors/).
 
 If you can not or struggle to apply such configuration you should stop here, not trying to discourage you but what's coming next is much much more complex and so maybe you should get familiar with the Bash Shell and the Terminal first (you can find tons of tutorial online).
+
+
+#### About Terminal, Shell and dotfiles
+
+If you use `ssh` to connect to a remote machine,  
+it will read your `.profile` because you "login".
+
+But if you open the Terminal (using Mintty, ConEmy, Cmder)  
+within an RDP session your `.profile` will not be read  
+because you are already logged in,  
+eg. you're using a non-login interactive shell.
+
+Well ... it depends of how you launch that terminal window.
+
+If you look at the "Cygwin64 Terminal" shortcut  
+thet terminal is launched with the following  
+`C:\cygwin\bin\mintty.exe -i /Cygwin-Terminal.ico -`
+  - mintty looks for a shell to execute in the SHELL environment variable
+  - `-i /Cygwin-Terminal.ico`  
+    load the window icon from an icon file
+  - ` - `  
+    If a single dash is specified instead of a program name,  
+    the shell is invoked as a login shell.
+
+We define all our config etc. in the `.profile`  
+so in this case we need to load the `.profile`  
+automatically and the default above should work.
+
+But it doesn't, here why  
+`$ man bash`  
+> When  bash  is invoked as an interactive login shell,  
+> or as a non-interactive shell with the --login option, it first  
+> reads and executes commands from the file /etc/profile, if that file exists.   
+> After reading that file, it  looks  for ~/.bash_profile,  ~/.bash_login,  
+> and  ~/.profile,  in that order, and reads and executes commands from the  
+> first one that exists and is readable.
+
+By default Cygwin install those files in your HOME folder  
+```bash
+.
+├── .bash_history
+├── .bash_profile
+├── .bashrc
+├── .inputrc
+├── .minttyrc
+└── .profile
+```
+
+Because of `.bash_profile` the file `.profile` is not read,  
+so let's correct that as we want to always load `.profile`  
+`$ mv .bash_profile _bash_profile`
+
 
 #### Java
 
