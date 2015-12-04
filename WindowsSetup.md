@@ -826,6 +826,12 @@ for example in `/bin-release/windows/64/debugger/`
 result:  
 `redshell_dd.exe: PE32+ executable (console) x86-64, for MS Windows`
 
+for example in `/bin-release/windows/32/debugger/`  
+`$ file redshell_dd.exe`  
+result:  
+`redshell_dd.exe: PE32 executable (console) Intel 80386, for MS Windows`
+
+
 Use `ldd` to check for dynamic libraries  
 for example in `/bin-release/windows/64/debugger/`  
 `$ ldd redshell_dd.exe`  
