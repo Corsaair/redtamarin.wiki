@@ -75,12 +75,35 @@ You should get a prompt looking like this
 machine:~ username$
 ```
 
+First let's update our package definitions  
+`$ sudo port selfupdate`  
+and upgrade outdated packages  
+`$ sudo port upgrade outdated`
+
+
 Now let's install some tools  
 `$ sudo port install wget`  
 `$ sudo port install tree`  
 `$ sudo port install subversion`  
 `$ sudo port install git-core +credential_osxkeychain +svn`  
 `$ sudo port install mercurial`
+
+If you need to search for a particular package  
+`$ port search --name --line --regex '^gcc\d*$'`  
+(regex could be whatever you need: `'^gcc\d*$'`, `'^gcc.*$'`, `'.*gcc.*$'`, etc.)  
+you'll get some results
+```
+gcc5	5.2.0	lang	The GNU compiler collection
+gcc6	6-20151129	lang	The GNU compiler collection, prerelease BETA
+gcc43	4.3.6	lang	The GNU compiler collection
+gcc44	4.4.7	lang	The GNU compiler collection
+gcc45	4.5.4	lang	The GNU compiler collection
+gcc46	4.6.4	lang	The GNU compiler collection
+gcc47	4.7.4	lang	The GNU compiler collection
+gcc48	4.8.5	lang	The GNU compiler collection
+gcc49	4.9.3	lang	The GNU compiler collection
+gcc410	5-20140817	lang	this port is only a stub and has been made obsolete by gcc5
+```
 
 #### Configuring your environment
 
