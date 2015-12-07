@@ -76,11 +76,26 @@ machine:~ username$
 ```
 
 Now let's install some tools  
+`$ sudo port install wget`  
+`$ sudo port install tree`  
 `$ sudo port install subversion`  
-`$ sudo port install ...`  
-
+`$ sudo port install git-core +credential_osxkeychain +svn`  
+`$ sudo port install mercurial`
 
 #### Configuring your environment
+
+TODO
+
+Because you have installed macports you should see something like that in your `.profile`
+```bash
+##
+# Your previous /Users/zwetan/.profile file was backed up as /Users/zwetan/.profile.macports-saved_2015-12-07_at_04:53:58
+##
+
+# MacPorts Installer addition on 2015-12-07_at_04:53:58: adding an appropriate PATH variable for use with MacPorts.
+export PATH="/opt/local/bin:/opt/local/sbin:$PATH"
+# Finished adapting your PATH environment variable for use with MacPorts.
+```
 
 
 #### About Terminal, Shell and dotfiles
