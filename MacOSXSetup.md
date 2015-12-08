@@ -457,7 +457,119 @@ Use 'mxmlc -help' for information about using the command line.
 
 #### GCC
 
+Find your GCC version  
+`$ gcc --version`
+
+You should obtain something like
+```bash
+Configured with: --prefix=/Applications/Xcode.app/Contents/Developer/usr --with-gxx-include-dir=/usr/include/c++/4.2.1
+Apple LLVM version 7.0.0 (clang-700.1.76)
+Target: x86_64-apple-darwin14.5.0
+Thread model: posix
+```
+
+That's not gcc, that's clang and this is a problem.
+
+For the little history, the simpler way to obtain `gcc` and `make` was simply to install Xcode, but with time Apple started to phase out gcc for the profit of clang and this is quite problematic to us as we would have to rewrite some part of the Redtamarin source code that we don;t really want to rewrite just to fit Apple agenda.
+
+To know more read [MacPorts - Using the Right Compiler](https://trac.macports.org/wiki/UsingTheRightCompiler).
+
+So you can see there are a lot of different versions of GCC, the one we want is
+`apple-gcc-4.2    Apple GCC 4.2    MacPorts (apple-gcc42)`.
+
+Let's install Apple GCC 4.2  
+`$ sudo port install apple-gcc42`
+
+Now let's configure it to be our default GCC on the command line
+```bash
+$ sudo rm /usr/local/bin/gcc
+$ sudo rm /usr/local/bin/g++
+$ sudo ln -s /opt/local/bin/gcc-apple-4.2 /usr/local/bin/gcc
+$ sudo ln -s /opt/local/bin/g++-apple-4.2 /usr/local/bin/g++
+```
+**note:** we don't use `gcc_select` on purpose
+
+Let's open a new Terminal.app and test it  
+`$ gcc --version`
+
+you should obtain
+```bash
+i686-apple-darwin14-gcc-apple-4.2.1 (GCC) 4.2.1 (Apple Inc. build 5666) (dot 3) (MacPorts apple-gcc42 5666.3_15)
+Copyright (C) 2007 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+```
+
+With this setting you should be able to use Xcode 7 with its own compiler (clang)
+and use this gcc v4.2 on the command line to build Redtamarin.
+
+Now we also need "Mac OS X SDK", you cna find them following this path  
+`$ ls -la /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/`  
+as you can see with Xcode 7.1.1 we have only "MacOSX10.11.sdk"  
+and that is also a problem.
+
+For example, if you compile from Mac OX 10.10 with the "MacOSX10.11.sdk"  
+it will work, but the binary generated could fail on anything earlier than Mac OS X 10.11,  
+not the case here but still as a good habit we should ALWAYS compile  
+with the minimum version of the Mac OS X SDK we want to support.
+
+For now we want to support as a minimum: mac OS X 10.9 Maverick,  
+so the complied executable can run on OS X 10.9, 10.10 and 10.11.
+
+So we need to install those 2 missing SDK, to do that we need  
+to download [Xcode 6.4](http://adcdownload.apple.com/Developer_Tools/Xcode_6.4/Xcode_6.4.dmg) (2.4 GB).
+  - you don't need to install it
+  - open `Xcode_6.4.dmg`
+  - select `Xcode.app`
+  - right click "Show package Contents"
+  - then navigate to `../Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/`
+  - copy both `MacOSX10.9.sdk` and `MacOSX10.10.sdk`
+  - now open your current "Applications" folder  
+    eg. `/Applications/`
+  - select `Xcode.app`
+  - right click "Show package Contents"
+  - then navigate to `../Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/`
+  - paste both both `MacOSX10.9.sdk` and `MacOSX10.10.sdk`  
+    next to `MacOSX10.11.sdk`
+
+With that we can now compile for either OS X 10.9, 10.10 or 10.11  
+by default we compile Redtamarin for **OS X 10.9**  
+(we use the compiler flag `--mac-sdk=109`).
+
+
 ##### Building Tools
+
+Optional, but for case when we need a smaller exe  
+let's install a packer: [UPX - the Ultimate Packer for eXecutables](http://upx.sourceforge.net/)  
+`$ sudo port install upx`
+
+Use `file` to check the exe  
+for example in `/bin-release/macintosh/64/debugger/`  
+`$ file redshell_dd`  
+result:  
+`redshell_dd: Mach-O 64-bit executable x86_64`
+
+for example in `/bin-release/macintosh/32/debugger/`  
+`$ file redshell_dd`  
+result:  
+`redshell_dd: Mach-O executable i386`
+
+
+Use `otool` to check for dynamic libraries  
+for example in `/bin-release/linux/64/debugger/`  
+`$ otool -L redshell_dd`  
+result:  
+```bash
+redshell_dd:
+	/System/Library/Frameworks/CoreServices.framework/Versions/A/CoreServices (compatibility version 1.0.0, current version 62.0.0)
+	/usr/lib/libstdc++.6.dylib (compatibility version 7.0.0, current version 104.1.0)
+	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1213.0.0)
+```
+
+**note:**  
+`upx` can change those results, as when you pack an exe  
+you create a stub which by nature is considered "statically linked"
+
 
 #### SDK
 
@@ -468,10 +580,12 @@ Redtamarin
 
 We want to work from a folder named "work"
   - open the Terminal
-  - go to the C drive  
+  - go to the root  
     `$ cd /`
   - create the directory "work"  
-    `$ mkdir work`
+    `$ sudo mkdir work`
+  - make the directory and subdirectories accessible by anyone  
+    `$ sudo chmod -R 777 work/`
 
 TODO
 
