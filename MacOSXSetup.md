@@ -47,10 +47,9 @@ Everything is in place you already have a Terminal and a Bash Shell.
 
 But we are missing a package manager for OS X, and there are more than one to chose from, the more popular are: [Fink](http://www.finkproject.org/), [MacPorts](https://www.macports.org/) and [Homebrew](http://brew.sh/).
 
-If you never installed such package manager follow our lead but if you're already using one of those above there is big chance that our choice will not please you.
+If you never installed such package manager follow our lead (it will be all fine I promise) but if you're already using one of those above there is a high probability that our choice will not please you.
 
-We decided to go with **MacPorts** and support only compilation problems related to MacPorts,
-and we highly advise you to not mix different package managers on one system.
+We decided to go with **MacPorts** and support only compilation problems related to MacPorts.
 
 That said, even if you curse us because you prefer Fink or Homebrew or anything else, you can keep using them but if you run into problems you will have to support yourself.
 
@@ -64,8 +63,17 @@ Why do we chose MacPorts?
   - the big selection of GCC compilers
   - leave the `/usr/local` alone
 
+Don't try to install and mix different package managers on one system
+  - if you have no package manager just install macports
+  - if you already have another package manager  
+    try to install the same tools  
+    (eg. tree, wget, etc.)
+
 Follow [MacPorts install instructions](https://www.macports.org/install.php)  
 and install MacPorts for [OS X 10.10 Yosemite](http://downloads.sourceforge.net/project/macports/MacPorts/2.3.4/MacPorts-2.3.4-10.10-Yosemite.pkg).
+
+If you're not familiar at all with MacPorts,  
+read [Using MacPorts Quick Start](https://trac.macports.org/wiki/UsingMacPortsQuickStart).
 
 
 To open the Terminal, run "/Applications/Utilities/Terminal.app".
@@ -82,6 +90,7 @@ and upgrade outdated packages
 
 
 Now let's install some tools  
+`$ sudo port install bash_completion`  
 `$ sudo port install wget`  
 `$ sudo port install tree`  
 `$ sudo port install subversion`  
@@ -105,9 +114,42 @@ gcc49	4.9.3	lang	The GNU compiler collection
 gcc410	5-20140817	lang	this port is only a stub and has been made obsolete by gcc5
 ```
 
+**note:**  
+You don't need to install `make` with macports as it was already installed by the Command Line Utilities.
+
+
 #### Configuring your environment
 
-TODO
+  - Open a Terminal
+  - go to your home directory  
+    `$ cd ~` or `$ CD $HOME`
+  - check if you have a `.profile`  
+    `$ ls -la`
+    - if not, create a `.profile`  
+      `$ touch .profile`
+  - edit it  
+    `$ nano .profile`
+
+To obtain something like that
+```bash
+
+export EDITOR=nano
+export CLICOLOR=1
+export TERM=xterm-color
+export LSCOLORS=DxFxcxdxBxegedbxHxHcHd
+export LS_COLORS="di=01;33;40:ln=01;95;40:so=32;40:pi=33;40:ex=01;91;40:bd=34;46:cd=34;43:su=31;40:sg=01;97;40:tw=01;97;42:ow=01;97;43:"
+
+export PORT_HOME=/opt/local
+
+export PATH=$PORT_HOME/bin:$PORT_HOME/sbin:$PATH
+
+alias ls="ls --color=auto"
+alias tree="tree -C"
+
+if [ -f /opt/local/etc/bash_completion ]; then
+  . /opt/local/etc/bash_completion
+fi
+```
 
 Because you have installed macports you should see something like that in your `.profile`
 ```bash
@@ -120,13 +162,98 @@ export PATH="/opt/local/bin:/opt/local/sbin:$PATH"
 # Finished adapting your PATH environment variable for use with MacPorts.
 ```
 
+To apply the changes  
+`$ source .profile`
+
+If you don't have `tree` installed  
+`$ port install tree`
+
+Now try to do a `ls -la` or a `tree -L 1 /usr` and you should have some nice colors in your terminal.
+
+This is mainly about editing your `.profile` to add environment variables, if you want a custom color scheme use the [LSCOLORS configurator](http://geoff.greer.fm/lscolors/), also look at [Configuring LS_COLORS](http://www.bigsoft.co.uk/blog/index.php/2008/04/11/configuring-ls_colors) and [Colorizing the Terminal](http://krypted.com/tag/lscolors/).
+
+If you can not or struggle to apply such configuration you should stop here, not trying to discourage you but what's coming next is much much more complex and so maybe you should get familiar with the Bash Shell and the Terminal first (you can find tons of tutorial online).
 
 #### About Terminal, Shell and dotfiles
+
+If you use `ssh` to connect to a remote machine,  
+it will read your `.profile` because you "login".
+
+Normally, opening the Terminal.app should nto read the `.profile`
+because you are already logged in, but Apple default is to open
+the terminal as a login shell (If I remember well).
+
+That's good for us as we define all our config etc. in the `.profile`  
+so in this case it is already done for us.
+
+Let's check anyway  
+  - go to "Terminal / Preferences ..."
+  - in the "General" tab check that  
+    "Shells open with (*) Default login shell"  
+    is indeed selected
+  - and in the "Profiles" tab, under "Advanced"  
+    be sure that "Declare terminal as:" is set to  
+    `xterm-256color`
 
 
 #### Java
 
+We need Java to run **Ant** and compile with the **Flex SDK**.
+
+
 ##### Java SDK
+
+First check if you have java (it could be there if you upgraded from earlier version of OS X)
+`$ java -version`  
+if you don't have it it will say  
+`No Java runtime present, requesting install.`  
+if you click on "More Info" it will redirect you to the Oracle website.
+
+Download a recent Java SDK (minimum Java 1.6)  
+[http://java.sun.com/javase/downloads/index.jsp](http://java.sun.com/javase/downloads/index.jsp)  
+[http://www.oracle.com/technetwork/java/javase/downloads/index.html](http://www.oracle.com/technetwork/java/javase/downloads/index.html)
+
+For example download [Java SE 8u65 / 8u66 SDK](http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html)  
+be sure to download the **Mac OS X x64** version  
+[Java SE Development Kit 8u66](http://download.oracle.com/otn-pub/java/jdk/8u66-b17/jdk-8u66-macosx-x64.dmg)  
+once you clicked "Accept License Agreement",  
+click the link and it will download `jdk-8u66-macosx-x64.dmg`.
+
+Install `jdk-8u66-macosx-x64.dmg`.
+
+To be able to use Java from the command-line we need to configure our environment
+
+  - Open a Terminal
+  - go to your home directory  
+    `$ cd ~` or `$ CD $HOME`
+  - check if you have a `.profile`  
+    `$ ls -la`
+    - if not, create a `.profile`  
+      `$ touch .profile`
+  - edit it  
+    `$ nano .profile`
+
+
+```bash
+export JAVA_HOME=`/usr/libexec/java_home`
+
+export PATH="$JAVA_HOME/bin;$PATH"
+```
+**note:**  
+`/usr/libexec/java_home` is that magic think that will find out the installation path of java  
+you can try for yourself: `$ /usr/libexec/java_home`
+
+Apply the changes  
+`$ source .profile`
+
+Test Java  
+`$ java -version`
+
+You should obtain something like  
+```bash
+TODO
+```
+
 
 ##### Ant
 
