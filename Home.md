@@ -22,10 +22,10 @@ Not really a Roadmap but a little idea of what's going on.
 **TODO:**
   - republish `redtamarin.com` etc.  
     with AS3 sources
-  - ~~document hardware setup~~  
-    - document Windows setup
-    - document Mac OS X setup
-    - document Linux Ubuntu setup
+  - ~~document hardware setup~~
+    - ~~document Windows setup~~
+    - ~~document Mac OS X setup~~
+    - ~~document Linux Ubuntu setup~~
   - build `as3lang.org` community web site
     - focus on security
     - authentification / login -> SSL/TLS
