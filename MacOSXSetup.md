@@ -237,7 +237,7 @@ To be able to use Java from the command-line we need to configure our environmen
 ```bash
 export JAVA_HOME=`/usr/libexec/java_home`
 
-export PATH="$JAVA_HOME/bin;$PATH"
+export PATH="$JAVA_HOME/bin:$PATH"
 ```
 **note:**  
 `/usr/libexec/java_home` is that magic think that will find out the installation path of java  
@@ -257,10 +257,202 @@ Java(TM) SE Runtime Environment (build 1.8.0_66-b17)
 Java HotSpot(TM) 64-Bit Server VM (build 25.66-b17, mixed mode)
 ```
 
+your `.profile` should look like the following (without comments)
+```bash
+
+export EDITOR=nano
+export CLICOLOR=1
+export TERM=xterm-color
+export LSCOLORS=DxFxcxdxBxegedbxHxHcHd
+export LS_COLORS="di=01;33;40:ln=01;95;40:so=32;40:pi=33;40:ex=01;91;40:bd=34;46:cd=34;43:su=31;40:sg=01;97;40:tw=01;97;42:ow=01;97;43:"
+
+export PORT_HOME=/opt/local
+export JAVA_HOME=`/usr/libexec/java_home`
+
+export PATH=$PORT_HOME/bin:$PORT_HOME/sbin:$JAVA_HOME/bin:$PATH
+
+alias ls="ls --color=auto"
+alias tree="tree -C"
+
+if [ -f /opt/local/etc/bash_completion ]; then
+  . /opt/local/etc/bash_completion
+fi
+```
 
 ##### Ant
 
+Let's find ant  
+`$ port search apache-ant`
+
+output
+```bash
+apache-ant @1.9.6 (devel, java)
+    Java opensource build system
+```
+
+install it  
+`$ sudo port install apache-ant`
+
+
+now let's find where it is installed  
+`$ which ant`  
+output `/opt/local/bin/ant`  
+`$ ls -la /opt/local/bin/ant`  
+output `/opt/local/bin/ant -> ../share/java/apache-ant/bin/ant`  
+`$ ls -1 /opt/local/share/java/apache-ant/`  
+output
+```bash
+CONTRIBUTORS
+bin
+contributors.xml
+etc
+fetch.xml
+get-m2.xml
+lib
+patch.xml
+```
+
+Now you need to edit your `.profile`  
+`$ nano ~/.profile`
+
+add the following
+```bash
+export ANT_HOME=/opt/local/share/java/apache-ant/
+```
+
+Apply the changes  
+`$ source ~/.profile`
+
+Check it  
+`$ ant -version`
+
+and now you should obtain  
+```bash
+Apache Ant(TM) version 1.9.6 compiled on June 29 2015
+```
+
+you can check your different HOME env vars like that  
+`$ printenv | grep HOME`  
+result
+```bash
+ANT_HOME=/opt/local/share/java/apache-ant/
+JAVA_HOME=/Library/Java/JavaVirtualMachines/jdk1.8.0_66.jdk/Contents/Home
+HOME=/Users/zwetan
+PORT_HOME=/opt/local
+```
+
+
 ##### Flex SDK
+
+We want to install all SDK in the `/sdk` folder  
+and we want all Flex SDK to be in the `/sdk/flex` folder
+  - open the Terminal
+  - go to the root  
+    `$ cd /`
+  - create the directories path  
+    `$ sudo mkdir -p /sdk/flex`
+  - make the directory and subdirectories accessible by anyone  
+    `$ sudo chmod -R 777 sdk/`
+
+Download the [Adobe Flex SDK](http://www.adobe.com/devnet/flex/flex-sdk-download.html)  
+For example: [Adobe Flex 4.6 SDK](http://download.macromedia.com/pub/flex/sdk/flex_sdk_4.6.zip)
+  - go into our flex sdk folders  
+    `$ cd /sdk/flex`
+  - download the Adobe Flex 4.6 SDK  
+    `$ wget http://download.macromedia.com/pub/flex/sdk/flex_sdk_4.6.zip`
+  - unzip it into the folder "4_6"  
+    `$ unzip flex_sdk_4.6.zip -d 4_6`
+  - do not delete "flex_sdk_4.6.zip"  
+    we can reuse it in the future
+  - go into the "4_6" folder  
+    `$ cd 4_6/`
+  - test it  
+    `$ bin/mxmlc`
+
+If you obtain
+> Error: This Java instance does not support a 32-bit JVM.  
+> Please install the desired version.
+
+if you open the `bin/mxmlc` bash script, the problem is here  
+```bash
+        if [ "$isOSX" != "" -a "$HOSTTYPE" = "x86_64" -a "$check64" != "" ]; then
+                D32='-d32'
+        fi
+```
+
+there are many way to fix it
+  - comment out those 3 lines
+  - replace the last line of the script  
+    removing `$D32`
+  - modify the script to test the java version
+  - downgrade the java version
+  - upgrade the Flex SDK version
+
+The simpler way in our opinion is just to comment out those 3 lines
+```bash
+        #if [ "$isOSX" != "" -a "$HOSTTYPE" = "x86_64" -a "$check64" != "" ]; then
+        #        D32='-d32'
+        #fi
+```
+but do it for all of `mxmlc`, `asdoc` and `compc`
+
+Test again  
+`$ bin/mxmlc`
+
+You should get
+```bash
+Loading configuration file /sdk/flex/4_6/frameworks/flex-config.xml
+Adobe Flex Compiler (mxmlc)
+Version 4.6.0 build 23201
+Copyright (c) 2004-2011 Adobe Systems, Inc. All rights reserved.
+
+Error: a target file must be specified
+
+Use 'mxmlc -help' for information about using the command line.
+```
+
+Download the [Apache Flex SDK](http://flex.apache.org/download-binaries.html)  
+For example: [Apache Flex SDK 4.14.1](http://apache.mirrors.ovh.net/ftp.apache.org/dist/flex/4.14.1/binaries/apache-flex-sdk-4.14.1-bin.tar.gz) (download from OVH)  
+List of mirrors: [mirrors Apache Flex SDK 4.14.1](http://www.apache.org/dyn/closer.lua/flex/4.14.1/binaries/apache-flex-sdk-4.14.1-bin.tar.gz)
+  - go into our flex sdk folders  
+    `$ cd /sdk/flex`
+  - download the Apache Flex SDK 4.14.1  
+    `$ wget http://apache.mirrors.ovh.net/ftp.apache.org/dist/flex/4.14.1/binaries/apache-flex-sdk-4.14.1-bin.tar.gz`
+  - untar it  
+    `$ tar -xvjf apache-flex-sdk-4.14.1-bin.tar.gz`
+  - rename the folder to "4_14_1"  
+    `$ mv apache-flex-sdk-4.14.1-bin 4_14_1`
+  - do not delete "apache-flex-sdk-4.14.1-bin.tar.gz"  
+    we can reuse it in the future
+  - go into the "4_14_1" folder  
+    `$ cd 4_14_1/`
+  - complete the installation with the [Ant-based installer](https://cwiki.apache.org/confluence/display/FLEX/Installation+help#Installationhelp-Antinstaller)  
+    `$ ant -f installer.xml -Dair.sdk.version=3.0`
+    when asked questions answer "y" to all
+  - install the `playerglobal.swc`  
+    `$ mkdir -p frameworks/libs/player/11.1/`  
+    `$ wget http://download.macromedia.com/get/flashplayer/updaters/11/playerglobal11_1.swc -O frameworks/libs/player/11.1/playerglobal.swc`
+  - now create some environment properties  
+    `$ touch env.properties`  
+    `$ nano env.properties`  
+    add  
+    `env.PLAYERGLOBAL_HOME=/sdk/flex/4_14_1/frameworks/libs/player`
+  - make the binary files executable  
+    `$ chmod +x bin/*`
+  - test it  
+    `$ bin/mxmlc`
+
+You should get
+```bash
+Loading configuration file /sdk/flex/4_14_1/frameworks/flex-config.xml
+Apache Flex Compiler (mxmlc)
+Version 4.14.1 build 20150325
+Copyright 2015 The Apache Software Foundation.
+
+Error: a target file must be specified
+
+Use 'mxmlc -help' for information about using the command line.
+```
 
 
 #### GCC
