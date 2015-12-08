@@ -397,15 +397,17 @@ Use 'mxmlc -help' for information about using the command line.
 ```
 
 Download the [Apache Flex SDK](http://flex.apache.org/download-binaries.html)  
-For example: [Apache Flex SDK 4.14.1](http://apache.mirrors.ovh.net/ftp.apache.org/dist/flex/4.14.1/binaries/apache-flex-sdk-4.14.1-bin.zip) (download from OVH)  
-List of mirrors: [mirrors Apache Flex SDK 4.14.1](http://www.apache.org/dyn/closer.lua/flex/4.14.1/binaries/apache-flex-sdk-4.14.1-bin.zip)
+For example: [Apache Flex SDK 4.14.1](http://apache.mirrors.ovh.net/ftp.apache.org/dist/flex/4.14.1/binaries/apache-flex-sdk-4.14.1-bin.tar.gz) (download from OVH)  
+List of mirrors: [mirrors Apache Flex SDK 4.14.1](http://www.apache.org/dyn/closer.lua/flex/4.14.1/binaries/apache-flex-sdk-4.14.1-bin.tar.gz)
   - go into our flex sdk folders  
     `$ cd /sdk/flex`
   - download the Apache Flex SDK 4.14.1  
-    `$ wget http://apache.mirrors.ovh.net/ftp.apache.org/dist/flex/4.14.1/binaries/apache-flex-sdk-4.14.1-bin.zip`
-  - unzip it into the folder "4_14_1"  
-    `$ unzip apache-flex-sdk-4.14.1-bin.zip -d 4_14_1`
-  - do not delete "apache-flex-sdk-4.14.1-bin.zip"  
+    `$ wget http://apache.mirrors.ovh.net/ftp.apache.org/dist/flex/4.14.1/binaries/apache-flex-sdk-4.14.1-bin.tar.gz`
+  - untar it  
+    `$ tar -xvjf apache-flex-sdk-4.14.1-bin.tar.gz`
+  - rename the folder to "4_14_1"  
+    `$ mv apache-flex-sdk-4.14.1-bin 4_14_1`
+  - do not delete "apache-flex-sdk-4.14.1-bin.tar.gz"  
     we can reuse it in the future
   - go into the "4_14_1" folder  
     `$ cd 4_14_1/`
