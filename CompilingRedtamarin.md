@@ -38,48 +38,21 @@ The Redtamarin build is based on [Ant](http://ant.apache.org/) and drive many di
     but you will not be able to build the 64-bit targets.
   - one or more Operating System Setup
 
+If you want to prepare a machine to compile and test Redtamarin
+follow our detailed setup
+  - [Hardware Setup](HardwareSetup)
+  - [Windows Setup](WindowsSetup)
+  - [Mac OS X Setup](MacOSXSetup)
+  - [Linux Ubuntu Setup](LinuxUbuntuSetup)
 
-**Windows Setup:**
-
-  - Windows 7 64-bit  
-    Windows 8/8.1 64-bit should work too
-  - [Cygwin](http://www.cygwin.com/)
-  - Microsoft Visual Studio
-    - [Visual C++ 2008 Express Edition](https://go.microsoft.com/?linkid=7729279)
-    - Visual C++ 2010 Express Edition (can not find a link)
-    - [Visual Studio Community 2015](https://www.visualstudio.com/downloads/download-visual-studio-vs) (untested for now, need to update)
-  - configure cygwin bash, edit your `.bash_profile`  
-    ```bash
-# NOTE: The INCLUDE, LIB and LIBPATH must contain windows path information and separator and not cygwin paths.
-VS_HOME_PATH="/c/Program Files/Microsoft Visual Studio 9.0"
-VS_HOME="c:\Program Files\Microsoft Visual Studio 9.0"
-
-export PATH="$VS_HOME_PATH/Common7/IDE:$VS_HOME_PATH/VC/bin:$VS_HOME_PATH/Common7/Tools:$VS_HOME_PATH/VC/VCPackages:$PATH"
-export INCLUDE="$VS_HOME\VC\atlmfc\include;$VS_HOME\VC\include;C:\Program Files\Microsoft SDKs\Windows\v6.0A\Include;"
-export LIB="$VS_HOME\VC\atlmfc\lib;$VS_HOME\VC\lib;C:\Program Files\Microsoft SDKs\Windows\v6.0A\Lib"
-export LIBPATH="$VS_HOME\VC\atlmfc\lib;$VS_HOME\VC\lib;C:\Program Files\Microsoft SDKs\Windows\v6.0A\Lib"
-```
-  - you have to run the build from cygwin bash  
-    a normal DOS prompt will not work  
-    a PowerShell prompt will not work
-
-
-**Mac OS X Setup:**
-
-  - Mac OS X 10.10  
-    Mac OS X 10.11 should work too
-  - Xcode 7.1
-  - Command Line Tools (OS X 10.10) for Xcode 7.1
-
-
-**Linux Ubuntu Setup:**
-
-  - Linux Ubuntu 14.04 LTS  
-    later version of Ubuntu should work too
-  - build-essential  
-    `$ sudo apt-get install build-essential`
 
 How To Build
 ------------
+
+TODO
+
+
+Workflow
+--------
 
 TODO
