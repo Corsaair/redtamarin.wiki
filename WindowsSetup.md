@@ -806,6 +806,174 @@ that's what we want
 > Microsoft (R) C/C++ Optimizing Compiler Version 16.00.40219.01 for **x64**
 
 
+It's a good start but that's not enough, in fact what we really want is to be able to switch between the 32-bit and 64-bit setup on the spot, and to do just that we will need to heavily edit our `.profile`, here the full script
+
+```bash
+
+# Set user-defined locale
+export LANG=$(locale -uU)
+
+# This file is not read by bash(1) if ~/.bash_profile or ~/.bash_login
+# exists.
+#
+# if running bash
+if [ -n "${BASH_VERSION}" ]; then
+  if [ -f "${HOME}/.bashrc" ]; then
+    source "${HOME}/.bashrc"
+  fi
+fi
+
+export EDITOR=nano
+export CLICOLOR=1
+export TERM=xterm-color
+export LSCOLORS=DxFxcxdxBxegedbxHxHcHd
+export LS_COLORS="di=01;33;40:ln=01;95;40:so=32;40:pi=33;40:ex=01;91;40:bd=34;46:cd=34;43:su=31;40:sg=01;97;40:tw=01;97;42:ow=01;97;43:"
+
+export JAVA_HOME="/cygdrive/c/Program Files/Java/jdk1.8.0_66"
+export ANT_HOME=/usr/share/ant/
+
+# START VS CONFIG
+VS_HOME_PATH="/cygdrive/c/Program Files (x86)/Microsoft Visual Studio 10.0"
+VS_HOME="c:\Program Files (x86)\Microsoft Visual Studio 10.0"
+VS_SDK="C:\Program Files\Microsoft SDKs\Windows"
+
+# IMPORTANT:
+# if VS_ARCH is empty or not set
+# we default to 32-bit 
+# 
+# to switch between 32-bit and 64-bit VS build toolchain
+# for 32-bit use:
+# $ export VS_ARCH=32; source ~/.profile
+# for 64-bit use:
+# $ export VS_ARCH=64; source ~/.profile
+if [ -z "$VS_ARCH" ]; then
+	export VS_ARCH=32
+fi
+
+if [ $VS_ARCH = "32" ]; then
+	# NOTE:
+	# The INCLUDE, LIB and LIBPATH must contain windows path information and separator and not cygwin paths.
+	export INCLUDE="$VS_HOME\VC\atlmfc\include;$VS_HOME\VC\include;$VS_SDK\v7.1\Include"
+	export LIB="$VS_HOME\VC\atlmfc\lib;$VS_HOME\VC\lib;$VS_SDK\v7.1\Lib"
+	export LIBPATH="$VS_HOME\VC\atlmfc\lib;$VS_HOME\VC\lib;$VS_SDK\v7.1\Lib"
+	VS100PATH="$VS_HOME_PATH/Common7/IDE:$VS_HOME_PATH/VC/bin:$VS_HOME_PATH/Common7/Tools:$VS_HOME_PATH/VC/vcpackages"
+	export PATH="$VS100PATH:/usr/local/bin:/usr/bin:$ORIGINAL_PATH"
+else
+	# NOTE:
+	# The INCLUDE, LIB and LIBPATH must contain windows path information and separator and not cygwin paths.
+	export INCLUDE="$VS_HOME\VC\atlmfc\include;$VS_HOME\VC\include;$VS_SDK\v7.1\Include"
+	export LIB="$VS_HOME\VC\atlmfc\lib;$VS_HOME\VC\lib\amd64;$VS_SDK\v7.1\Lib\x64"
+	export LIBPATH="$VS_HOME\VC\atlmfc\lib;$VS_HOME\VC\lib\amd64;$VS_SDK\v7.1\Lib\x64"
+	VS100PATH="$VS_HOME_PATH/Common7/IDE:$VS_HOME_PATH/VC/bin/amd64:$VS_HOME_PATH/Common7/Tools:$VS_HOME_PATH/VC/vcpackages"
+	export PATH="$VS100PATH:/usr/local/bin:/usr/bin:$ORIGINAL_PATH"
+fi
+
+export CL_MPCount=4
+# END VS CONFIG
+
+
+export PATH="$JAVA_HOME/bin:$PATH"
+
+alias ls="ls --color=auto"
+alias tree="tree -C"
+alias build32="export VS_ARCH=32; source ~/.profile"
+alias build64="export VS_ARCH=64; source ~/.profile"
+alias vsarch="echo 'Visual Studio is setup for $VS_ARCH-bit compilation'"
+
+# echo "=== build $VS_ARCH-bit ==="
+# echo "PID = $$"
+# echo "LANG = $LANG"
+# echo "VS_ARCH = $VS_ARCH"
+# echo "PATH = $PATH"
+# echo "===================="
+
+```
+
+Usage  
+```bash
+zwetan@gamma ~
+$ vsarch
+Visual Studio is setup for 32-bit compilation
+
+zwetan@gamma ~
+$ build64
+
+zwetan@gamma ~
+$ vsarch
+Visual Studio is setup for 64-bit compilation
+
+zwetan@gamma ~
+$ build32
+
+zwetan@gamma ~
+$ vsarch
+Visual Studio is setup for 32-bit compilation
+
+```
+
+If you plan to build/test 32-bit compilation only  
+`$ build32`  
+then only build 32 bit form the ant build  
+`$ ant`  
+and vise versa for 64-bit
+
+But if you plan to build both 32-bit and 64-bit you  
+you can not use ant directly  
+you will need to use this special script  
+`$ build/build32and64`
+
+Here its content
+```bash
+#!/bin/bash
+
+# 32-bit build
+exec > >(tee ./out1.file) 2>&1
+
+export VS_ARCH=32
+source "$HOME/.profile"
+ant -Dbuild.32bit=true -Dbuild.64bit=false
+
+time1=$(cat ./out1.file | grep "Total time" | awk -F": " '{ print $2 }')
+
+retcode32=$?
+if [[ $retcode32 != 0 ]] ; then
+	echo "BUILD FAILED (32-bit)"
+	echo "Total time: $time1"
+	exit $retcode32
+fi
+
+# echo "BUILD SUCCESSFUL (32-bit)"
+# echo "Total time: $time1"
+
+# 64-bit build
+exec > >(tee ./out2.file) 2>&1
+rm ./out1.file
+
+export VS_ARCH=64
+source "$HOME/.profile"
+ant -Dbuild.32bit=false -Dbuild.64bit=true
+
+time2=$(cat ./out2.file | grep "Total time" | awk -F": " '{ print $2 }')
+
+retcode64=$?
+if [[ $retcode64 != 0 ]] ; then
+	echo "BUILD FAILED (64-bit)"
+	echo "Total time: $time2"
+	exit $retcode64
+fi
+
+echo ""
+echo "BUILD SUCCESSFUL (32-bit)"
+echo "Total time: $time1"
+echo "BUILD SUCCESSFUL (64-bit)"
+echo "Total time: $time2"
+
+rm ./out2.file
+```
+
+That's basically what we use when we want to build all 32-bit and 64-bit executable.
+
+
 ##### Building Tools
 
 Because the compilation depends on `make` we need to install it  
