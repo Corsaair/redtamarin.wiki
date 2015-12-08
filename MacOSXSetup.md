@@ -241,7 +241,8 @@ export PATH="$JAVA_HOME/bin;$PATH"
 ```
 **note:**  
 `/usr/libexec/java_home` is that magic think that will find out the installation path of java  
-you can try for yourself: `$ /usr/libexec/java_home`
+you can try for yourself: `$ /usr/libexec/java_home`  
+also each time you update java it will automatically find the new one
 
 Apply the changes  
 `$ source .profile`
@@ -251,7 +252,9 @@ Test Java
 
 You should obtain something like  
 ```bash
-TODO
+java version "1.8.0_66"
+Java(TM) SE Runtime Environment (build 1.8.0_66-b17)
+Java HotSpot(TM) 64-Bit Server VM (build 25.66-b17, mixed mode)
 ```
 
 
