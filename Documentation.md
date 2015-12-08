@@ -17,7 +17,7 @@ The one page that explains it all.
 [Supported Operating System](SupportedOperatingSystem)  
 The gory details of supporting a runtime for multiple platform.
 
-Everything you have to install and setup to be able to compile Redtamarin
+Everything you have to install and setup to be able to compile Redtamarin (the C/C++ source code)
   - under [Windows 8.1 pro](WindowsSetup)
   - under [Mac OS X 10.10 Yosemite](MacOSXSetup)
   - under [Linux Ubuntu 15.10 Wily Werewolf](LinuxUbuntuSetup)
