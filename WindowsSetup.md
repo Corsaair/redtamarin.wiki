@@ -1032,7 +1032,7 @@ result:
 
 Optional
 
-> **IMPORTANT**
+> **IMPORTANT**  
 > Be sure to configure this last (eg. after the whole "The Development Stack").
 
 In the default packages we installed for cygwin we used **openssh**
