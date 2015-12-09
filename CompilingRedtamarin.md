@@ -242,6 +242,11 @@ directly on the command line
 To run a remote build  
 `$ ssh username@192.168.0.123 'cd /cygdrive/c/work/redtamarin-test; ant'`
 
+**Windows**  
+To run the build in both 32-bit and 64-bit  
+`$ build/build32and64`
+
+
 
 Workflow
 --------
