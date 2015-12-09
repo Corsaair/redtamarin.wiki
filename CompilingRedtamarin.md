@@ -223,8 +223,8 @@ each compilation
     compiling 1 target take about **3 minutes**  
     compiling all 6 targets take about **20 minutes**
   - under Linux  
-    compiling 1 target take about **10 minutes**  
-    compiling all 6 targets take about **1 hour**
+    compiling 1 target take about **6 minutes**  
+    compiling all 6 targets take about **40 minutes**
 
 
 #### Run the Build
