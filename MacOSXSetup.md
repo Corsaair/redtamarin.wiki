@@ -587,7 +587,8 @@ We want to work from a folder named "work"
   - make the directory and subdirectories accessible by anyone  
     `$ sudo chmod -R 777 work/`
 
-TODO
+Follow the directions in [Compiling Redtamarin](CompilingRedtamarin).
+
 
 Misc.
 -----
