@@ -1154,9 +1154,7 @@ We want to work from a folder named "work"
   - create the directory "work"  
     `$ mkdir work`
 
-TODO
-
-
+Follow the directions in [Compiling Redtamarin](CompilingRedtamarin).
 
 
 Misc.
