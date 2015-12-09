@@ -1075,9 +1075,9 @@ so other machines can ssh to us.
     yes
   - `*** Query: Enter the value of CYGWIN for the daemon: []`  
     binmode ntsec
-  - `*** Query: Do you want to use a different name? (yes/no)`
+  - `*** Query: Do you want to use a different name? (yes/no)`  
     no
-  - `*** Query: Create new privileged user account 'MACHINENAME\cyg_server' (Cygwin name: 'cyg_server') (yes/no)`
+  - `*** Query: Create new privileged user account 'MACHINENAME\cyg_server' (Cygwin name: 'cyg_server') (yes/no)`  
     yes
   - `*** Query: Please enter the password:`  
     (type the password you want)
