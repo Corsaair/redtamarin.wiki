@@ -29,6 +29,9 @@ To remote control the machine
     [rdesktop](http://manpages.ubuntu.com/manpages/saucy/man1/rdesktop.1.html)  
     [GNOME frontend for the rdesktop client](https://apps.ubuntu.com/cat/applications/grdesktop/)
 
+To install a SSH server see the part "SSH Server",
+but only after you configured "The Development Stack".
+
 The "optional", install whatever you need as a developer like Windows Update, Google Chrome, Flash Debug version, Adobe AIR, your preferred code editor, etc. 
 
 
@@ -1024,6 +1027,117 @@ result:
         IMM32.DLL => /cygdrive/c/Windows/system32/IMM32.DLL (0x7ffc7e8c0000)
         MSCTF.dll => /cygdrive/c/Windows/system32/MSCTF.dll (0x7ffc802d0000)
 ```
+
+#### SSH Server
+
+Optional
+
+> **IMPORTANT**
+> Be sure to configure this last (eg. after the whole "The Development Stack").
+
+In the default packages we installed for cygwin we used **openssh**
+which allow us to shh into another machine but also allow us to setup a ssh server,
+so other machines can ssh to us.
+
+  - Open a Terminal
+  - To configure the ssh server we need to be admin  
+    but by default our current terminal is not  
+    so we need to open another one with admin rights  
+    `$ sudo bash --login -i`  
+    answer "Yes"
+  - configure ssh  
+    `$ ssh-host-config`
+    - if you don't have admin rights you will see warnings
+      ```bash
+*** Warning: Running this script typically requires administrator privileges!
+*** Warning: However, it seems your account does not have these privileges.
+*** Warning: Here's the list of groups in your user token:
+...
+*** Warning: This usually means you're running this script from a non-admin
+*** Warning: desktop session, or in a non-elevated shell under UAC control.
+
+*** Warning: Make sure you have the appropriate privileges right now,
+*** Warning: otherwise parts of this script will probably fail!
+
+*** Query: Are you sure you want to continue?  (Say "no" if you're not sure
+*** Query: you have the required privileges) (yes/no) no
+      ```
+  - from that point you should see  
+    `*** Info: Generating missing SSH host keys`  
+    with `*** Info` in green, meaning you have admin rights  
+    so continue answering the questions
+  - `*** Query: Should StrictModes be used? (yes/no)`  
+    no
+  - `*** Query: Should privilege separation be used? (yes/no)`  
+    no
+  - `*** Query: Do you want to install sshd as a service?`  
+    `(Say "no" if it is already installed as a service) (yes/no)`  
+    yes
+  - `*** Query: Enter the value of CYGWIN for the daemon: []`  
+    binmode ntsec
+  - `*** Query: Do you want to use a different name? (yes/no)`
+    no
+  - `*** Query: Create new privileged user account 'MACHINENAME\cyg_server' (Cygwin name: 'cyg_server') (yes/no)`
+    yes
+  - `*** Query: Please enter the password:`  
+    (type the password you want)
+  - `*** Query: Reenter:`  
+    (type the password you want again)
+  - you should get a bunch of lines ending with  
+    `*** Info: Host configuration finished. Have fun!`
+  - you can close this second bash window
+  - in the first window, start the service  
+    `$ sudo cygrunsrv -S sshd`  
+    answer "Yes"
+
+Verify that the service is installed and running
+  - right click on "My Computer"
+  - select "Manage"
+  - In the Computer Management window, in the left pane  
+    expand "Services and Applications"
+  - select "Services"
+  - In the right pane  
+    locate "CYGWIN sshd"  
+    check if the status is "Running"
+
+
+Configure the Windows firewall
+  - open the "Control Panel"
+  - select "System and Security"
+  - select "Windows Firewall"
+  - on the left click "Advanced settings"
+  - in the left pane select "Inbound Rules"
+  - right click "New Rule..."
+  - for "Rule Type"  
+    select **Port**
+  - for "Protocol and Ports"  
+    select **TCP**  
+    select **Specific local ports:**  
+    enter `22`
+  - for "Action"  
+    select **Allow the connection**
+  - for "Profile"  
+    select only **Private**  
+    (the plan is to connect to this computer  
+    only on the local network, it could also  
+    work on other networks but we advise against it)
+  - for "Name"  
+    enter `sshd`
+
+Now we can ssh into this machine from another machine  
+`$ ssh username@192.168.0.123`  
+you should see  
+`username@192.168.0.123's password:`  
+(enter your password)
+
+**note:**  
+This mainly allow us to run a build on a windows machine  
+from the command line of another machine.  
+For example: I work mainly under OS X, with that I can  
+from my OS X Terminal run the build of the Linux and Windows  
+machines without opening RDP sessions.  
+Yes, automation :).
+
 
 #### SDK
 
