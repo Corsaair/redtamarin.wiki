@@ -5,7 +5,8 @@ News
 
 Read the redtamarin [notes](Notes) to get the latest news.
 
-Recently posted: [TODO](TODO)
+Recently posted:
+  - [2015 Year in Review](2015-12-23_2015_year_in_review)
 
 
 Documentation
