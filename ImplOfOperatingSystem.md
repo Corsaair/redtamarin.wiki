@@ -65,7 +65,9 @@ here some examples:
     "Apple" for "macintosh"  
     "Linux" for "linux"
   - vendor names  
-    TODO
+    "Windows 7" for "Microsoft"  
+    "Mac OS X" for "Apple"  
+    "Ubuntu" for "Linux"
   - vendor versions  
     TODO
   - vendor descriptions  
@@ -82,10 +84,81 @@ here some examples:
 
 TODO
 
+see
+  - [List of Microsoft Windows versions](https://en.wikipedia.org/wiki/List_of_Microsoft_Windows_versions)
+  - [List of Microsoft codenames](https://en.wikipedia.org/wiki/List_of_Microsoft_codenames)
+
 #### Detection under Mac OS X
 
-TODO
+Parsing the `SystemVersion.plist` file  
+
+`$ cat /System/Library/CoreServices/SystemVersion.plist`
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>ProductBuildVersion</key>
+	<string>14F27</string>
+	<key>ProductCopyright</key>
+	<string>1983-2015 Apple Inc.</string>
+	<key>ProductName</key>
+	<string>Mac OS X</string>
+	<key>ProductUserVisibleVersion</key>
+	<string>10.10.5</string>
+	<key>ProductVersion</key>
+	<string>10.10.5</string>
+</dict>
+</plist>
+```
+
+see
+  - [Mac OS X versions](https://en.wikipedia.org/wiki/OS_X#Versions)
+  - [How do I determine the OS version at runtime in OS X or iOS (without using Gestalt)?](http://stackoverflow.com/questions/11072804/how-do-i-determine-the-os-version-at-runtime-in-os-x-or-ios-without-using-gesta)
 
 #### Detection under Linux
 
-TODO
+Parsing the release files, here some examples with Ubuntu
+
+`$ cat /etc/*release`
+```bash
+DISTRIB_ID=Ubuntu
+DISTRIB_RELEASE=14.04
+DISTRIB_CODENAME=trusty
+DISTRIB_DESCRIPTION="Ubuntu 14.04.3 LTS"
+NAME="Ubuntu"
+VERSION="14.04.3 LTS, Trusty Tahr"
+ID=ubuntu
+ID_LIKE=debian
+PRETTY_NAME="Ubuntu 14.04.3 LTS"
+VERSION_ID="14.04"
+HOME_URL="http://www.ubuntu.com/"
+SUPPORT_URL="http://help.ubuntu.com/"
+BUG_REPORT_URL="http://bugs.launchpad.net/ubuntu/"
+```
+
+`$ cat /etc/lsb-release`
+```bash
+DISTRIB_ID=Ubuntu
+DISTRIB_RELEASE=14.04
+DISTRIB_CODENAME=trusty
+DISTRIB_DESCRIPTION="Ubuntu 14.04.3 LTS"
+```
+
+`$ cat /etc/os-release`
+```bash
+NAME="Ubuntu"
+VERSION="14.04.3 LTS, Trusty Tahr"
+ID=ubuntu
+ID_LIKE=debian
+PRETTY_NAME="Ubuntu 14.04.3 LTS"
+VERSION_ID="14.04"
+HOME_URL="http://www.ubuntu.com/"
+SUPPORT_URL="http://help.ubuntu.com/"
+BUG_REPORT_URL="http://bugs.launchpad.net/ubuntu/"
+```
+
+see
+  - [List of Ubuntu releases - Table of versions](https://en.wikipedia.org/wiki/List_of_Ubuntu_releases#Table_of_versions)
+  - [How can I reliably get the operating system's name?](http://unix.stackexchange.com/questions/92199/how-can-i-reliably-get-the-operating-systems-name)
+  - [Detecting Underlying Linux Distro](http://www.novell.com/coolsolutions/feature/11251.html)
