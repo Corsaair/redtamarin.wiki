@@ -16,3 +16,4 @@ RedTamarin
 ----------
 
   - [Implementation Of OperatingSystem](ImplOfOperatingSystem)
+  - [Implementation Of HardwareInformation](ImplOfHardwareInformation)
