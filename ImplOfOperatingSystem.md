@@ -127,6 +127,7 @@ returns `kern.osversion: 14F27`
 
 
 Darwin version to OS X release
+
 | Darwin version | OS X version | codename   |
 |----------------|--------------|------------|
 | 15.x.x         | 10.11.x      | El Capitan |
