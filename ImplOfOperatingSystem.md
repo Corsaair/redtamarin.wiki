@@ -87,6 +87,16 @@ TODO
 see
   - [List of Microsoft Windows versions](https://en.wikipedia.org/wiki/List_of_Microsoft_Windows_versions)
   - [List of Microsoft codenames](https://en.wikipedia.org/wiki/List_of_Microsoft_codenames)
+  - [MSDN GetVersionEx function](https://msdn.microsoft.com/en-us/library/ms724451(VS.85).aspx)  
+    available from Windows 2000  
+    deprecated after Windows 8.1
+  - [MSDN Version Helper functions](https://msdn.microsoft.com/en-us/library/dn424972(v=vs.85).aspx)
+  - [Part 1: Overcoming Windows 8.1's deprecation of GetVersionEx and GetVersion APIs](http://www.codeproject.com/Articles/678606/Part-Overcoming-Windows-s-deprecation-of-GetVe)
+  - [Part 2: Overcoming Windows 8.1's deprecation of GetVersionEx and GetVersion APIs](http://www.codeproject.com/Articles/678668/Part-Overcoming-Windows-s)
+  - [comment on RtlGetVersion function](http://www.codeproject.com/Articles/678606/Part-Overcoming-Windows-s-deprecation-of-GetVe?msg=5080848#xx5080848xx)
+  - [MSDN RtlGetVersion routine](http://msdn.microsoft.com/en-us/library/windows/hardware/ff561910%28v=vs.85%29.aspx)  
+    available from Windows 2000
+  - [Process Environment Block](https://en.wikipedia.org/wiki/Process_Environment_Block)
 
 #### Detection under Mac OS X
 
