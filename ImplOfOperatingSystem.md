@@ -60,7 +60,7 @@ here some examples:
     TODO
   - system versions  
     TODO
-  - vendors
+  - vendors  
     "Microsoft" for "windows"  
     "Apple" for "macintosh"  
     "Linux" for "linux"
