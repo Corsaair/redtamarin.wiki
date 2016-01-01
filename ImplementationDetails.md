@@ -1,12 +1,18 @@
 Implementation Details
 ======================
 
-Where we keep track of how/when/why things got implemented a particular way.
+Where we keep track of how/when/why things got implemented in a particular way.
 
 And where we keep track of what we would want to implement next.
 
 
-Details
+Tamarin
 -------
 
   - [Implementation Of Tamarin](ImplOfTamarin)
+
+
+RedTamarin
+----------
+
+  - [Implementation Of OperatingSystem](ImplOfOperatingSystem)
