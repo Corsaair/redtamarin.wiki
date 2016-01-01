@@ -141,7 +141,6 @@ Darwin version to OS X release
 |  7.x.x         | 10.3.x       | Panther    |
 |  6.x.x         | 10.2.x       | Jaguar     |
 |  5.x.x         | 10.1.x       | Puma       |
-|----------------|--------------|------------|
 
 
 see
