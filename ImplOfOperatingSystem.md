@@ -112,8 +112,40 @@ Parsing the `SystemVersion.plist` file
 </plist>
 ```
 
+use `$ sw_vers`
+```bash
+ProductName:	Mac OS X
+ProductVersion:	10.10.5
+BuildVersion:	14F27
+```
+
+use `$ sysctl kern.osrelease`  
+returns `kern.osrelease: 14.5.0`
+
+use `$ sysctl kern.osversion`  
+returns `kern.osversion: 14F27`
+
+
+Darwin version to OS X release
+| Darwin version | OS X version | codename   |
+|----------------|--------------|------------|
+| 15.x.x         | 10.11.x      | El Capitan |
+| 14.x.x         | 10.10.x      | Yosemite   |
+| 13.x.x         | 10.9.x       | Mavericks  |
+| 12.x.x         | 10.8.x       | Mountain Lion |
+| 11.x.x         | 10.7.x       | Lion       |
+| 10.x.x         | 10.6.x       | Snow Leopard |
+|  9.x.x         | 10.5.x       | Leopard    |
+|  8.x.x         | 10.4.x       | Tiger      |
+|  7.x.x         | 10.3.x       | Panther    |
+|  6.x.x         | 10.2.x       | Jaguar     |
+|  5.x.x         | 10.1.x       | Puma       |
+|----------------|--------------|------------|
+
+
 see
   - [Mac OS X versions](https://en.wikipedia.org/wiki/OS_X#Versions)
+  - [Cocoa Dev Central - Checking the User's Mac OS X Version](http://cocoadevcentral.com/articles/000067.php)
   - [How do I determine the OS version at runtime in OS X or iOS (without using Gestalt)?](http://stackoverflow.com/questions/11072804/how-do-i-determine-the-os-version-at-runtime-in-os-x-or-ios-without-using-gesta)
 
 #### Detection under Linux
@@ -161,4 +193,5 @@ BUG_REPORT_URL="http://bugs.launchpad.net/ubuntu/"
 see
   - [List of Ubuntu releases - Table of versions](https://en.wikipedia.org/wiki/List_of_Ubuntu_releases#Table_of_versions)
   - [How can I reliably get the operating system's name?](http://unix.stackexchange.com/questions/92199/how-can-i-reliably-get-the-operating-systems-name)
+  - [Linux Mafia - Linux release files](http://linuxmafia.com/faq/Admin/release-files.html)
   - [Detecting Underlying Linux Distro](http://www.novell.com/coolsolutions/feature/11251.html)
