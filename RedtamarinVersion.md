@@ -84,20 +84,6 @@ Not a big formula yet
   - have a `codename`
   - `0.4` starts with letter `A`
 
-| version | tag   | codename           | release date |
-|---------|-------|--------------------|--------------|
-| 0.1     | N/A   | N/A                | Aug 2008     |
-| 0.2     | N/A   | N/A                | Jan 2009     |
-| 0.2.5   | N/A   | N/A                | Jan 2009     |
-| 0.2.6   | N/A   | N/A                | N/A          |
-| 0.2.7   | N/A   | N/A                | N/A          |
-| 0.2.8   | N/A   | N/A                | N/A          |
-| 0.2.9   | N/A   | N/A                | N/A          |
-| 0.3.0   | N/A   | Infectious Grooves | Feb 2011     |
-| 0.3.1   | N/A   | N/A                | May 2011     |
-| 0.3.2   | N/A   | N/A                | Oct 2011     |
-| 0.4.0   | 1R000 | Akihabara          | N/A          |
-| 0.4.0   | 1S540 | Akihabara          | N/A          |
-| 0.4.0   | 1T000 | Akihabara          | N/A          |
-| 0.4.0   | 1T174 | Akihabara          | Oct 2014     |
-| 0.4.1   | 1T176 | Akihabara          | Jan 2016     |
+See [Redtamarin Releases](RedtamarinReleases)
+
+We are currently developing v`0.4.x` with the codename **Akihabara**.
