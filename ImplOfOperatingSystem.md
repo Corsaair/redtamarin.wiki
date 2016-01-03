@@ -116,7 +116,7 @@ Build version to Windows name
 | Windows Vista               | NT 6.0          | NT 6.0.6002   | 6.0.6002 | Windows Vista SP2  Windows Server 2008 SP2 |
 | Windows Vista               | NT 6.0          | NT 6.0.6001   | 6.0.6001 | Windows Vista SP1  Windows Server 2008 SP1 |
 | Windows Vista               | NT 6.0          | NT 6.0.6000   | 6.0.6000 | Windows Vista |
-| Windows XP Professional x64 | NT 5.2          | NT 5.2.3790   | 5.2.3790 | Windows XP Professional x64 Edition  Windows Server 2003  Windows Server 2003 SP1  Windows Home Server |
+| Windows&nbsp;XP&nbsp;Professional&nbsp;x64 | NT 5.2          | NT 5.2.3790   | 5.2.3790 | Windows XP Professional x64 Edition  Windows Server 2003  Windows Server 2003 SP1  Windows Home Server |
 | Windows XP                  | NT 5.1          | NT 5.1.2600   | 5.1.2600 | Windows XP  Windows XP SP1  Windows XP SP2  Windows XP SP3 |
 | Windows 2000 Professional   | NT 5.0          | NT 5.0.2195   | 5.0.2195 | Windows 2000 Professional |
 | Windows 2000                | NT 5.0          | NT 5.00.2195  | 5.00.2195 | Windows 2000 |
