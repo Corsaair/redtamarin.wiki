@@ -107,7 +107,7 @@ Build version to Windows name
 | Windows 10                  | NT 10.0         | NT 6.4.9860   | 6.4.9860   | Windows 10 Technical Preview 2 |
 | Windows 10                  | NT 10.0         | NT 6.4.9841   | 6.4.9841   | Windows 10 Technical Preview 1 |
 | Windows 8.1                 | NT 6.3          | NT 6.3.9600   | 6.3.9600   | Windows 8.1 Update 1  Windows Server 2012 R2 |
-| Windows 8.1                 | NT 6.3          | NT 6.3.9200   | 6.3.9200   | Windows 8.1 Update 1  Windows Server 2012 R2 |
+| Windows 8.1                 | NT 6.3          | NT 6.3.9200   | 6.3.9200   | Windows 8.1  Windows Server 2012 |
 | Windows 8                   | NT 6.2          | NT 6.2.9200   | 6.2.9200 | Windows 8  Windows Server 2012 |
 | Windows Server 2012         | NT 6.2          | NT 6.2.8102   | 6.2.8102 | Windows Server 2012 Developer Preview |
 | Windows Home Server 2011    | NT 6.1          | NT 6.1.8400   | 6.1.8400 | Windows Home Server 2011 |
