@@ -244,6 +244,25 @@ use `$ uname -a`
 returns `Linux beta 4.2.0-22-generic #27-Ubuntu SMP Thu Dec 17 22:57:08 UTC 2015 x86_64 x86_64 x86_64 GNU/Linux`
 
 
+Linux distributions release information files
+
+| Linux Distro | supported? | release file |
+| -------------|------------|--------------|
+| Debian       | yes        | /etc/debian_version, /etc/debian_release |
+| Ubuntu       | yes        | /etc/lsb-release |
+| Red Hat      | yes?       | /etc/redhat-release, /etc/redhat_version |
+| CentOS       | yes?       | /etc/centos-release |
+| Gentoo       | ???        | /etc/gentoo-release |
+| Slackware    | ???        | /etc/slackware-version, /etc/slackware-release |
+| Novell SUSE  | ???        | /etc/SUSE-release |
+| SUSE         | ???        | /etc/SuSE-release, /etc/novell-release |
+| Arch         | ???        | /etc/arch-release |
+| Fedora       | ???        | /etc/fedora-release |
+| Mandrake     | ???        | /etc/mandrake-release |
+| Yellow dog   | ???        | /etc/yellowdog-release |
+| UnitedLinux  | ???        | /etc/UnitedLinux-release |
+
+
 
 see
   - [List of Ubuntu releases - Table of versions](https://en.wikipedia.org/wiki/List_of_Ubuntu_releases#Table_of_versions)
