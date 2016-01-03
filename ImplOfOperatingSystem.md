@@ -84,9 +84,41 @@ here some examples:
 
 TODO
 
+use `C:\> ver`
+```bash
+
+Microsoft Windows [Version 6.3.9600]
+
+```
+
+Build version to Windows name
+
+| name                        | release version | build         | ver output | operating system |
+|-----------------------------|-----------------|---------------|------------|------------------|
+| Windows 10                  | NT 10.0         | NT 10.0.10586 | 10.0.10586 | Windows 10 Fall Update |
+| Windows 10                  | NT 10.0         | NT 10.0.10565 | 10.0.10565 | Windows 10 Insider Preview |
+| Windows 10                  | NT 10.0         | NT 10.0.10525 | 10.0.10525 | Windows 10 Insider Preview |
+| Windows 10                  | NT 10.0         | NT 10.0.10240 | 10.0.10240 | Windows 10 RTM   |
+| Windows 10                  | NT 10.0         | NT 10.0.10166 | 10.0.10166 | Windows 10 Insider Preview |
+| Windows 10                  | NT 10.0         | NT 10.0.10049 | 10.0.10049 | Windows 10 Technical Preview 6 |
+| Windows 10                  | NT 10.0         | NT 10.0.10041 | 10.0.10041 | Windows 10 Technical Preview 5 |
+| Windows 10                  | NT 10.0         | NT 10.0.9926  | 10.0.9926  | Windows 10 Technical Preview 4 |
+| Windows 10                  | NT 10.0         | NT 6.4.9879   | 6.4.9879   | Windows 10 Technical Preview 3 |
+| Windows 10                  | NT 10.0         | NT 6.4.9860   | 6.4.9860   | Windows 10 Technical Preview 2 |
+| Windows 10                  | NT 10.0         | NT 6.4.9841   | 6.4.9841   | Windows 10 Technical Preview 1 |
+| Windows 8.1                 | NT 6.3          | NT 6.3.9600   | 6.3.9600   | Windows 8.1 Update 1  Windows Server 2012 R2 |
+| Windows 8                   | NT 6.2          | NT 6.2.9200   | ? | ? |
+| Windows 7                   | NT 6.1          | NT 6.1.7600   | ? | ? |
+| Windows Vista               | NT 6.0          | NT 6.0.6001   | ? | ? |
+| Windows XP Professional x64 | NT 5.2          | NT 5.2.3790   | ? | ? |
+| Windows XP                  | NT 5.1          | NT 5.1.2600   | ? | ? |
+
+
+
 see
   - [List of Microsoft Windows versions](https://en.wikipedia.org/wiki/List_of_Microsoft_Windows_versions)
   - [List of Microsoft codenames](https://en.wikipedia.org/wiki/List_of_Microsoft_codenames)
+  - [ver (command)](https://en.wikipedia.org/wiki/Ver_(command))
   - [MSDN GetVersionEx function](https://msdn.microsoft.com/en-us/library/ms724451(VS.85).aspx)  
     available from Windows 2000  
     deprecated after Windows 8.1
