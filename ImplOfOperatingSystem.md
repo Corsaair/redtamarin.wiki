@@ -95,7 +95,7 @@ Build version to Windows name
 
 | name                        | release version | build         | ver output | operating system |
 |-----------------------------|-----------------|---------------|------------|------------------|
-| Windows 10                  | NT 10.0         | NT&nbsp;10.0.10586 | 10.0.10586 | Windows 10 Fall Update |
+| Windows 10                  | NT&nbsp;10.0         | NT&nbsp;10.0.10586 | 10.0.10586 | Windows 10 Fall Update |
 | Windows 10                  | NT 10.0         | NT 10.0.10565 | 10.0.10565 | Windows 10 Insider Preview |
 | Windows 10                  | NT 10.0         | NT 10.0.10525 | 10.0.10525 | Windows 10 Insider Preview |
 | Windows 10                  | NT 10.0         | NT 10.0.10240 | 10.0.10240 | Windows 10 RTM   |
