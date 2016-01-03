@@ -95,7 +95,7 @@ Build version to Windows name
 
 | name                        | release version | build         | ver output | operating system |
 |-----------------------------|-----------------|---------------|------------|------------------|
-| Windows 10                  | NT 10.0         | NT 10.0.10586 | 10.0.10586 | Windows 10 Fall Update |
+| Windows 10                  | NT 10.0         | NT&nbsp;10.0.10586 | 10.0.10586 | Windows 10 Fall Update |
 | Windows 10                  | NT 10.0         | NT 10.0.10565 | 10.0.10565 | Windows 10 Insider Preview |
 | Windows 10                  | NT 10.0         | NT 10.0.10525 | 10.0.10525 | Windows 10 Insider Preview |
 | Windows 10                  | NT 10.0         | NT 10.0.10240 | 10.0.10240 | Windows 10 RTM   |
@@ -116,7 +116,7 @@ Build version to Windows name
 | Windows Vista               | NT 6.0          | NT 6.0.6002   | 6.0.6002 | Windows Vista SP2  Windows Server 2008 SP2 |
 | Windows Vista               | NT 6.0          | NT 6.0.6001   | 6.0.6001 | Windows Vista SP1  Windows Server 2008 SP1 |
 | Windows Vista               | NT 6.0          | NT 6.0.6000   | 6.0.6000 | Windows Vista |
-| Windows&nbsp;XP&nbsp;Professional&nbsp;x64 | NT 5.2          | NT 5.2.3790   | 5.2.3790 | Windows XP Professional x64 Edition  Windows Server 2003  Windows Server 2003 SP1  Windows Home Server |
+| Windows XP Professional x64 | NT 5.2          | NT 5.2.3790   | 5.2.3790 | Windows XP Professional x64 Edition  Windows Server 2003  Windows Server 2003 SP1  Windows Home Server |
 | Windows XP                  | NT 5.1          | NT 5.1.2600   | 5.1.2600 | Windows XP  Windows XP SP1  Windows XP SP2  Windows XP SP3 |
 | Windows 2000 Professional   | NT 5.0          | NT 5.0.2195   | 5.0.2195 | Windows 2000 Professional |
 | Windows 2000                | NT 5.0          | NT 5.00.2195  | 5.00.2195 | Windows 2000 |
