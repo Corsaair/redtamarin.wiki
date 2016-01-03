@@ -91,6 +91,10 @@ Microsoft Windows [Version 6.3.9600]
 
 ```
 
+use `$ uname -a` with Cygwin  
+returns `CYGWIN_NT-6.3 gamma 2.3.1(0.291/5/3) 2015-11-14 12:44 x86_64 Cygwin`
+
+
 Build version to Windows name
 
 | name                        | release version | build         | ver output | operating system |
@@ -125,20 +129,10 @@ Build version to Windows name
 | Windows 98                  | NT 4.1          | NT 4.10.1998  | 4.10.1998 | Windows 98 |
 
 
-
 see
   - [List of Microsoft Windows versions](https://en.wikipedia.org/wiki/List_of_Microsoft_Windows_versions)
   - [List of Microsoft codenames](https://en.wikipedia.org/wiki/List_of_Microsoft_codenames)
   - [ver (command)](https://en.wikipedia.org/wiki/Ver_(command))
-  - [MSDN GetVersionEx function](https://msdn.microsoft.com/en-us/library/ms724451(VS.85).aspx)  
-    available from Windows 2000  
-    deprecated after Windows 8.1
-  - [MSDN Version Helper functions](https://msdn.microsoft.com/en-us/library/dn424972(v=vs.85).aspx)
-  - [Part 1: Overcoming Windows 8.1's deprecation of GetVersionEx and GetVersion APIs](http://www.codeproject.com/Articles/678606/Part-Overcoming-Windows-s-deprecation-of-GetVe)
-  - [Part 2: Overcoming Windows 8.1's deprecation of GetVersionEx and GetVersion APIs](http://www.codeproject.com/Articles/678668/Part-Overcoming-Windows-s)
-  - [comment on RtlGetVersion function](http://www.codeproject.com/Articles/678606/Part-Overcoming-Windows-s-deprecation-of-GetVe?msg=5080848#xx5080848xx)
-  - [MSDN RtlGetVersion routine](http://msdn.microsoft.com/en-us/library/windows/hardware/ff561910%28v=vs.85%29.aspx)  
-    available from Windows 2000
   - [Process Environment Block](https://en.wikipedia.org/wiki/Process_Environment_Block)
 
 #### Detection under Mac OS X
@@ -177,6 +171,9 @@ returns `kern.osrelease: 14.5.0`
 
 use `$ sysctl kern.osversion`  
 returns `kern.osversion: 14F27`
+
+use `$ uname -a`
+returns `Darwin alpha.local 14.5.0 Darwin Kernel Version 14.5.0: Wed Jul 29 02:26:53 PDT 2015; root:xnu-2782.40.9~1/RELEASE_X86_64 x86_64`
 
 
 Darwin version to OS X release
@@ -243,8 +240,482 @@ SUPPORT_URL="http://help.ubuntu.com/"
 BUG_REPORT_URL="http://bugs.launchpad.net/ubuntu/"
 ```
 
+use `$ uname -a`  
+returns `Linux beta 4.2.0-22-generic #27-Ubuntu SMP Thu Dec 17 22:57:08 UTC 2015 x86_64 x86_64 x86_64 GNU/Linux`
+
+
+
 see
   - [List of Ubuntu releases - Table of versions](https://en.wikipedia.org/wiki/List_of_Ubuntu_releases#Table_of_versions)
   - [How can I reliably get the operating system's name?](http://unix.stackexchange.com/questions/92199/how-can-i-reliably-get-the-operating-systems-name)
   - [Linux Mafia - Linux release files](http://linuxmafia.com/faq/Admin/release-files.html)
   - [Detecting Underlying Linux Distro](http://www.novell.com/coolsolutions/feature/11251.html)
+
+
+#### uname
+
+
+Comparaison of available options
+
+| option | description       | Windows | Mac OS X | Linux |
+|--------|-------------------|---------|----------|-------|
+| -a     | all               | yes     | yes      | yes   |
+| -s     | kernel name       | yes     | yes      | yes   |
+| -r     | kernel release    | yes     | yes      | yes   |
+| -v     | kernel version    | yes     | yes      | yes   |
+| -o     | operating system  | yes     | no       | yes   |
+| -m     | machine           | yes     | yes      | yes   |
+| -p     | processor         | yes     | yes      | yes   |
+| -i     | hardware platform | yes     | no       | yes   |
+| -n     | node name         | yes     | yes      | yes   |
+
+| option | Windows | Mac OS X | Linux | example output    |
+|--------|---------|----------|-------|-------------------|
+| -s     | x       |          |       | CYGWIN_NT-6.3     |
+| -s     |         | x        |       | Darwin            |
+| -s     |         |          | x     | Linux             |
+| -r     | x       |          |       | 2.3.1(0.291/5/3)  |
+| -r     |         | x        |       | 14.5.0            |
+| -r     |         |          | x     | 4.2.0-22-generic  |
+| -v     | x       |          |       | 2015-11-14 12:44  |
+| -v     |         | x        |       | Darwin Kernel Version 14.5.0: Wed Jul 29 02:26:53 PDT 2015; root:xnu-2782.40.9~1/RELEASE_X86_64 |
+| -v     |         |          | x     | #27-Ubuntu SMP Thu Dec 17 22:57:08 UTC 2015 |
+| -o     | x       |          |       | Cygwin            |
+| -o     |         | N/A      |       |                   |
+| -o     |         |          | x     | GNU/Linux         |
+| -m     | x       |          |       | x86_64            |
+| -m     |         | x        |       | x86_64            |
+| -m     |         |          | x     | x86_64            |
+| -p     | x       |          |       | unknown           |
+| -p     |         | x        |       | i386              |
+| -p     |         |          | x     | x86_64            |
+| -i     | x       |          |       | unknown           |
+| -i     |         | N/A      |       |                   |
+| -i     |         |          | x     | x86_64            |
+| -n     | x       |          |       | gamma             |
+| -n     |         | x        |       | alpha.local       |
+| -n     |         |          | x     | beta              |
+
+
+We can also use a native C/C++ implementation  
+using `uname()` and `utsname`
+
+
+**Windows**
+```c
+#ifndef _UTSNAME_LENGTH
+  #define _UTSNAME_LENGTH 255
+#endif
+
+#ifndef _UTSNAME_NODENAME_LENGTH
+  #define _UTSNAME_NODENAME_LENGTH _UTSNAME_LENGTH
+#endif
+
+struct utsname
+{
+  char sysname[_UTSNAME_LENGTH];            // Name of the operating system
+  char nodename[_UTSNAME_NODENAME_LENGTH];  // Name of this node on the network
+  char release[_UTSNAME_LENGTH];            // Current release level
+  char version[_UTSNAME_LENGTH];            // Current version level of this release
+  char machine[_UTSNAME_LENGTH];            // Name of the hardware type the system is running on
+};
+
+#ifndef VER_SUITE_WH_SERVER
+  #define VER_SUITE_WH_SERVER     0x00008000
+#endif
+
+#ifndef PRODUCT_PROFESSIONAL
+  #define PRODUCT_PROFESSIONAL    0x00000030
+#endif
+
+extern int uname (struct utsname *uts);
+```
+```c
+int uname(struct utsname *uts)
+{
+    enum
+    {
+        Win95,
+        Win98,
+        WinNT,
+        WinUnknown
+    };
+    
+    typedef BOOL (WINAPI *PGPI)(DWORD, DWORD, DWORD, DWORD, PDWORD);
+    
+    OSVERSIONINFOEX osver;
+    SYSTEM_INFO sysinfo;
+    PGPI pGPI;
+    DWORD nodelen;
+    DWORD os = WinUnknown;
+    DWORD dwType;
+    
+    VMPI_memset(uts, 0, sizeof(*uts));
+    
+    osver.dwOSVersionInfoSize = sizeof(OSVERSIONINFOEX);
+    GetVersionEx((OSVERSIONINFO *) &osver);
+    GetSystemInfo(&sysinfo);
+    
+    VMPI_strcpy(uts->sysname, "Win32"); //we always want to be WIN32
+    
+    // Test for the specific product, and we create the version, eg: {windows_type} {suite_mask} {product_info} {service_pack}
+    switch( osver.dwPlatformId )
+    {
+        case VER_PLATFORM_WIN32_NT:
+        if(osver.dwMajorVersion == 3) {
+            if(osver.dwMinorVersion == 51) {
+                VMPI_strcpy(uts->version, "Windows NT 3.51");
+            }
+            else {
+                VMPI_strcpy(uts->version, "Windows NT 3x");
+            }
+        }
+        else if(osver.dwMajorVersion == 4) {
+            if(osver.dwMinorVersion == 0) {
+                VMPI_strcpy(uts->version, "Windows NT 4");
+            }
+            else {
+                VMPI_strcpy(uts->version, "Windows NT 4x");
+            }
+        }
+        else if((osver.dwMajorVersion == 5) && (osver.dwMinorVersion == 0)) {
+            VMPI_strcpy(uts->version, "Windows 2000 ");
+            if(osver.wProductType == VER_NT_WORKSTATION) {
+                VMPI_strcat(uts->version, "Professional");
+            }
+            else if(osver.wSuiteMask & VER_SUITE_DATACENTER) {
+                VMPI_strcat(uts->version, "Datacenter Server");
+            }
+            else if(osver.wSuiteMask & VER_SUITE_ENTERPRISE) {
+                VMPI_strcat(uts->version, "Advanced Server");
+            }
+            else {
+                VMPI_strcat(uts->version, "Server");
+            }
+        }
+        else if((osver.dwMajorVersion == 5) && (osver.dwMinorVersion == 1)) {
+            VMPI_strcpy(uts->version, "Windows XP ");
+            if(GetSystemMetrics(SM_MEDIACENTER)) {
+                VMPI_strcat(uts->version, "Media Center Edition");
+            }
+            else if(GetSystemMetrics(SM_STARTER)) {
+                VMPI_strcat(uts->version, "Starter Edition");
+            }
+            else if(GetSystemMetrics(SM_TABLETPC)) {
+                VMPI_strcat(uts->version, "Tablet PC Edition");
+            }
+            else if(osver.wSuiteMask & VER_SUITE_PERSONAL) {
+                VMPI_strcat(uts->version, "Home Edition");
+            }
+            else {
+                VMPI_strcat(uts->version, "Professional");
+            }
+        }
+        else if((osver.dwMajorVersion == 5) && (osver.dwMinorVersion == 2)) {
+            if(GetSystemMetrics(SM_SERVERR2)) {
+                VMPI_strcpy(uts->version, "Windows Server 2003 R2, ");
+            }
+            else if(osver.wSuiteMask & VER_SUITE_STORAGE_SERVER) {
+                VMPI_strcpy(uts->version, "Windows Storage Server 2003");
+            }
+            else if(osver.wSuiteMask & VER_SUITE_WH_SERVER) {
+                VMPI_strcpy(uts->version, "Windows Home Server");
+            }
+            else if((osver.wProductType == VER_NT_WORKSTATION) && (sysinfo.wProcessorArchitecture==PROCESSOR_ARCHITECTURE_AMD64)) {
+                VMPI_strcpy(uts->version, "Windows XP Professional x64 Edition");
+            }
+            else {
+                VMPI_strcpy(uts->version, "Windows Server 2003, ");
+            }
+            
+            if(osver.wProductType != VER_NT_WORKSTATION) {
+                if(sysinfo.wProcessorArchitecture==PROCESSOR_ARCHITECTURE_IA64) {
+                    if(osver.wSuiteMask & VER_SUITE_DATACENTER) {
+                        VMPI_strcat(uts->version, "Datacenter Edition for Itanium-based Systems");
+                    }
+                    else if(osver.wSuiteMask & VER_SUITE_ENTERPRISE) {
+                        VMPI_strcat(uts->version, "Enterprise Edition for Itanium-based Systems");
+                    }
+                }
+                else if(sysinfo.wProcessorArchitecture==PROCESSOR_ARCHITECTURE_AMD64) {
+                    if(osver.wSuiteMask & VER_SUITE_DATACENTER) {
+                        VMPI_strcat(uts->version, "Datacenter x64 Edition");
+                    }
+                    else if(osver.wSuiteMask & VER_SUITE_ENTERPRISE) {
+                        VMPI_strcat(uts->version, "Enterprise x64 Edition");
+                    }
+                    else {
+                        VMPI_strcat(uts->version, "Standard x64 Edition");
+                    }
+                }
+                else {
+                    if(osver.wSuiteMask & VER_SUITE_COMPUTE_SERVER) {
+                        VMPI_strcat(uts->version, "Compute Cluster Edition");
+                    }
+                    else if(osver.wSuiteMask & VER_SUITE_DATACENTER) {
+                        VMPI_strcat(uts->version, "Datacenter Edition");
+                    }
+                    else if(osver.wSuiteMask & VER_SUITE_ENTERPRISE) {
+                        VMPI_strcat(uts->version, "Enterprise Edition");
+                    }
+                    else if(osver.wSuiteMask & VER_SUITE_BLADE) {
+                        VMPI_strcat(uts->version, "Web Edition");
+                    }
+                    else {
+                        VMPI_strcat(uts->version, "Standard Edition");
+                    }
+                }
+            }
+        }
+        else if(osver.dwMajorVersion == 6) {
+            if(osver.dwMinorVersion == 0) {
+                if(osver.wProductType == VER_NT_WORKSTATION) {
+                    VMPI_strcpy(uts->version, "Windows Vista ");
+                }
+                else {
+                    VMPI_strcpy(uts->version, "Windows Server 2008 ");
+                }
+            }
+            
+            if(osver.dwMinorVersion == 1) {
+                if(osver.wProductType == VER_NT_WORKSTATION) {
+                    VMPI_strcpy(uts->version, "Windows 7 ");
+                }
+                else {
+                    VMPI_strcpy(uts->version, "Windows Server 2008 R2 ");
+                }
+            }
+            
+            pGPI = (PGPI) GetProcAddress(GetModuleHandle(TEXT("kernel32.dll")), "GetProductInfo");
+            pGPI(osver.dwMajorVersion, osver.dwMinorVersion, 0, 0, &dwType);
+            
+            switch( dwType )
+            {
+                case PRODUCT_ULTIMATE:
+                VMPI_strcat(uts->version, "Ultimate Edition");
+                break;
+                
+                case PRODUCT_PROFESSIONAL:
+                VMPI_strcat(uts->version, "Professional");
+                break;
+                
+                case PRODUCT_HOME_PREMIUM:
+                VMPI_strcat(uts->version, "Home Premium Edition");
+                break;
+                
+                case PRODUCT_HOME_BASIC:
+                VMPI_strcat(uts->version, "Home Basic Edition");
+                break;
+                
+                case PRODUCT_ENTERPRISE:
+                VMPI_strcat(uts->version, "Enterprise Edition");
+                break;
+                
+                case PRODUCT_BUSINESS:
+                VMPI_strcat(uts->version, "Business Edition");
+                break;
+                
+                case PRODUCT_STARTER:
+                VMPI_strcat(uts->version, "Starter Edition");
+                break;
+                
+                case PRODUCT_CLUSTER_SERVER:
+                VMPI_strcat(uts->version, "Cluster Server Edition");
+                break;
+                
+                case PRODUCT_DATACENTER_SERVER:
+                VMPI_strcat(uts->version, "Datacenter Edition");
+                break;
+                
+                case PRODUCT_DATACENTER_SERVER_CORE:
+                VMPI_strcat(uts->version, "Datacenter Edition (core installation)");
+                break;
+                
+                case PRODUCT_ENTERPRISE_SERVER:
+                VMPI_strcat(uts->version, "Enterprise Edition");
+                break;
+                
+                case PRODUCT_ENTERPRISE_SERVER_CORE:
+                VMPI_strcat(uts->version, "Enterprise Edition (core installation)");
+                break;
+                
+                case PRODUCT_ENTERPRISE_SERVER_IA64:
+                VMPI_strcat(uts->version, "Enterprise Edition for Itanium-based Systems");
+                break;
+                
+                case PRODUCT_SMALLBUSINESS_SERVER:
+                VMPI_strcat(uts->version, "Small Business Server");
+                break;
+                
+                case PRODUCT_SMALLBUSINESS_SERVER_PREMIUM:
+                VMPI_strcat(uts->version, "Small Business Server Premium Edition");
+                break;
+                
+                case PRODUCT_STANDARD_SERVER:
+                VMPI_strcat(uts->version, "Standard Edition");
+                break;
+                
+                case PRODUCT_STANDARD_SERVER_CORE:
+                VMPI_strcat(uts->version, "Standard Edition (core installation)");
+                break;
+                
+                case PRODUCT_WEB_SERVER:
+                VMPI_strcat(uts->version, "Web Server Edition");
+                break;
+            }
+        }
+        os = WinNT;
+        break;
+        
+        case VER_PLATFORM_WIN32_WINDOWS:
+        if((osver.dwMajorVersion == 4) && (osver.dwMinorVersion >= 10)) {
+            if(osver.dwMinorVersion >= 90) {
+                VMPI_strcpy(uts->version, "Windows ME");
+            }
+            else if((osver.dwMinorVersion == 10) && (osver.dwBuildNumber >= 2183)) {
+                VMPI_strcpy(uts->version, "Windows 98 Second Edition");
+            }
+            else if(osver.dwMinorVersion == 10) {
+                VMPI_strcpy(uts->version, "Windows 98");
+            }
+            os = Win98;
+        }
+        else {
+            if((osver.dwMinorVersion < 10) && (osver.dwBuildNumber > 1080)) {
+                VMPI_strcpy(uts->version, "Windows 95 OEM Service Release 2");
+            }
+            else if(osver.dwMinorVersion == 0) {
+                VMPI_strcpy(uts->version, "Windows 95");
+            }
+            os = Win95;
+        }
+        break;
+        
+        /*
+        case VER_PLATFORM_WIN32_CE:
+        VMPI_sprintf(uts->version, "Windows CE %ld.%02ld", osver.dwMajorVersion, osver.dwMinorVersion);
+        break;
+        */
+        
+        case VER_PLATFORM_WIN32s:
+        VMPI_strcpy(uts->version, "Windows");
+        break;
+    }
+    
+    // Include service pack (if any).
+    if(osver.wServicePackMajor > 0) {
+        VMPI_strcat(uts->version, " ");
+        VMPI_strcat(uts->version, osver.szCSDVersion); //ex: "Service Pack 3"
+    }
+    
+    // We create the release, eg: {major}.{minor} build {build}
+    VMPI_sprintf(uts->release, "%ld.%ld build %ld", osver.dwMajorVersion, osver.dwMinorVersion, osver.dwBuildNumber & 0xFFFF);
+    
+    // We create the machine, from the processor infos
+    switch( sysinfo.wProcessorArchitecture )
+    {
+        case PROCESSOR_ARCHITECTURE_PPC:
+        VMPI_strcpy(uts->machine, "ppc");
+        break;
+        
+        case PROCESSOR_ARCHITECTURE_ALPHA:
+        VMPI_strcpy(uts->machine, "alpha");
+        break;
+        
+        case PROCESSOR_ARCHITECTURE_MIPS:
+        VMPI_strcpy(uts->machine, "mips");
+        break;
+        
+        case PROCESSOR_ARCHITECTURE_INTEL:
+        switch( os )
+        {
+            case Win95:
+            case Win98:
+            switch( sysinfo.dwProcessorType )
+            {
+                case PROCESSOR_INTEL_386:
+                case PROCESSOR_INTEL_486:
+                case PROCESSOR_INTEL_PENTIUM:
+                VMPI_sprintf(uts->machine, "i%ld", sysinfo.dwProcessorType);
+                break;
+                
+                default:
+                VMPI_strcpy(uts->machine, "i386");
+                break;
+            }
+            break;
+            
+            case WinNT:
+            VMPI_sprintf(uts->machine, "i%d86", sysinfo.wProcessorLevel);
+            break;
+        }
+        break;
+        
+        default:
+        VMPI_strcpy(uts->machine, "unknown");
+        break;
+    }
+    
+    // We create the nodename.
+    nodelen = sizeof(uts->nodename) - 1;
+    GetComputerName(uts->nodename, &nodelen);
+    
+    return 0;
+}
+```
+
+This was working fine for redtamarin 0.3.2, we removed it in v0.4  
+but things have changed since Windows 8.1 and we need an alternative
+
+see
+  - [MSDN GetVersionEx function](https://msdn.microsoft.com/en-us/library/ms724451(VS.85).aspx)  
+    available from Windows 2000  
+    deprecated after Windows 8.1
+  - [MSDN Version Helper functions](https://msdn.microsoft.com/en-us/library/dn424972(v=vs.85).aspx)
+  - [Part 1: Overcoming Windows 8.1's deprecation of GetVersionEx and GetVersion APIs](http://www.codeproject.com/Articles/678606/Part-Overcoming-Windows-s-deprecation-of-GetVe)
+  - [Part 2: Overcoming Windows 8.1's deprecation of GetVersionEx and GetVersion APIs](http://www.codeproject.com/Articles/678668/Part-Overcoming-Windows-s)
+  - [comment on RtlGetVersion function](http://www.codeproject.com/Articles/678606/Part-Overcoming-Windows-s-deprecation-of-GetVe?msg=5080848#xx5080848xx)
+  - [MSDN RtlGetVersion routine](http://msdn.microsoft.com/en-us/library/windows/hardware/ff561910%28v=vs.85%29.aspx)  
+    available from Windows 2000
+
+**Macintosh** / **Linux**
+
+eg. call `int uname(struct utsname *);`
+
+basic example
+```c
+#include <sys/utsname.h>
+
+//OperatingSystem.getName()
+void VMPI_getOperatingSystemName(char *name)
+{
+    utsname info;
+    const char *osname;
+    
+    if( uname(&info) < 0 ) {
+        osname = "";
+    }
+    else {
+        osname = info.sysname;
+    }
+    
+    VMPI_strcpy( name, osname );
+}
+```
+
+Ideally in AS3 we would want something like
+```as3
+import C.sys.utsname.*;
+
+var uts:utsname = uname();
+
+trace( uts.sysname );
+trace( uts.nodename );
+trace( uts.release );
+trace( uts.version );
+trace( uts.machine );
+```
+
+
+see
+  - [sys/utsname.h - system name structure](http://pubs.opengroup.org/onlinepubs/007908775/xsh/sysutsname.h.html)
