@@ -107,11 +107,22 @@ Build version to Windows name
 | Windows 10                  | NT 10.0         | NT 6.4.9860   | 6.4.9860   | Windows 10 Technical Preview 2 |
 | Windows 10                  | NT 10.0         | NT 6.4.9841   | 6.4.9841   | Windows 10 Technical Preview 1 |
 | Windows 8.1                 | NT 6.3          | NT 6.3.9600   | 6.3.9600   | Windows 8.1 Update 1  Windows Server 2012 R2 |
-| Windows 8                   | NT 6.2          | NT 6.2.9200   | ? | ? |
-| Windows 7                   | NT 6.1          | NT 6.1.7600   | ? | ? |
-| Windows Vista               | NT 6.0          | NT 6.0.6001   | ? | ? |
-| Windows XP Professional x64 | NT 5.2          | NT 5.2.3790   | ? | ? |
-| Windows XP                  | NT 5.1          | NT 5.1.2600   | ? | ? |
+| Windows 8.1                 | NT 6.3          | NT 6.3.9200   | 6.3.9200   | Windows 8.1 Update 1  Windows Server 2012 R2 |
+| Windows 8                   | NT 6.2          | NT 6.2.9200   | 6.2.9200 | Windows 8  Windows Server 2012 |
+| Windows Server 2012         | NT 6.2          | NT 6.2.8102   | 6.2.8102 | Windows Server 2012 Developer Preview |
+| Windows Home Server 2011    | NT 6.1          | NT 6.1.8400   | 6.1.8400 | Windows Home Server 2011 |
+| Windows 7                   | NT 6.1          | NT 6.1.7601   | 6.1.7601 | Windows 7 SP1  Windows Server 2008 R2 SP1 |
+| Windows 7                   | NT 6.1          | NT 6.1.7600   | 6.1.7600 | Windows 7  Windows Server 2008 R2 |
+| Windows Vista               | NT 6.0          | NT 6.0.6002   | 6.0.6002 | Windows Vista SP2  Windows Server 2008 SP2 |
+| Windows Vista               | NT 6.0          | NT 6.0.6001   | 6.0.6001 | Windows Vista SP1  Windows Server 2008 SP1 |
+| Windows Vista               | NT 6.0          | NT 6.0.6000   | 6.0.6000 | Windows Vista |
+| Windows XP Professional x64 | NT 5.2          | NT 5.2.3790   | 5.2.3790 | Windows XP Professional x64 Edition  Windows Server 2003  Windows Server 2003 SP1  Windows Home Server |
+| Windows XP                  | NT 5.1          | NT 5.1.2600   | 5.1.2600 | Windows XP  Windows XP SP1  Windows XP SP2  Windows XP SP3 |
+| Windows 2000 Professional   | NT 5.0          | NT 5.0.2195   | 5.0.2195 | Windows 2000 Professional |
+| Windows 2000                | NT 5.0          | NT 5.00.2195  | 5.00.2195 | Windows 2000 |
+| Windows ME                  | NT 4.9          | NT 4.90.3000  | 4.90.3000 | Windows ME |
+| Windows 98 SE               | NT 4.1          | NT 4.10.2222  | 4.10.2222 | Windows 98 SE |
+| Windows 98                  | NT 4.1          | NT 4.10.1998  | 4.10.1998 | Windows 98 |
 
 
 
