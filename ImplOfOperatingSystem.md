@@ -738,3 +738,18 @@ trace( uts.machine );
 
 see
   - [sys/utsname.h - system name structure](http://pubs.opengroup.org/onlinepubs/007908775/xsh/sysutsname.h.html)
+
+#### sysctl / sysctlbyname
+
+TODO
+
+**Mac OS X**
+
+```c
+#include <errno.h>
+#include <sys/sysctl.h>
+
+char str[256];
+size_t size = sizeof(str);
+int ret = sysctlbyname("kern.osrelease", str, &size, NULL, 0);
+```
