@@ -75,6 +75,17 @@ and other behaviours, and for that we still need to iterate a lot.
 When redtamarin will reach **v1.0.0** we will then fully apply semantic versioning.
 
 
+see
+  - [Wikipedia - Software versioning](https://en.wikipedia.org/wiki/Software_versioning)
+  - [Why Semantic Versioning Isn't](https://gist.github.com/jashkenas/cbd2b088e20279ae2c8e)  
+
+    > If at this point you're hopping on one foot and saying  
+    > — wait a minute, Node is 0.x.x — SemVer allows pre-1.0 packages  
+    > to change anything at any time! You're right!  
+    > And you're also missing the forest for the trees!  
+    > Keeping a system that's in heavy production use at pre-1.0 levels  
+    > for many years is effectively the same thing as not using SemVer in the first place.
+
 Codename
 --------
 
