@@ -77,6 +77,7 @@ When redtamarin will reach **v1.0.0** we will then fully apply semantic versioni
 
 see
   - [Wikipedia - Software versioning](https://en.wikipedia.org/wiki/Software_versioning)
+  - [Semantic Versioning 2.0.0](http://semver.org/)
   - [Why Semantic Versioning Isn't](https://gist.github.com/jashkenas/cbd2b088e20279ae2c8e)  
 
     > If at this point you're hopping on one foot and saying  
