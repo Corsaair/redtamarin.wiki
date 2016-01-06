@@ -271,6 +271,36 @@ see
   - [Detecting Underlying Linux Distro](http://www.novell.com/coolsolutions/feature/11251.html)
 
 
+#### Parsing Versions string
+
+In general an Operating System will present a version number as  
+`version = major . minor . release . build`  
+with `major` and `minor` being mandatory  
+and `release` amd/or `build` being optional
+
+We use this regex
+```as3
+var re:RegExp = /\bv?(?P<major>[0-9]+)\.(?P<minor>[0-9]+)(?:\.(?P<release>[0-9]+))?(?:\.(?P<build>[0-9]+))?\b/;
+```
+which parse the following
+  - `Microsoft Windows [Version 6.3.9600]`
+  - `NT 10.0`
+  - `10.0.10565`
+  - `CYGWIN_NT-6.3`
+  - `gamma 2.3.1(0.291/5/3)`  
+    (keep `2.3.1`, ignore `(0.291/5/3)`)
+  - `Mac OS X 10.5`
+  - `Mac OS X 10.10.5`
+  - `Darwin 14.5.0`
+  - `Ubuntu 14.04.3 LTS`
+  - `Ubuntu 15.10`
+  - `Linux beta 4.2.0-22-generic`  
+    (keep `4.2.0`, ignore `22`)
+  - etc.
+
+For more about version parsing see [Redtamarin Version](RedtamarinVersion).
+
+
 #### uname
 
 
