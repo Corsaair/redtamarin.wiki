@@ -57,6 +57,17 @@ We want to distribute debian packages eg. `.deb`
 this will not work `redtamarin-0.4.1T174.deb`  
 we need something like `redtamarin-0.4.1.deb`
 
+Here how we parse semantic versioning
+```as3
+var re:RegExp = /\bv?(?P<major>[0-9]+)\.(?P<minor>[0-9]+)(?:\.(?P<patch>[0-9]+))?\b/;
+```
+it will work with the following
+  - `1.2`
+  - `1.2.3`
+  - `v3.4.5`
+  - `10.20.300`
+  - `4.0.567`
+  - etc.
 
 Our Version
 -----------
@@ -73,6 +84,9 @@ we are still deciding on core design of the API
 and other behaviours, and for that we still need to iterate a lot.
 
 When redtamarin will reach **v1.0.0** we will then fully apply semantic versioning.
+
+Here how we parse our version
+```as3
 
 
 see
