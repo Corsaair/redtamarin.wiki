@@ -54,8 +54,8 @@ Our mistake was to forget to use a `patch` version, but not really to follow sem
 our problem is related to binary distribution.
 
 We want to distribute debian packages eg. `.deb`  
-this will not work `redtamarin-0.4.1T174.deb`  
-we need something like `redtamarin-0.4.1.deb`
+this will not work `redtamarin_0.4.1T174.deb`  
+we need something like `redtamarin_0.4.1.deb`
 
 Here how we parse semantic versioning
 ```as3
@@ -87,7 +87,23 @@ When redtamarin will reach **v1.0.0** we will then fully apply semantic versioni
 
 Here how we parse our version
 ```as3
+var re:RegExp = /\bv?(?P<major>[0-9]+)\.(?P<minor>[0-9]+)(?:\.(?P<patch>[0-9]+))?(?:\.(?P<tag>[A-Z0-9]+))?\b/;
+```
+it will work with the following
+  - `1.2`
+  - `1.2.3`
+  - `v3.4.5`
+  - `10.20.300`
+  - `4.0.567`
+  - `0.4.0.1`
+  - `0.4.0.1A`
+  - `0.4.0.1A123`
+  - etc.
 
+And here how we parse the `tag`
+```as3
+var re:RegExp = /^(?P<serie>[0-9])(?:(?P<cycle>[A-Z]))(?:(?P<build>[0-9]+))$/;
+```
 
 see
   - [Wikipedia - Software versioning](https://en.wikipedia.org/wiki/Software_versioning)
@@ -114,3 +130,96 @@ Not a big formula yet
 See [Redtamarin Releases](RedtamarinReleases)
 
 We are currently developing v`0.4.x` with the codename **Akihabara**.
+
+
+Releases
+--------
+
+A release is any packaged source, documentation, executable, library, etc.
+that we "distribute as" or "to use with" redtamarin.
+
+See [Redtamarin Releases](RedtamarinReleases).
+
+For those releases we use
+  - the name  
+    `redtamarin`
+    - always lowercase
+    - can contains `a-z`, `0-9` and `.`
+  - the semantic versioning  
+    `version = major . minor . patch`  
+    that we use as `upstream_version`
+  - the architecture  
+    - `win32` for Windows 32-bit
+    - `win64` for Windows 64-bit
+    - `darwin-i386` for Mac OS X 32-bit
+    - `darwin-amd64` for Mac OS X 64-bit
+    - `i386` for Debian/Ubuntu 32-bit
+    - `amd64` for Debian/Ubuntu 64-bit
+  - the `debian_revision`  
+    optional `uint` but we could use it  
+    see further explanations
+  - an extension  
+    to indicate the nature of the package
+    - `.deb` debian package
+    - `.pkg` Mac OS X package installer
+    - `.exe`/`.msi` Windows installer
+    
+
+The general scenario fora redtamarin release
+
+| Operating System | Bits   | package name                        | dependencies |
+|------------------|--------|-------------------------------------|--------------|
+| Windows          | 64-bit | `redtamarin_0.4.1_win64.deb`        | wpkg, cygwin |
+| Windows          | 64-bit | `redtamarin_0.4.1_win64.msi`        |              |
+| Mac OS X         | 64-bit | `redtamarin_0.4.1_darwin-amd64.deb` | dpkg, macports |
+| Mac OS X         | 64-bit | `redtamarin_0.4.1_amd64.pkg`        |              |
+| Linux Ubuntu     | 64-bit | `redtamarin_0.4.1_amd64.deb`        |              |
+
+Only `.deb` have to indicate the architecture: `win64`, `darwin-amd64`, `amd64`, etc.
+
+For native packagers like `.msi` or `.pkg` the architecture is optional,
+but if we were to indicate it we would use only to differentiate `32-bit` from `64-bit`
+
+for example:
+   - `redtamarin_0.4.1_amd64.pkg`  
+     we don't need to mention `darwin`  
+     as `.pkg` are Mac OS X only
+   - `redtamarin_0.4.1_i386.pkg`  
+     same, here we only indicate it  
+     will install a `32-bit` version
+   - `redtamarin_0.4.1.pkg`  
+     is considered `universal`  
+     and would contain both `32-bit` and `64-bit` versions
+
+Another special case is the use of the `debian_revision`.
+
+Let's say we package and distribute `redtamarin_0.4.1_amd64.deb`  
+but we realise after the fact that we messed up the package somehow  
+then we would release an updated package `redtamarin_0.4.1-1_amd64.deb`  
+and if it is messed up again then `redtamarin_0.4.1-2_amd64.deb`, etc.
+
+The important thing to remember is that the `debian_revision` only apply to the
+package structure and/or files included, either is something is at the wrong place,
+or missing, etc.
+
+We never use the `debian_revision` to update the versioning of the binaries.
+
+Here a timeline example
+   - release `redtamarin_0.4.1_amd64.deb` on 1st Jan 2016
+   - release `redtamarin_0.4.1-1_amd64.deb` on 2nd Jan 2016  
+     oups our bad we forgot to add a shell script in `/usr/share/redtamarin/bin`
+   - release `redtamarin_0.4.2_amd64.deb` on 1st Feb 2016
+     we added new features to redtamarin
+   - release `redtamarin_0.4.3_amd64.deb` on 1st Mar 2016  
+     we added again new features to redtamarin
+   - release `redtamarin_0.4.3-1_amd64.deb` on 2nd Mar 2016  
+     oups forgot to add the updated readme file
+   - release `redtamarin_0.4.3-2_amd64.deb` on 3rd Mar 2016  
+     oups forgot to trim the executable  
+     yes the size of the binaries change  
+     but we did not recompile them
+   - etc.
+
+
+
+
