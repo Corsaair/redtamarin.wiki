@@ -82,8 +82,8 @@ Mac OS X
 | 10.6     | Snow Leopard  | no        | no        | Intel | 64-bit |
 | 10.7     | Lion          | no        | no        | Intel | 32-bit |
 | 10.7     | Lion          | no        | no        | Intel | 64-bit |
-| 10.8     | Mountain Lion | yes       | yes       | Intel | 32-bit |
-| 10.8     | Mountain Lion | yes       | yes       | Intel | 64-bit |
+| 10.8     | Mountain Lion | yes       | no        | Intel | 32-bit |
+| 10.8     | Mountain Lion | yes       | no        | Intel | 64-bit |
 | 10.9     | Mavericks     | yes       | yes       | Intel | 32-bit |
 | 10.9     | Mavericks     | yes       | yes       | Intel | 64-bit |
 | 10.10    | Yosemite      | yes       | yes       | Intel | 32-bit |
