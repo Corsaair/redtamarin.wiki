@@ -33,11 +33,15 @@ Advanced
 --------
 
 We want more than just the **platform** name, we want also
-  - the system name  
+  - the name  
+    the OS name
+  - the version  
+    the OS version
+  - the kernel name  
     the OS kernel name
-  - the system release  
+  - the kernel release  
     the current release level of the OS
-  - the system version  
+  - the kernel version  
     the current version level of this release of the OS
   - the vendor  
     name of the vendor (commercial)  
@@ -46,19 +50,31 @@ We want more than just the **platform** name, we want also
     name of the OS provided by the vendor/distributor
   - the vendor version  
     version of the OS provided by the vendor/distributor
+  - the vendor build  
+    build number or tag of the OS provided by the vendor/distributor
   - the vendor description  
     description of the OS provided by the vendor/distributor  
     or empty string if not defined
   - the system codename  
     codename of this OS  
     or empty string if not known
+  - the long description  
+    the vendor description followed by codename and build number if they exists
 
 here some examples:
-  - system names  
+  - name  
+    "Windows 8.1" for "windows"  
+    "Mac OS X 10.10" for "macintosh"  
+    "Ubuntu 15.10" for "linux"
+  - version  
+    "6.3" for "Windows 8.1"  
+    "10.10" for "Mac OS X 10.10"  
+    "15.10" for "Ubuntu 15.10"
+  - kernel names  
     TODO
-  - system releases  
+  - kernel releases  
     TODO
-  - system versions  
+  - kernel versions  
     TODO
   - vendors  
     "Microsoft" for "windows"  
@@ -69,15 +85,129 @@ here some examples:
     "Mac OS X" for "Apple"  
     "Ubuntu" for "Linux"
   - vendor versions  
-    TODO
+    "NT 6.3" for "Windows 8.1"  
+    "10.10.5" for "Mac OS X 10.10"  
+    "14.04.3" for "Ubuntu 15.10"
+  - vendor builds  
+    "9600" for "Windows 8.1"  
+    "14F27" for "Mac OS X 10.10.5"  
+    "" for "Ubuntu 15.10"
   - vendor descriptions  
-    "Microsoft Windows 7 Home Premium (Vienna 6.1 build 2600)"  
-    "Apple Mac OS X 10.10.5 (Yosemite build 14F27)"  
-    "Linux Ubuntu 14.04.3 LTS (Trusty Tahr)"
+    "Microsoft Windows 7 Home Premium"  
+    "Apple Mac OS X 10.10.5"  
+    "Linux Ubuntu 14.04.3 LTS"
   - codenames  
     "Vienna" for "Windows 7"  
     "Yosemite" for "Mac OS X 10.10"  
     "Trusty Tahr" for "Ubuntu 14.04"
+  - long descriptions  
+    "Microsoft Windows 7 Home Premium (Vienna 6.1 build 2600)"  
+    "Apple Mac OS X 10.10.5 (Yosemite build 14F27)"  
+    "Linux Ubuntu 14.04.3 LTS (Trusty Tahr)"
+
+**About name**:  
+The `name` is the general name used to describe the Operating System.
+  - with the `windows` platform, you can not just use "Windows"  
+    "Windows 7", "Windows 8.1" are the common usage  
+    so that's why the version number or other letters are included
+  - with the `macintosh` platform, you can not just use "Mac OS X"  
+    "Mac OS X 10.10", "Mac OS X 10.11" are the common usage  
+    but you will not use the full version for ex: "Mac OS X 10.10.5"  
+    so even if the version is included we use the short version
+  - with the `linux` platform, you can not just use "Ubuntu"  
+    "Ubuntu 10.04", "Ubuntu 15.10" are the common usage  
+    but you will not use the full version for ex: "Ubuntu 10.04.3"  
+    so even if the version is included we use the short version
+
+**About version**:  
+The `version` is the general string used to distinguish between Operating System of the same class.
+
+In general we only use the short version `version = major . minor` used in the `name`.
+
+**About host name**:  
+TODO
+
+**About user name**:  
+TODO
+
+**About kernel name**:  
+TODO
+
+**About kernel release**:  
+TODO
+
+**About kernel version**:  
+TODO
+
+**About vendor**:  
+The `vendor` is the name of the vendor or distributor of the Operating System.
+
+As we are supporting only 3 OS we use: "Microsoft", "Apple" and "Linux".
+
+If we were to support others we could add for example: "Solaris", "BSD", etc.
+
+**About vendor name**:  
+The `vendorName` is the name of the Operating System provided by the vendor/distributor.
+
+In general we see it as a "product name"
+  - with the `windows` platform,  
+    it will always be "Windows"
+  - with the `macintosh` platform,  
+    it will always be "Mac OS X"
+  - with the `linux` platform,  
+    it is the name of the Linux distribution  
+    for example: "Ubuntu", "Debian", "CentOS", "Red Hat", etc.
+
+**About vendor version**:  
+The `vendorVersion` is the version of the Operating System provided by the vendor/distributor.
+
+In general we provide the longest form of the version number
+  - for Mac OS X we will return "10.10.5"  
+    instead of just "10.10"
+  - for Linux Ubuntu we will return "14.04.3"  
+    instead of just "14.04"
+
+Also we will use the vendor notation, for example with Windows
+we will return "NT 6.3", not just "6.3"
+
+**About vendor build**:  
+The `vendorBuild` is the build number or tag of the Operating System provided by the vendor/distributor.
+
+We provide it only if the vendor usually include it or use it somehow to distinguish between
+different identical versions.
+
+For example with Windows a build "9200" or "9600" both represent a "Windows 8.1"
+but the build "9600" in fact indicate a "Windows 8.1 Update 1".
+
+But at the opposite under Linux Ubuntu they do not use build numbers
+so there we will return an empty string.
+
+**About vendor description**:  
+The `vendorDescription` is the description of the Operating System provided by the vendor/distributor.
+
+It is in general the same as the `name` but can contain more informations.
+
+For example under Windows
+  - `name` would be "Windows 8.1" and  
+    `vendorDescription` would be also "Windows 8.1"
+  - `name` would be "Windows 8.1" and  
+    `vendorDescription` would be "Windows 8.1 Update 1"
+
+For example under Linux Ubuntu
+  - `name` would be "Ubuntu 15.10" and  
+    `vendorDescription` would be also "Ubuntu 15.10"
+  - `name` would be "Ubuntu 14.04" and  
+    `vendorDescription` would be "Ubuntu 14.04.3 LTS"
+
+**About codename**:  
+The `codename` used by the vendor for the Operating System or the empty string if not found or does not exists.
+
+Most OS use a "codename" as a way to quickly distinguish between different versions/releases of the same product.
+
+**About long description**:  
+The `longDescription` is the vendor description followed by codename and build number if they exists.
+
+In general the longest form that could describe this Operating System.
 
 
 #### Detection under Windows
