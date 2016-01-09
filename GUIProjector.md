@@ -7,7 +7,7 @@ Redtamarin focus is on the command-line (CLI), we don't do GUI.
 
 That said, because our runtime is cross-platform it can works with other GUI tools.
 
-Here you will find different advices and tips to wotk with those GUI tools.
+Here you will find different advices and tips to work with those GUI tools.
 
 
 Adobe AIR
