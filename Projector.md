@@ -18,8 +18,10 @@ Redtamarin projectors support the following architectures
 Other names for "projector"
   - static binary
   - one-file binary
+  - standalone executable
   - independent executable
   - no-dependencies executable
+  - self-running executable
   - self-contained executable
 
 So, what is a projector really?  
@@ -48,7 +50,8 @@ A: no
 A: not with the redshell projectors,  
 yes with the Flash Standalone projectors
 
-
+**Do I need Visual Studio or GCC installed?**  
+A: no
 
 
 
@@ -76,3 +79,21 @@ Tooling
 -------
 
 redbean
+
+
+Misc.
+-----
+
+Other languages use more or less the same principle, here a non-exhaustive list compared to our own redtamarin projectors.
+
+
+| Language | Tool | Open Source | Comment          |
+|----------|------|-------------|------------------|
+| PHP      | [php2exe](https://code.ivysaur.me/php2exe.html) | yes | support only Windows, need Visual Studio installed |
+| PHP      | [bamcompile](http://www.bambalam.se/bamcompile/) | yes | support only Windows, may need extra DLL |
+| Python   | [py2exe](http://www.py2exe.org/) | yes | support only Windows |
+| Python   | [exxo](https://github.com/mbachry/exxo/) | yes | support only Linux 64-bit (x86_64) |
+| Ruby     | [ocra](http://ocra.rubyforge.org/) | yes | support only Windows, may need extra DLL |
+| Ruby     | [RubyScript2Exe](http://www.erikveen.dds.nl/rubyscript2exe/index.html) | yes | support only Windows and Linux, Mac OS X is experimental |
+
+Note: our focus is only on command-line executable, but other tools provide [GUI projectors](GUIProjector).
