@@ -37,20 +37,20 @@ and pre-compiled code can be any ABC or SWF files using the Redtamarin API.
 A: yes, if you want to run AS3 without compiling the code  
 see [shell scripts](ShellScript)
 
-**Can I embed only one ABC file?**  
+**Q: Can I embed only one ABC file?**  
 A: yes
 
-**Can I embed multiple ABC files?**  
+**Q: Can I embed multiple ABC files?**  
 A: yes, by combining them in one SWF file
 
-**Can I embed multiple SWF files?**  
+**Q: Can I embed multiple SWF files?**  
 A: no
 
-**Can I embed a Flash produced SWF file?**  
+**Q: Can I embed a Flash produced SWF file?**  
 A: not with the redshell projectors,  
 yes with the Flash Standalone projectors
 
-**Do I need Visual Studio or GCC installed?**  
+**Q: Do I need Visual Studio or GCC installed?**  
 A: no
 
 
