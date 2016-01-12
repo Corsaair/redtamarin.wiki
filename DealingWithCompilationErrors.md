@@ -44,9 +44,10 @@ in general a license */
 #include <two.h>
 //etc.
 
-/* We compile with the /W4 warning level
-   let's disable warnings we don't care about.
-*/
+/**
+ * We have avmplus.vcproj compiled with the /W4 warning level
+ * which is quite picky.  Disable warnings we don't care about.
+ */
 #ifdef _MSC_VER
     #pragma warning(disable:1234) //reason of the warning
     #pragma warning(disable:1235) //reason of the warning
