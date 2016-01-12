@@ -7,6 +7,13 @@ TODO
 Visual Studio
 -------------
 
+To target only Visual Studio compilation do this
+```c
+#ifdef _MSC_VER
+    //something concerning VS only
+#endif
+```
+
 #### Disabling warnings
 
 In general, all warnings are treated as errors,
