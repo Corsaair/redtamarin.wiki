@@ -16,8 +16,6 @@ RedTamarin
 ----------
 
   - [Dealing With Compilation Errors](DealingWithCompilationErrors)
-  - TODO
-
   - [Implementation Of Program](ImplOfProgram)
   - [Implementation Of OperatingSystem](ImplOfOperatingSystem)
   - [Implementation Of HardwareInformation](ImplOfHardwareInformation)
