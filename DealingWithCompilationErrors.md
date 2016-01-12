@@ -45,8 +45,8 @@ in general a license */
 //etc.
 
 /**
- * We have avmplus.vcproj compiled with the /W4 warning level
- * which is quite picky.  Disable warnings we don't care about.
+ * MSVC compile with the /W4 warning level which is
+ * quite picky. Disable warnings we don't care about.
  */
 #ifdef _MSC_VER
     #pragma warning(disable:1234) //reason of the warning
