@@ -31,7 +31,7 @@ configuring the VM and passing arguments
 
 > Originally with the Tamarin project it was named `avmshell`  
 > and when we added our own API with the Redtamarin project  
-> we then renamed it to `avmshell`.
+> we then renamed it to `redshell`.
 
 
 Because redshell is the AVM2 it can also run **uncompiled** source code,  
