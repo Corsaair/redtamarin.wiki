@@ -45,9 +45,12 @@ in general a license */
 //etc.
 
 /* We compile with the /W4 warning level
+   let's disable warnings we don't care about.
 */
 #ifdef _MSC_VER
     #pragma warning(disable:1234) //reason of the warning
+    #pragma warning(disable:1235) //reason of the warning
+    #pragma warning(disable:1236) //reason of the warning
 #endif
 
 class SomeThing : public OtherThing
