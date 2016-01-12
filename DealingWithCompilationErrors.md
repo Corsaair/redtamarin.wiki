@@ -10,7 +10,7 @@ Visual Studio
 To target only Visual Studio compilation do this
 ```c
 #ifdef _MSC_VER
-    //something concerning VS only
+    //something concerning MSVC only
 #endif
 ```
 
