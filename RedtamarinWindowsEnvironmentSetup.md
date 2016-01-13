@@ -85,7 +85,7 @@ Known Issues
 > If you run successfully the `redtamarin-setup.bat`  
 > under either Windows 7 32-bit, Windows 7 64-bit,  
 > Windows 8 32-bit, Windows 8 64-bit, Windows 8.1 32-bit  
-> or even an older Windows  
+> or any older (Windows 2000) or newer (Windows 10)  
 > **please, create an issue and tell us on which system it worked**
 
 
