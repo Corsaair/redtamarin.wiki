@@ -55,18 +55,18 @@ For example:
 now you can RDP to this VM
 
 for ex:  
-from Mac Remote Desktop
-PC name: `10.0.0.1:3390`
+from Mac Remote Desktop  
+PC name: `10.0.0.1:3390`  
 use the same IP but change the port
 
-**IMPORTANT**  
-  - in Machine
-  - select "Take Snapshot ..."
-  - name it "whatever you want"  
-    I used 'clean'
-  - this snapshot is our base VM  
-    nothing installed or setup  
-    and ready for testing
+> **IMPORTANT**
+>  - in Machine
+>  - select "Take Snapshot ..."
+>  - name it "whatever you want"  
+>    I used 'clean'
+>  - this snapshot is our base VM  
+>    nothing installed or setup  
+>    and ready for testing
 
 #### How to Test
 
