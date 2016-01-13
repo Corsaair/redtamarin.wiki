@@ -101,7 +101,7 @@ A: we could have used numerous installer solutions
    of few lines that can be inspected and reviewed
 
 **Q: Is there manual instructions instead of the Batch file?**  
-A: yes, [just follow the instructions here]()
+A: yes, [just follow the instructions here](https://github.com/Corsaair/redtamarin/wiki/RedtamarinWindowsEnvironmentSetup#manual-instructions)
 
 **Q: How long will it take to install/setup ?**  
 A: It mainly depends on your connection speed  
