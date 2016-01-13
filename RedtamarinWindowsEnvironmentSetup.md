@@ -66,7 +66,8 @@ Install
     `*** Redtamarin Windows Environment Setup`  
     `*** COMPLETE for Windows 64-bit`
 
-`redtamarin-setup.bat` has been tested and is known working for
+`redtamarin-setup.bat` has been tested   
+and is known to work for
   - **Windows 8.1 Pro 64-bit**
   - other?
 
@@ -86,3 +87,34 @@ Known Issues
 > Windows 8 32-bit, Windows 8 64-bit, Windows 8.1 32-bit  
 > or even an older Windows  
 > **please, create an issue and tell us on which system it worked**
+
+
+FAQ
+---
+
+**Q: Why a Batch file?**  
+A: we could have used numerous installer solutions  
+   like NSIS, Inno Setup, WiX, etc.  
+   we could have even used redtamarin to build our  
+   own installer, but for security and transparency  
+   we thought it was better to use a simple `.bat` file  
+   of few lines that can be inspected and reviewed
+
+**Q: Is there manual instructions instead of the Batch file?**  
+A: yes, [just follow the instructions here]()
+
+**Q: How long will it take to install/setup ?**  
+A: It mainly depends on your connection speed  
+   over DSL it should take about `20mn` or so
+
+**Q: My system is 32-bit and the setup download/install `wpkg-1.0.0-amd64.exe` ?**  
+A: yes, its is confusing with a name containing "amd64"  
+   you would expect a 64-bit executable, but it is a 32-bit one  
+   proof: `$ file wpkg-1.0.0-amd64.exe` output  
+   > PE32 executable (GUI) Intel 80386, for MS Windows, Nullsoft Installer self-extracting archive
+
+
+Manual Instructions
+-------------------
+
+TODO
