@@ -69,6 +69,7 @@ Install
 `redtamarin-setup.bat` has been tested   
 and is known to work for
   - **Windows 8.1 Pro 64-bit**
+  - **Windows 10 Pro 64-bit**
   - other?
 
 Known Issues
