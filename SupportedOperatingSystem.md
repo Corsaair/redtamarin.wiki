@@ -62,7 +62,7 @@ Windows
 | **8.1**          | **NT 6.3** | **yes** | **yes** | **intel** | **64-bit** |
 | RT 8.1           | NT 6.3  | no        | no        | ARM   | 32-bit |
 | 10               | NT 10   | yes?      | yes?      | intel | 32-bit |
-| 10               | NT 10   | yes?      | yes?      | intel | 64-bit |
+| 10               | NT 10   | yes?      | yes       | intel | 64-bit |
 
 
 Mac OS X
