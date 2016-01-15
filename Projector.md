@@ -228,9 +228,9 @@ see
   - [src/core/AbcParser.cpp](https://github.com/Corsaair/redtamarin/blob/ed82fd7aa7cdabdac8c403b2f39967ab94f26088/src/core/AbcParser.cpp#L155)  
     `AbcParser::canParse()` detection of the ABC magic number.
   - [src/shell/ShellCore.cpp](https://github.com/Corsaair/redtamarin/blob/ed82fd7aa7cdabdac8c403b2f39967ab94f26088/src/shell/ShellCore.cpp#L334)  
-    `ShellCore::executeProjector()` and `ShellCore::isValidProjectorFile()` detection and validation of a projector magic number.
-  - []()
-  - []()
+    `ShellCore::executeProjector()` and `ShellCore::isValidProjectorFile()`  
+    detection and validation of a projector magic number.
+
 
 Redtamarin Runtime Support Advanced
 -----------------------------------
@@ -243,6 +243,12 @@ Now we use `12 bytes` instead of `8 bytes`.
 
 TODO (more explanations)
 
+and link to difference example of AS3 source code to detect different magic numbers
+
+see
+  - [link](TODO)
+  - [link](TODO)
+  - [link](TODO)
 
 Tooling
 -------
