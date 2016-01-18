@@ -127,5 +127,20 @@ structure of `/usr/lib/redtamarin`
                |    |_ redtamarin.txt
                |
                |_ runtimes
-TODO
+               |    |_ redshell
+               |          |_ windows
+               |          |      |_ 32
+               |          |      |   |_ redshell.exe
+               |          |      |   |_ redshell_d.exe
+               |          |      |   |_ redshell_dd.exe
+               |          |      |
+               |          |      |_ 64
+               |          |          |_ redshell.exe
+               |          |          |_ redshell_d.exe
+               |          |          |_ redshell_dd.exe
+               |          |
+               |          |_ macintosh
+               |          |
+               |          |
+               |          |_ linux
 ```
