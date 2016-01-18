@@ -140,7 +140,24 @@ structure of `/usr/lib/redtamarin`
                |          |          |_ redshell_dd.exe
                |          |
                |          |_ macintosh
-               |          |
+               |          |      |_ 32
+               |          |      |   |_ redshell
+               |          |      |   |_ redshell_d
+               |          |      |   |_ redshell_dd
+               |          |      |
+               |          |      |_ 64
+               |          |          |_ redshell
+               |          |          |_ redshell_d
+               |          |          |_ redshell_dd
                |          |
                |          |_ linux
+               |          |      |_ 32
+               |          |      |   |_ redshell
+               |          |      |   |_ redshell_d
+               |          |      |   |_ redshell_dd
+               |          |      |
+               |          |      |_ 64
+               |          |          |_ redshell
+               |          |          |_ redshell_d
+               |          |          |_ redshell_dd
 ```
