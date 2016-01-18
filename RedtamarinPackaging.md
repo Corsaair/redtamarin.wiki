@@ -115,7 +115,11 @@ structure of `/usr/lib/redtamarin`
 ```
 /usr/lib/redtamarin
                |_ bin
+               |    |_ redtamarin
                |    |_ redshell
+               |    |_ redshell_d
+               |    |_ redshell_dd
+               |    |_ redbean
                |
                |_ lib-java
                |    |_ asc.jar
@@ -125,6 +129,9 @@ structure of `/usr/lib/redtamarin`
                |    |_ redtamarin.abc
                |    |_ redtamarin.swc
                |    |_ redtamarin.txt
+               |
+               |_ run
+               |    |_ redbean.abc
                |
                |_ runtimes
                     |_ redshell
@@ -161,3 +168,78 @@ structure of `/usr/lib/redtamarin`
                                      |_ redshell_d
                                      |_ redshell_dd
 ```
+
+`/usr/lib/redtamarin/bin`  
+should contains all the redtamarin executables
+for the current operating system
+
+ex: if you are on a Linux 64-bit  
+and so have installed `redtamarin_0.4.1_amd64.deb`  
+then you should have installed by default al the redshell for Linux 64-bit
+
+Every Redtamarin binary executables installed in `/usr/bin`  
+should be a symlink from `/usr/lib/redtamarin/bin`
+
+ex:  
+`/usr/bin/redshell -> /usr/lib/redtamarin/bin/redshell`
+
+But small shell scripts like `abcrun` should be directly  
+installed in `/usr/bin`  
+eg. `/usr/bin/abcrun`
+```bash
+#!/bin/sh
+
+ABCNAME=$1
+shift
+/usr/bin/redshell "${ABCNAME}" -- $@
+```
+
+`/usr/lib/redtamarin/lib`  
+should contain all public non-executable library accessible to any programs  
+by default it will contain
+  - `redtamarin.abc`  
+    required to compile programs to `.abc`
+  - `redbeanlib.abc`  
+    utility library
+  - other ?  
+    other libraries could be included by default
+
+**note:**  
+the following are different things
+  - `/usr/lib/redtamarin/lib/redbeanlib.abc`  
+    is a non-executable pre-compiled library  
+    running `$ ./redshell_dd redbeanlib.abc` will do nothing
+  - `/usr/lib/redtamarin/run/redbean.abc`  
+    is a pre-compiled library that can be executed  
+    running `$ ./redshell_dd redbean.abc -- -f test.as3` is the equivalent of  
+    running `$ ./redtamarin --debugger redbean.abc -f test.as3` is the equivalent of  
+    running `$ ./redbean -f test.as3`
+  - `/usr/lib/redtamarin/bin/redbean`  
+    is a projector that combines `redshell_dd` and `redbean.abc`  
+    into a standalone executable
+
+`/usr/lib/redtamarin/run`  
+should contain all public executable library  
+by default it will contain
+  - `redbean.abc`
+  - other?  
+    maybe
+
+**note:**  
+A library that can be executed is like a shell script  
+the only difference is that it is a binary blob, not plain text.
+
+The binary is executable but does not contain the Redtamarin runtime.
+
+The binary can be either an `.abc` or a `.swf` file.
+
+You need to use either one of the redshell or the redtamarin utility  
+ex:  
+`$ redshell myprogram.abc`  
+`$ redtamarin myprogram.abc`  
+`$ redshell myprogram.swf`  
+`$ redtamarin myprogram.swf`
+
+Under Linux, thanks to `binfmt_misc`, you can directly run those  
+ex: `$ myprogram.abc`, `$ myprogram.swf`
+
