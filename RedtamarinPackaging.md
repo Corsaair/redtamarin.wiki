@@ -1,0 +1,131 @@
+Redtamarin Packaging
+====================
+
+First, consider all this as a **work in progress**, as long as our **major** version is zero it could change anytime.
+
+Here we try to define rules and policy on how to package Redtamarin, but also command-line tools, shell scripts, ActionScript 3.0 libraries etc.
+
+Problem
+-------
+
+It's basically about distribution, installation, and organisation.
+
+Stuff like: Where to put things, How to name things, How to do it in a cross-platform way, etc.
+
+Here few scenarios.
+
+Installing Redtamarin
+  - know which version is installed
+  - in which path to install it
+  - how to access it on the command-line ?
+  - what do we install exactly ?
+    - only the redshell for the current system?
+    - the redbean and other tools ?
+    - common ABC libraries ?
+    - what about the documentation ? only man? html?
+    - how to upgrade from version `x.y` to `x.y+1` ?
+    - can we have different versions in parallel ?
+    - what about if a library depend on a specific version ?
+
+Installing Redtamarin Libraries
+  - where to install and share them ?
+  - can we have private libraries ?
+  - can we install different versions of the same library ?  
+    ex: appA using httplib-1.0 and appB using httplib-1.1
+
+and many many more questions like that ...
+
+To solve all those problems, we will study what other programming languages have been doing for many years.
+
+Even if we study: Perl, PHP, Python, Java, Node.js, Erlang, etc., we are not exactly like them, so we need to learn and find our own way.
+
+We can learn a lot by studying the Debian Packaging Policies
+  - [Debian Programming Language](https://wiki.debian.org/ProgrammingLanguage)
+  - [Debian Java Packaging](https://wiki.debian.org/DebianJavaPackaging)
+  - [Debian Javascript Policy](https://wiki.debian.org/Javascript/Policy)
+  - [Debian Javascript Nodejs Policy](https://wiki.debian.org/Javascript/Nodejs)
+  - [Debian Node.js modules policy](https://wiki.debian.org/Javascript/Nodejs/Manual)
+
+Cross-Platform
+--------------
+
+For now, we will follow the Debian packaging format to install and distribute
+  - Redtamarin for Windows
+  - Redtamarin for Mac OS X
+  - Redtamarin for Linux
+
+Reasons:
+  - Windows sucks at command-line installation/distribution  
+    but it is not too hard to make it compatible with a sane POSIX environment  
+    see [Redtamarin Windows Environment Setup](RedtamarinWindowsEnvironmentSetup)
+  - Mac OS X inherits a POSIX environment from its BSD origin  
+    the native way to install command-lines tools is to build a `.pkg`  
+    which is very similar to build a `.deb`
+  - Linux has a POSIX environment by default  
+    `.deb` will works by default on Debian and Ubuntu
+  - we need a way to package our different executables, config, documentation, etc.  
+    the `.deb` format is convenient and practical for that  
+    it's close to a zip file but with the added advantage to use "control" files
+  - even if we had our own package management tool  
+    we would still need a way to install Redtamarin first
+
+Redtamarin Package
+------------------
+
+Here the list of different executables and utilities we need to install
+  - redshell  
+    the Redtamarin Release Shell
+  - redshell_d  
+    the Redtamarin Debug Shell
+  - redshell_dd  
+    the Redtamarin Debugger Shell
+  - redbean  
+    the Redtamarin build tool
+  - as3shebang  
+    the ActionScript 3.0 Interpreter
+  - asc.jar / asc2.jar  
+    ActionScript Compiler
+  - as3run  
+    bash script to run an `.as` file with binfmt_misc
+  - abcrun  
+    bash script to run an `.abc` file with binfmt_misc
+  - swfrun  
+    bash script to run a `.swf` file with binfmt_misc
+
+Because we depend on a POSIX system and want to distrib Debian packages
+we will follow the [Filesystem Hierarchy Standard](https://en.wikipedia.org/wiki/Filesystem_Hierarchy_Standard).
+
+Our basic organisation should be
+  - executables in `/usr/bin`
+  - libraries in `/usr/lib/redtamarin`
+
+`/usr/lib/redtamarin` should contain all our files
+and if we need to deal with different redtamarin version
+we can simply manage them with symlink
+```
+redtamarin -> redtamarin-0.4.5
+redtamarin-0.4.1
+redtamarin-0.4.2
+redtamarin-0.4.3
+redtamarin-0.4.4
+redtamarin-0.4.5
+```
+
+structure of `/usr/lib/redtamarin`
+```
+/usr/lib/redtamarin
+               |_ bin
+               |    |_ redshell
+               |
+               |_ lib-java
+               |    |_ asc.jar
+               |    |_ asc2.jar
+               |
+               |_ lib
+               |    |_ redtamarin.abc
+               |    |_ redtamarin.swc
+               |    |_ redtamarin.txt
+               |
+               |_ runtimes
+TODO
+```
