@@ -22,6 +22,10 @@ still here some great advantages of ActionScript 3.0
   - Numerous commercial and open-source projects/libraries have been developed with AS3.
   - Numerous tools and other IDE support ActionScript 3.0 out of the box.
 
+But to us the killer feature is the combination of **AS3 + AVM2**  
+a great language that run in a great virtual machine.
+
+
 
 
 History
@@ -121,6 +125,7 @@ Resources
 
   - [ActionScript 3.0 Language Specification](http://help.adobe.com/livedocs/specs/actionscript/3/wwhelp/wwhimpl/js/html/wwhelp.htm)
   - [ActionScript 3.0 overview](http://www.adobe.com/devnet/actionscript/articles/actionscript3_overview.html)
+  - [ActionScript Virtual Machine 2 (AVM2) Overview](https://www.adobe.com/content/dam/Adobe/en/devnet/actionscript/articles/avm2overview.pdf) (PDF)
   - [Tips for learning ActionScript 3.0](http://www.adobe.com/devnet/archive/actionscript/articles/actionscript_tips.html)
   - [AS3 language 101 for C/C++ coders](http://blogs.adobe.com/kiwi/2006/05/as3_language_101_for_cc_coders.html)
   - [AS3 programming 101 for C/C++ coders](http://blogs.adobe.com/kiwi/2006/05/as3_programming_101_for_cc_cod_1.html)
