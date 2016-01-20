@@ -27,4 +27,8 @@ package shell
 }
 ```
 
+Because this namespace is global, you don't need to import it to use it.
+
+But to activate it you need to do `use namespace AVM2;`.
+
 TODO
