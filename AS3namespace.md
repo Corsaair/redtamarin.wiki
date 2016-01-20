@@ -29,4 +29,9 @@ package
 }
 ```
 
+Because this namespace is global, you don't need to import it to use it.
+
+By default, when you compile with the argument `-AS3`  
+the different AVM2 runtimes do `use namespace AS3;`.
+
 TODO
