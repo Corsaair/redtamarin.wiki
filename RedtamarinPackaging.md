@@ -121,7 +121,7 @@ structure of `/usr/lib/redtamarin`
                |    |_ redshell_dd
                |    |_ redbean
                |
-               |_ lib-java
+               |_ support
                |    |_ asc.jar
                |    |_ asc2.jar
                |
@@ -331,3 +331,69 @@ or
 /usr/bin/redtamarin "/usr/lib/redtamarin/run/redbean.abc" -- $@
 ```
 etc.
+
+
+Package Naming for Distribution
+-------------------------------
+
+We have numerous elements in different places: executables, documentation, libraries, etc.
+
+Here what goes into which package and with which name.
+
+`redtamarin_x.y.z_arch.deb` should contain only
+  - the `redtamarin` executable
+  - the `redtamarin.1` man
+  - if it can not found the `redshell` executables  
+    will show an error
+  - the `redtamarin.abc`
+  - the `redtamarin.swc`
+
+`redtamarin-doc_x.y.z_arch.deb` should contain only
+  - the generated HTML documentation from `asdoc`
+  - **HAVE TO** have the same version as the `redtamarin` package
+
+**about redshell packages:**
+  - the arch is always `all`  
+    because here it represent "which system can install it"  
+    not "which system can execute it"
+  - because we use those redshells only to package projectors  
+    we can distribute on all systems, and so  
+    distribute the same packaged `.deb`
+  - the redshells being installed in `/usr/lib/redtamarin/bin`  
+    should be a copy or symlink from `/usr/lib/redtamarin/runtimes/redshell/linux/64`  
+    which "linux" and "64" detected at install time
+
+`redshell-windows_x.y.z_all.deb` should contain only
+  - Windows executables
+  - both 32-bit and 64-bit
+  - **HAVE TO** have the same version as the `redtamarin` package
+  - the arch is always `all`
+
+`redshell-macintosh_x.y.z_all.deb` should contain only
+  - Mac OS X executables
+  - both 32-bit and 64-bit
+  - **HAVE TO** have the same version as the `redtamarin` package
+  - the arch is always `all`
+
+`redshell-linux_x.y.z_all.deb` should contain only
+  - Linux executables
+  - both 32-bit and 64-bit
+  - **HAVE TO** have the same version as the `redtamarin` package
+  - the arch is always `all`
+
+`redbean_x.y.z_arch.deb` should contain only
+  - the `redbean` executable
+  - the `redbean.1` man
+  - if it can not found some path or env vars  
+    will show an error
+  - the `redbean.abc` in `/usr/lib/redtamarin/run`
+  - the `redbeanlib.abc` in `/usr/lib/redtamarin/lib`
+  - the `redbeanlib.swc` in `/usr/lib/redtamarin/lib`
+  - **SHOULD** contain `asc.jar` and `asc2.jar`  
+    and install them in `/usr/lib/redtamarin/support`
+
+`redbean-doc_x.y.z_arch.deb` should contain only
+  - the generated HTML documentation from `asdoc`
+  - **HAVE TO** have the same version as the `redbean` package
+
+`redtamarin-sdk_x.y.z_arch.deb` contains all of the above
