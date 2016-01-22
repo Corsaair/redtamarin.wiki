@@ -114,26 +114,26 @@ redtamarin-0.4.5
 structure of `/usr/lib/redtamarin`
 ```
 /usr/lib/redtamarin
-               |_ bin
-               |    |_ redtamarin
-               |    |_ redshell
-               |    |_ redshell_d
-               |    |_ redshell_dd
-               |    |_ redbean
+               |_ bin                <-- contains only executables considered part of redtamarin
+               |    |_ redtamarin    <-- our main executable
+               |    |_ redshell      <-- our release runtime
+               |    |_ redshell_d    <-- our debug runtime
+               |    |_ redshell_dd   <-- our debug-debugger runtime
+               |    |_ redbean       <-- our build tool
                |
-               |_ support
-               |    |_ asc.jar
+               |_ support            <-- to add any external executables/modules/libraries
+               |    |_ asc.jar           "external" as not part of redtamarin
                |    |_ asc2.jar
                |
-               |_ lib
+               |_ lib                <-- to add ABC/SWC public libraries (non-executable)
                |    |_ redtamarin.abc
                |    |_ redtamarin.swc
                |    |_ redtamarin.txt
                |
-               |_ run
+               |_ run                <-- to add any ABC/SWC/Shell Scripts (executable)
                |    |_ redbean.abc
                |
-               |_ runtimes
+               |_ runtimes           <-- to add runtimes by NAME/PLATFORM/BITS/exec_name
                     |_ redshell
                           |_ windows
                           |      |_ 32
@@ -397,3 +397,17 @@ Here what goes into which package and with which name.
   - **HAVE TO** have the same version as the `redbean` package
 
 `redtamarin-sdk_x.y.z_arch.deb` contains all of the above
+  - basically the main reason we name it a SDK  
+    we need numerous runtimes, libraries, build tool, compilers tool, etc.  
+    all that is complex
+  - as long as we are in major version `0`  
+    to keep things simpler we should only  
+    install 1 package that contains all those  
+    different packages
+  - the main problem with that is the size of the package  
+    which is acceptable for a "SDK"
+  - force us to have a post-install script as  
+    ```bash
+    #!/bin/sh
+    cp /usr/lib/redtamarin/runtimes/redshell/linux/64/redshell_dd /usr/lib/redtamarin/bin/
+    ```
