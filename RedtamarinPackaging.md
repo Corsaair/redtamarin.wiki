@@ -407,7 +407,41 @@ Here what goes into which package and with which name.
   - the main problem with that is the size of the package  
     which is acceptable for a "SDK"
   - force us to have a post-install script as  
-    ```bash
-    #!/bin/sh
-    cp /usr/lib/redtamarin/runtimes/redshell/linux/64/redshell_dd /usr/lib/redtamarin/bin/
-    ```
+```bash
+#!/bin/sh  
+cp /usr/lib/redtamarin/runtimes/redshell/linux/64/redshell_dd /usr/lib/redtamarin/bin/
+```
+or
+```bash
+#!/bin/sh  
+$PLATFORM # detect platform
+$BITS     # detect 32 or 64 bits 
+cp /usr/lib/redtamarin/runtimes/redshell/$PLATFORM/$BITS/redshell_dd /usr/lib/redtamarin/bin/
+```
+or
+```bash
+#!/bin/sh  
+UNAME="$(uname)"
+BITS="32"
+EXT=""
+
+# detect platform
+if [ $UNAME == "Darwin" ]; then
+    PLATFORM="macintosh";
+elif [ $UNAME == "Linux" ]; then
+    PLATFORM="linux"
+elif [ "$(uname -o)" == "Cygwin" ]; then
+    PLATFORM="windows"
+    EXT=".exe"
+fi
+
+# default is 32-bit, detect 64-bit
+if [ "$(uname -m)" == "x86_64" ]; then
+    BITS="64"
+fi
+
+# copy the 3 redshells to bin
+cp /usr/lib/redtamarin/runtimes/redshell/$PLATFORM/$BITS/redshell    /usr/lib/redtamarin/bin/
+cp /usr/lib/redtamarin/runtimes/redshell/$PLATFORM/$BITS/redshell_d  /usr/lib/redtamarin/bin/
+cp /usr/lib/redtamarin/runtimes/redshell/$PLATFORM/$BITS/redshell_dd /usr/lib/redtamarin/bin/
+```
