@@ -169,3 +169,94 @@ For the C libraries we ask a bit more
   - all throw errors have to be documented
   - at least one link towards a C or C++ reference documentation
   - if the function is not standard mark it with `@see NON STANDARD EXTENSION`
+
+Special Cases
+-------------
+
+In some cases, asdoc will not "see" some definitions.
+
+The AS3 code is correct, it will work, it just asdoc does not generate the HTML doc for it.
+
+for example:
+  - variable defined at the package level  
+```as3
+package C.something
+{
+    public var test:String = "TEST";
+}
+```
+  - function defined at the package level  
+```as3
+package C.something
+{
+    public function test():void
+    {
+        //...
+    }
+}
+```
+  - getter/setter defined at the package level  
+```as3
+package C.something
+{
+    public function get hello():String
+    {
+        //...
+    }
+}
+```
+
+For those cases, we duplicate the file `src/as3/C/something.as`  
+with another one `src/as3/C/something_asdoc.as`  
+where we replace most definition by `const`.
+
+Checklist:
+  - duplicate the file with `${same_name}_asdoc.as`
+  - in `src/redtamarin.as` include only  
+    `include "as3/C/something.as";`
+  - in `build/targets/documentation.xml` include only  
+    `<doc-sources path-element="${basedir}/src/as3/C/something_asdoc.as" />`  
+    prepend it with `<!-- DOC -->`, eg.  
+    `<!-- DOC --><doc-sources path-element="${basedir}/src/as3/C/something_asdoc.as" />`
+  - for each definitions use the **Documentation Signature**
+```as3
+    /**
+     * Some text.
+     * 
+     * <p>
+     * <b>Documentation Signature:</b>
+     * this definition implemented as <code>CODE SIGNATURE HERE</code>.
+     * </p>
+     * 
+     */
+```
+
+More Documentation
+------------------
+
+There are some cases where we want/need to document without necessarily having a definition associated to it.
+
+For those cases we will create a stub, for example:  
+`public const MORE_DOC:int = 0;`
+
+Checklist:
+  - create an `.as` file in the path related to the documentation  
+    for ex: `src/as3/C/test.as`
+  - include it in `src/redtamarin_asdoc.as`  
+    `include "as3/C/test.as";`
+  - include it in `build/targets/documentation.xml`  
+    `<doc-sources path-element="${basedir}/src/as3/C/test.as" />`  
+    prepend it with `<!-- DOC -->`, eg.  
+    `<!-- DOC --><doc-sources path-element="${basedir}/src/as3/C/test.as" />`
+  - for each definitions use the **Documentation Stub**
+```as3
+    /**
+     * Some text.
+     * 
+     * <p>
+     * <b>Documentation Stub:</b>
+     * this definition is here only for documentation purpose.
+     * </p>
+     * 
+     */
+```
