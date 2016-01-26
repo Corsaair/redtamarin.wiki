@@ -34,7 +34,7 @@ Used in production every day.
 | 0.4.0   | 1S540 | Akihabara          | N/A          |
 | 0.4.0   | 1T000 | Akihabara          | N/A          |
 | 0.4.0   | 1T174 | Akihabara          | Oct 2014     |
-| 0.4.1   | 1T176 | Akihabara          | Jan 2016     |
+| 0.4.1   | 1T180 | Akihabara          | ??? Jan 2016     |
 | 0.4.2   | ???   | Akihabara          | ???          |
 
 
