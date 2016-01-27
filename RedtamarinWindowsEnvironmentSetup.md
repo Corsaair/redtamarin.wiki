@@ -118,4 +118,41 @@ A: yes, its is confusing with a name containing "amd64"
 Manual Instructions
 -------------------
 
-TODO
+We take the script `redtamarin-setup.bat` and details how it would be done manually
+
+  - it is preferable to have a username without spaces
+  - Download [Cygwin](https://cygwin.com/)   
+    for your Windows operating system
+    - for a 32-bit system get [setup-x86.exe](https://cygwin.com/setup-x86.exe)
+    - for a 64-bit system get [setup-x86_64.exe](https://cygwin.com/setup-x86_64.exe)
+  - run the Cygwin installer
+    - install in `C:\cygwin`
+    - select the "Base" package
+    - select `bash`, `bash-completion`, `mintty`, `ncurses` and `which`
+    - select `nano`, `wget`, `hostname`, and `openssh`
+    - select any other packages you may want
+  - launch Cygwin console  
+    (should use mintty by default)  
+    it will setup your HOME folder and the different profiles
+  - Download [apt-cyg](https://github.com/transcode-open/apt-cyg)  
+    it will act as our Cygwin package manager  
+    the file is [apt-cyg](https://raw.githubusercontent.com/transcode-open/apt-cyg/master/apt-cyg) (right click "save as")
+    - move the file to the cygwin `/bin` folder
+    - make the file executable  
+      eg. `$ chmod +x /bin/apt-cyg`
+    - you can test it if you want  
+      `$ apt-cyg` or `$ apt-cyg list`, etc.
+  - Download [Wpkg](http://windowspackager.org/)  
+    another kind of Windows package manager  
+    this one will act as an equivalent of `dpkg`  
+    so we can install `.deb` packages manually
+    - download [wpkg-1.0.0](http://downloads.sourceforge.net/project/unigw/wpkg/1.0.0/wpkg-1.0.0-amd64.exe)  
+      evne if the file mention `amd64`, it is a 32-bit installer that will work everywhere
+    - install wpkg in the default folder `C:\WPKG`
+    - once installation is complete, you have to copy  
+      `C:\WPKG\wpkg_static.exe` to your cygwin `/bin` folder  
+      for ex: `cp /cygdrive/c/WPKG/wpkg_static.exe /bin/wpkg.exe`
+    - you also have to modify  
+      your `.profile` and/or `.bash_profile` with the following  
+      `export WPKG_OPTIONS='--root c:/cygwin --admindir c:/WPKG/var/lib/wpkg'`
+  - all done :)
