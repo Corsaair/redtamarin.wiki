@@ -308,7 +308,8 @@ Distribute the `redbean` projector
   - can only be installed for 1 operating system
   - install in `/usr/share/<package-name>/`  
     but here `redbean` is an exception  
-    as it is distributed with redtamarin package
+    as it is distributed with redtamarin package  
+    so we install it in `/usr/lib/redtamarin/bin/`
   - will create symlink to the executable  
     in `/usr/bin`
   
@@ -331,7 +332,7 @@ or
 or
 ```bash
 #!/bin/sh
-/usr/bin/redtamarin "/usr/lib/redtamarin/run/redbean.abc" -- $@
+/usr/bin/redtamarin "/usr/lib/redtamarin/run/redbean.abc" $@
 ```
 etc.
 
