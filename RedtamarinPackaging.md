@@ -445,3 +445,42 @@ cp /usr/lib/redtamarin/runtimes/redshell/$PLATFORM/$BITS/redshell    /usr/lib/re
 cp /usr/lib/redtamarin/runtimes/redshell/$PLATFORM/$BITS/redshell_d  /usr/lib/redtamarin/bin/
 cp /usr/lib/redtamarin/runtimes/redshell/$PLATFORM/$BITS/redshell_dd /usr/lib/redtamarin/bin/
 ```
+
+Current
+-------
+
+From now on, since v0.4.1 we will distribute  
+"The Redtamarin Software Development Kit"  
+`redtamarin-sdk_x.y.z_arch.deb` which contains
+  - "The Redtamarin command-line utility"  
+    `redtamarin_x.y.z_arch.deb`
+  - "The Redtamarin HTML Documentation"  
+    `redtamarin-doc_x.y.z_all.deb`
+  - "The Redtamarin Runtimes for Windows"  
+    `redshell-windows_x.y.z_all.deb`
+  - "The Redtamarin Runtimes for Mac OS X"  
+    `redshell-macintosh_x.y.z_all.deb`
+  - "The Redtamarin Runtimes for Linux"  
+    `redshell-linux_x.y.z_all.deb`
+  - "The Redtamarin Build Tools"  
+    `redbean_x.y.z_arch.deb`
+  - "The Redtamarin Build Tools HTML Documentation"  
+    `redbean-doc_x.y.z_arch.deb`
+
+**note:**
+  - Windows installation depends on  
+    `redtamarin-setup.bat`  
+    see [Redtamarin Windows Environment Setup](RedtamarinWindowsEnvironmentSetup)
+  - "The ActionScript 3.0 Shell Scripts Interpreter"  
+    `as3shebang_x.y.z_arch.deb`  
+    is a separate and independent package on purpose
+
+
+Native Packaging
+----------------
+
+In the future, we should be able to distribute also
+  - `redtamarin-sdk_x.y.z_arch.pkg`  
+    native package installer for Mac OS X
+  - `redtamarin-sdk_x.y.z_arch.msi`  
+    native package installer for Windows
