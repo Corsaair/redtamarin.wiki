@@ -69,8 +69,8 @@ Reasons:
   - even if we had our own package management tool  
     we would still need a way to install Redtamarin first
 
-Redtamarin Package
-------------------
+Redtamarin Packages
+-------------------
 
 Here the list of different executables and utilities we need to install
   - redshell  
@@ -79,6 +79,9 @@ Here the list of different executables and utilities we need to install
     the Redtamarin Debug Shell
   - redshell_dd  
     the Redtamarin Debugger Shell
+  - we can also refer to  
+    "The Redtamarin Runtimes" when we talk  
+    about: redshell, redshell_d, and redshell_dd
   - redbean  
     the Redtamarin build tool
   - as3shebang  
@@ -462,16 +465,16 @@ From now on, since v0.4.1 we will distribute
     `redshell-macintosh_x.y.z_all.deb`
   - "The Redtamarin Runtimes for Linux"  
     `redshell-linux_x.y.z_all.deb`
-  - "The Redtamarin Build Tools"  
+  - "The Redtamarin Build Tool"  
     `redbean_x.y.z_arch.deb`
-  - "The Redtamarin Build Tools HTML Documentation"  
+  - "The Redtamarin Build Tool HTML Documentation"  
     `redbean-doc_x.y.z_arch.deb`
 
 **note:**
   - Windows installation depends on  
     `redtamarin-setup.bat`  
     see [Redtamarin Windows Environment Setup](RedtamarinWindowsEnvironmentSetup)
-  - "The ActionScript 3.0 Shell Scripts Interpreter"  
+  - "The ActionScript 3.0 Interpreter"  
     `as3shebang_x.y.z_arch.deb`  
     is a separate and independent package on purpose
 
