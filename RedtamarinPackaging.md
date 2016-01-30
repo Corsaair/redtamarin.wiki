@@ -49,8 +49,9 @@ We can learn a lot by studying Linux FHS and Debian Packaging Policies
 
 We can learn a bit more from great projects like
   - [pandoc](https://github.com/jgm/pandoc)
-  - TODO
-  - TODO
+  - [curl](https://github.com/bagder/curl)
+  - [systemd](https://github.com/systemd/systemd)
+  - and many others
   
   
 
