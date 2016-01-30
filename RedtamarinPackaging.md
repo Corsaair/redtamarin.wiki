@@ -39,12 +39,20 @@ To solve all those problems, we will study what other programming languages have
 
 Even if we study: Perl, PHP, Python, Java, Node.js, Erlang, etc., we are not exactly like them, so we need to learn and find our own way.
 
-We can learn a lot by studying the Debian Packaging Policies
+We can learn a lot by studying Linux FHS and Debian Packaging Policies
+  - [Filesystem Hierarchy Standard](https://en.wikipedia.org/wiki/Filesystem_Hierarchy_Standard) (FHS)
   - [Debian Programming Language](https://wiki.debian.org/ProgrammingLanguage)
   - [Debian Java Packaging](https://wiki.debian.org/DebianJavaPackaging)
   - [Debian Javascript Policy](https://wiki.debian.org/Javascript/Policy)
   - [Debian Javascript Nodejs Policy](https://wiki.debian.org/Javascript/Nodejs)
   - [Debian Node.js modules policy](https://wiki.debian.org/Javascript/Nodejs/Manual)
+
+We can learn a bit more from great projects like
+  - [pandoc](https://github.com/jgm/pandoc)
+  - TODO
+  - TODO
+  
+  
 
 Cross-Platform
 --------------
@@ -79,13 +87,11 @@ Here the list of different executables and utilities we need to install
     the Redtamarin Debug Shell
   - redshell_dd  
     the Redtamarin Debugger Shell
-  - we can also refer to  
+  - we can also refer to the shells as  
     "The Redtamarin Runtimes" when we talk  
     about: redshell, redshell_d, and redshell_dd
   - redbean  
     the Redtamarin build tool
-  - as3shebang  
-    the ActionScript 3.0 Interpreter
   - asc.jar / asc2.jar  
     ActionScript Compiler
   - as3run  
@@ -94,6 +100,11 @@ Here the list of different executables and utilities we need to install
     bash script to run an `.abc` file with binfmt_misc
   - swfrun  
     bash script to run a `.swf` file with binfmt_misc
+
+Optional tools:
+  - as3shebang  
+    the ActionScript 3.0 Interpreter
+  - other tools based on redtamarin
 
 Because we depend on a POSIX system and want to distrib Debian packages
 we will follow the [Filesystem Hierarchy Standard](https://en.wikipedia.org/wiki/Filesystem_Hierarchy_Standard).
