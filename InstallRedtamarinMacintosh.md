@@ -45,6 +45,6 @@ You can open the HTML directly in your browser by doing
 Other Install
 -------------
 
-  - `as3shebang_x.y.z_win64.deb`  
+  - `as3shebang_x.y.z_darwin-amd64.deb`  
     the ActionScript 3.0 interpreter  
     download [as3shebang_1.0.0](https://github.com/Corsaair/as3shebang/releases/tag/1.0.0)
