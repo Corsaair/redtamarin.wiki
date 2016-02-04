@@ -19,16 +19,23 @@ Open a Cygwin Terminal and use **wpkg** to install Redtamarin
 
 from that point you will be able to access  
 the following command line tools
-  - redtamarin  
+  - **redtamarin**
     the redtamarin command-line utility
-  - redshell
+  - **redshell**
     the redtamarin shell
-  - redshell_d
+  - **redshell_d**
     the redtamarin debug shell
-  - redshell_dd
+  - **redshell_dd**
     the redtamarin debug-debugger shell
-  - redbean
+  - **redbean**
     the redtamarin build tool
+
+All public libraries (ABC and SWC) can be found in  
+`/usr/lib/redtamarin/lib`
+
+The different HTML documentations can be found in  
+`/usr/share/doc/redtamarin`  
+and `/usr/share/doc/redbean`
 
 
 Additional Install
