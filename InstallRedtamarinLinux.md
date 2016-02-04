@@ -3,7 +3,7 @@ Install Redtamarin for Linux
 
 > **IMPORTANT**  
 > Redtamarin produce Debian packages  
-> so we support mainly [Debian](https://www.debian.org/) and [Ubuntu](http://www.ubuntu.com/) distros
+> so we support mainly [Debian](https://www.debian.org/) and [Ubuntu](http://www.ubuntu.com/) distros  
 > you can still unpack the `.deb` packages with  
 > `$ ar -x redtamarin-sdk_x.y.z_amd64.deb`  
 > or if you have the `dpkg` command  
