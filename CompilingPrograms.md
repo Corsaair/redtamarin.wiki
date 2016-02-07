@@ -1,7 +1,7 @@
 Compiling Programs
 ==================
 
-Redtamarin is not a compiler.
+Redtamarin "as is" is not a compiler.
 
 The Redtamarin shell or **redshell** can interpret 3 types of file
 - **ABC** files  
@@ -29,7 +29,7 @@ Our SDK provide `asc.jar` and `asc2.jar` as well as the **redbean** command-line
 
 Those are the strict minimum and the easiest tools to compile for redtamarin under Windows, Mac OS X and Linux.
 
-[Download Redtamarin SDK](http://download.redtamarin.com/).
+[Install the Redtamarin SDK](InstallRedtamarinSDK).
 
 **note:**  
 `asc.jar` is a special old version used during the development of `tamarin-redux`  
@@ -82,6 +82,14 @@ Here some examples:
 `$ java -ea -DAS3 -DAVMPLUS -classpath asc.jar macromedia.asc.embedding.ScriptCompiler -abcfuture -builtin -apiversioning -import builtin.abc -out shell_toplevel shell_toplevel.as Domain.as ByteArray.as ...`
 
 Some functionalities can be only activated using the ASC 2.0, for example if you need to use fastmem op (see [Faster byte array operations with ASC2](http://www.adobe.com/devnet/air/articles/faster-byte-array-operations.html)).
+
+Once you have installed the Redtamarin SDK you could for example use a bash script
+```bash
+#!/bin/bash
+ASC=/usr/lib/redtamarin/support/asc.jar
+redtamarin=/usr/lib/redtamarin/lib/redtamarin.abc
+java -jar ${ASC} -AS3 -import ${redtamarin} helloworld.as
+```
 
 
 Important Things to Know
@@ -279,8 +287,7 @@ public function shell( filepath:String, debug:Boolean = false, options:Array = n
 public function generateIncludes( path:String, ignore:Array = null, extensions:Array = null ):Array
 ```
 
-See [the redbean tool page](http://www.redtamarin.com/tools/redbean).
-
+See [the redbean wiki](https://github.com/Corsaair/redbean/wiki).
 
 
 
