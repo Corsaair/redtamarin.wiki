@@ -269,23 +269,8 @@ As part of the Redtamarin SDK we provide a build tool named **redbean**.
 
 This tool is here to polish all those rough edges and make compilation easier.
 
-Mainly you have
-```as3
-// Compiles ActionScript 3.0 source files with ASC
-public function compile( filepath:String, options:ASC = null, libraries:Array = null ):void
-
-// Creates a SWF file from ABC files.
-public function makeswf( compress:Boolean = false, abcfiles:Array = null ):ByteArray
-
-// Creates an executable projector.
-public function projector( name:String, debug:Boolean = false, target:OS = null, filepath:Array = null ):void
-
-// Runs files with the redshell runtimes.
-public function shell( filepath:String, debug:Boolean = false, options:Array = null, libraries:Array = null ):void
-
-// Generates include lines from a source path.
-public function generateIncludes( path:String, ignore:Array = null, extensions:Array = null ):Array
-```
+Mainly you have a redbean library with helper functions like  
+`compile()`, `makeswf()`, `projector()`, `shell()`, etc.
 
 See [the redbean wiki](https://github.com/Corsaair/redbean/wiki).
 
