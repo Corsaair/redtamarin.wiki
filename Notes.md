@@ -4,6 +4,7 @@ here some talks and notes about what's going on.
 Some Posts
 ----------
 
+  - [2016 A New Beginning](2016-02-07_2016_a_new_beginning)
   - [2015 Year in Review](2015-12-23_2015_year_in_review)
 
 
@@ -12,7 +13,10 @@ Current Plan
 
 Not really a Roadmap but a little idea of what's going on.
 
-  - The C/C++ sources code are not regularly updated because  
+  - Since January 2016 we moved Redtamarin in **production**  
+    this means we will now produce updates on a more regular basis,  
+    we started with the release of the [redtamarin-sdk 0.4.1](https://github.com/Corsaair/redtamarin/releases/tag/0.4.1).
+  - The ~~C/C++ sources code are not regularly updated~~ because  
     it was time to [Eat our own dog food](https://en.wikipedia.org/wiki/Eating_your_own_dog_food)
   - As described in the main page [status](https://github.com/Corsaair/redtamarin#status)  
     I'm building things with it, eg. I work on a subject, make a prototype,  
@@ -40,11 +44,14 @@ Not really a Roadmap but a little idea of what's going on.
     - news, blog, forum? etc.
     - let people publish their project, their news, etc.
   - build `as3distro` as a cli tool and REST API
-  - improve the SDK  
-    the file/directory structure need to change  
-    it will be similar to other lang distribution  
-    and follow the [Filesystem Hierarchy Standard (FHS)](https://en.wikipedia.org/wiki/Filesystem_Hierarchy_Standard)  
-    under Windows: hard dependency on Cygwin ?
+  - ~~improve the SDK~~  
+    ~~the file/directory structure need to change~~  
+    ~~it will be similar to other lang distribution~~  
+    ~~and follow the [Filesystem Hierarchy Standard (FHS)](https://en.wikipedia.org/wiki/Filesystem_Hierarchy_Standard)~~  
+    ~~under Windows: hard dependency on Cygwin ?~~  
+    see [Redtamarin Packaging](RedtamarinPackaging)  
+    and [Redtamarin Releases](RedtamarinReleases)  
+    and [Install the Redtamarin SDK](InstallRedtamarinSDK)
   - how to build and distribute an executable
   - how to build daemon/service
     - need to be able to capture signals
