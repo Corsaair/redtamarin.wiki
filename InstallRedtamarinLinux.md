@@ -46,3 +46,7 @@ Other Install
   - `as3shebang_x.y.z_amd64.deb`  
     the ActionScript 3.0 interpreter  
     download [as3shebang_1.0.0](https://github.com/Corsaair/as3shebang/releases/tag/1.0.0)
+
+  - see [binfmt_misc](LinuxBinfmt_misc) documentation  
+    if you want to run binary extensions like `.abc`, `.swf` etc.  
+    directly from the command-line
