@@ -139,3 +139,74 @@ And this not only for the executable that you (as a user) run on the command-lin
 That means it will work in cron jobs, in Apache CGI scripts, etc.
 
 ActionScript 3.0 everywhere :)
+
+The other script `select-as3run` allow to chose which redshell runtime is used.
+
+By default, we associate the extension `.as3` with `/usr/lib/redtamarin/bin/redshell`  
+but maybe you would prefer to test with the debug or debugger  
+eg. `/usr/lib/redtamarin/bin/redshell_d`, `/usr/lib/redtamarin/bin/redshell_dd`.
+
+To do that, simply run the `select` script  
+`$ sudo ./select-as3run`
+
+You will see a menu of choices
+```
+1) release
+2) debug
+3) debugger
+4) status
+5) quit
+Please enter your choice: 
+```
+
+Just type the number you want
+  - `1` will select the release redshell  
+    ex: "Set as3run to Release"
+  - `2` will select the debug redshell  
+    ex: "Set as3run to Debug"
+  - `3` will select the debugger redshell  
+    ex: "Set as3run to Debugger"
+  - `4` will inform you which redshell  
+    is currently associated with `as3run`
+    ex: "as3run is Release"
+  - `5` will just quit and do nothing
+
+To test it, edit your file `hello.as3`  
+`$ nano hello.as3`  
+```
+trace( "hello world" );
+
+trace( UNKOWN );
+```
+
+Run it  
+`$ ./hello.as3`
+
+you should get  
+```
+hello world
+ReferenceError: Error #1065
+```
+
+Now, select the redshell debugger for `as3run`  
+`$ ./select-as3run` (chose `3`)
+
+Run the script again  
+`$ ./hello.as3`
+
+now you should get  
+```
+hello world
+ReferenceError: Error #1065: Variable UNKNOWN is not defined.
+	at global$init()[:3]
+```
+
+Once you are done with the scripts  
+you can move them to the redtamarin directory for example  
+`$ sudo mv install-as3run /usr/lib/redtamarin/run/`  
+`$ sudo mv select-as3run /usr/lib/redtamarin/run/`  
+(or any other path)
+
+> **Note**:  
+> later we will try to release  
+> a `redtamarin-misc.deb` package
