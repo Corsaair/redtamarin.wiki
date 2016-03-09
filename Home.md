@@ -43,4 +43,4 @@ I'm not gonna go into details here it would turn into a big rant.
 
 Only thing I can say is I'm working on this because it is useful to me.
 
-If you want to contribute please read see [How To Contribute](https://github.com/Corsaair/redtamarin/wiki/HowToContribute).
+If you want to contribute please read first [How To Contribute](https://github.com/Corsaair/redtamarin/wiki/HowToContribute).
