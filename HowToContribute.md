@@ -28,6 +28,42 @@ More Stuf
 
 TODO
 
+### Working on Improving AVM2 itself
+
+Please consult [Mozilla Bugzilla for Tamarin](https://bugzilla.mozilla.org/describecomponents.cgi?product=Tamarin).
+
+Even if we are working with the AVM2 code base, we are mainly adding native API.
+
+Our goal is to stay compatible with Flash Player and AIR and ActionScript 3.0 in general.
+
+Some of the Bugzilla Tamarin bugs could have been already patched privately by Adobe,
+in order to stay compatible with their closed source runtimes (Flash Player and AIR)
+we may need to go into those reported bugs in Bugzilla and apply our own fixes and patches.
+
+Here some examples:  
+[Bug 475438 - flash.utils.getQualifiedClassName is missing](https://bugzilla.mozilla.org/show_bug.cgi?id=475438)  
+we already implemented this in [getQualifiedClassName.as](https://github.com/Corsaair/redtamarin/blob/master/src/as3/flash/utils/getQualifiedClassName.as)
+
+good to note is one comment
+> anything in the flash.* namespace doesn't belong in the avmplus/core area
+
+for that Redtamarin have a different opinion and direction
+
+[Bug 775260 - debug condition/mutex calls are too verbose, should disable DEBUG_CONDITION_MUTEX](https://bugzilla.mozilla.org/show_bug.cgi?id=775260)  
+this is also a "bug" or something we would like to change for Redtamarin
+
+
+In any cases, the general approach would be
+
+  - first, confirm the bug  
+    is it still valid/applicable in Redtamarin code base?
+  - second, replicate the bug  
+    essential for testing and fixing
+  - Create an issue  
+    refer to the bugzilla bug number and link  
+    provide comments/plans/explanations/etc.
+  - after discussion  
+    either provide a pull request or patch
 
 Reporting Errors
 ----------------
