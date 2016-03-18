@@ -45,7 +45,7 @@ General Advices
 
 If you never worked with an open source project before, learn the basics of checkout, commit, merge, pull requests, diff, patch, etc. &mdash; we can not do that for you.
 
-Favor small changes first, anything between 1 line to 10 line of code or comments is good, it allow us to quickly review it, quickly interact with you, etc. &mdash; it is basic but it can not be ignored, it is how you gain trust as "OK this person know how to work on an open source project".
+Favor small changes first, anything between 1 line to 10 line of code or comments is good, it allow us to quickly review it, quickly interact with you, etc. &mdash; it is basic but it can not be ignored, it is how you gain trust as "OK this person know how to work inside an open source project".
 
 Small changes is the only way you will get to do big changes, we will never accept big changes out of the blue from someone we don't trust or have worked with before.
 
