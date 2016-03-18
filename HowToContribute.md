@@ -4,6 +4,52 @@ How To Contribute
 You don't need to be an expert dev to contribute, here a list of tasks where you could contribute and help us tremendously.
 
 
+General Advices
+---------------
+
+  - Don't underestimate the Redtamarin project  
+    something that may seem "simple" could end up  
+    being extremely "complicated" to implement
+    - take the time to familiarise yourself with the project  
+      build from sources, generate the documentation, understand the ant build,
+      how to test the runtime, how to test AS3 code in the runtime, etc.
+    - understand the toolchain  
+      this is about the command-line, using compilers and other tools  
+      things are a bit more harder and raw than in the Flash/AIR world.
+    - respect the goal and direction of the project  
+      don't try to convince us to go into another direction  
+      it will simply not work and we will show you the "fork" button.
+  - It is about trust  
+    you have to make the effort for us to trust you  
+    and to do that you need to listen, understand and probably learn
+    - about working inside an open source project  
+      we accept anyone but you have to learn "our ways"
+    - about working with others  
+      mainly the benevolent dictator which is me  
+      I try to be nice and welcome anyone but like any  
+      other human being my patience can run thin
+    - about respecting the work that has already been done  
+      you may discover this project just now  
+      but this project exist for 8 years  
+      eg. we have very good reasons to do things a particular way
+  - It is about source code  
+    sure we can talk, argue, whatever about how this or how that,
+    but at the end of the day what really matters is the code
+    - the "source code" is everything related to  
+      the build, the C/C++ sources to compile the runtime, the AS3 implementations, the comments/documentations asdoc in the code, the documentation/wiki, etc.
+    - contributing is about adding/removing/changing to this source code
+    - you have to understand the direction to be able to contribute
+    - nothing is too small
+      it's not about how hard or complicated the contribution is,  
+      but more how it fit well with the global need and direction of the project
+
+If you never worked with an open source project before, learn the basics of checkout, commit, merge, pull requests, diff, patch, etc. &mdash; we can not do that for you.
+
+Favor small changes first, anything between 1 line to 10 line of code or comments is good, it allow us to quickly review it, quickly interact with you, etc. &mdash; it is basic but it can not be ignored, it is how you gain trust as "OK this person know how to work on an open source project".
+
+Small changes is the only way you will get to do big changes, we will never accept big changes out of the blue from someone we don't trust or have worked with before.
+
+
 Testing
 -------
 
@@ -20,13 +66,40 @@ TODO (post a small script to test and diagnostic an install)
 Documenting
 -----------
 
-TODO
+There are plenty of improvements that could be done in the documentation.
 
+Especially the asdoc, and yes it could be seen as grunt and daunting work,
+but literally anyone can do it:
+  - correct our english errors
+  - improve the doc with small examples
+  - add asdoc comments if they are missing
+  - this is important work and it show you care about the project  
+    we will not ignore it or look down on it, quite the opposite
+
+It does not have to be only asdoc, it could also be wiki or tutorials, etc.
 
 More Stuf
 ---------
 
 TODO
+
+### Working on native implementations
+
+We have 3 API layers
+  - the C API
+  - the Native Redtamarin API
+  - the AVMGlue API
+
+In any case, if you want to do such contributions
+  - you will have to do small contributions first  
+    this is mandatory, we can not accept big hunk of native code from someone we don't trust yet
+  - you will have to show us that you understand the direction of the project  
+    native implementations can go in 1000s of directions, we can not follow all of them
+  - you will have to do the effort to provide cross-platform implementations  
+    HAVE TO work for Linux, Mac OS X and Windows (unless very specific case)
+
+This is extremely hard work, don't think you can just jolt into the project and contribute about anything you fancy.
+
 
 ### Working on Improving AVM2 itself
 
