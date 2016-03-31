@@ -7,6 +7,7 @@ Read the redtamarin [notes](Notes) to get the latest news.
 
 Recently posted:
   - [2015 Year in Review](2015-12-23_2015_year_in_review)
+  - [2016 A New Beginning](2016-02-07_2016_a_new_beginning)
 
 
 Documentation
