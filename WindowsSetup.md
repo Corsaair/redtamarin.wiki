@@ -1028,6 +1028,41 @@ result:
         MSCTF.dll => /cygdrive/c/Windows/system32/MSCTF.dll (0x7ffc802d0000)
 ```
 
+##### Conflict and other errors
+
+If the build complain about some option not found with `link.exe`
+it is because there are 2 `link.exe` files
+
+one can be located in Cygwin `/usr/bin` or `C:\cygwin\bin`
+and is a Cygwin utility
+```
+Usage: link FILE1 FILE2
+  or:  link OPTION
+Call the link function to create a link named FILE2 to an existing FILE1.
+
+      --help     display this help and exit
+      --version  output version information and exit
+
+GNU coreutils online help: <http://www.gnu.org/software/coreutils/>
+Full documentation at: <http://www.gnu.org/software/coreutils/link>
+or available locally via: info '(coreutils) link invocation'
+```
+
+the other (the one we want to use)
+is located at `/cygdrive/c/Program Files (x86)/Microsoft Visual Studio 10.0/VC/bin/`
+and is the linker
+```
+Microsoft (R) Incremental Linker Version 10.00.40219.01
+Copyright (C) Microsoft Corporation.  All rights reserved.
+...
+```
+
+To solve that conflict simply rename the Cygwin utility  
+`$ mv /usr/bin/link.exe /usr/bin/_link.exe`
+
+
+
+
 #### SSH Server
 
 Optional
