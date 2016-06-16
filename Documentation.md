@@ -21,6 +21,15 @@ How to install, setup and configure the Redtamarin SDK.
 [Organise a Redtamarin Project](OrganiseRedtamarinProject)  
 How to organise a Redtamarin project.
 
+
+Application Programming Interface
+---------------------------------
+
+[Application Programming Interface](API)  
+Essential read about the Redtamarin API
+
+
+
 For Contributors
 ----------------
 
