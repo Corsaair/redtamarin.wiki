@@ -53,4 +53,20 @@ The Redtamarin API design follow 3 simple principles
   - ActionScript 3 builtins are used to organise the logic and glue the native
   - it is cross-platform as much as possible
 
-TODO
+The whole design is based on this prerogative
+
+> A good ActionScript 3.0 developer will be able  
+> to reuse the API to write anything, high and low-level
+
+We put the AS3 language upfront and center.
+
+#### The C API
+
+Combine definitions of the C Standard Library and POSIX to provide low-level native C functions and system call.
+
+This is almost an opposite approach to [Crossbridge](https://github.com/adobe-flash/crossbridge).
+
+
+#### The Native API
+
+#### The AVMGlue API
