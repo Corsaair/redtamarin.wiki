@@ -172,6 +172,8 @@ For the C libraries we ask a bit more
 Special Tags
 ------------
 
+### Blocking
+
 ```as3
 /**
  * @see "BLOCKING"
@@ -180,6 +182,8 @@ Special Tags
 
 Indicate a blocking function.
 
+
+### Not Implemented
 
 ```as3
 /**
@@ -265,7 +269,7 @@ Checklist:
      * 
      * <p>
      * <b>Documentation Signature:</b>
-     * this definition implemented as <code>CODE SIGNATURE HERE</code>.
+     * this definition is implemented as <code>CODE SIGNATURE HERE</code>.
      * </p>
      * 
      */
