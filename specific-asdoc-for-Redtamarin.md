@@ -182,6 +182,14 @@ Special Tags
 
 Indicate a blocking function.
 
+Example:
+  - `sleep()` in `C.unistd`
+  - `accept()` in `C.sys.socket`  
+    by default we use blocking sockets  
+    if a special settings were to allow non-blocking sockets  
+    we will then list the blocking functions affected by the change
+  - etc.
+
 
 #### Not Implemented
 
@@ -195,6 +203,8 @@ Indicate a not implemented functionality,
 that we plan to implement later.
 
 
+#### Not Standard
+
 ```as3
 /**
  * @see "NON STANDARD EXTENSION"
@@ -203,6 +213,17 @@ that we plan to implement later.
 
 Indicate a non-standard extension to the C "standard" library or POSIX.
 
+Example: `fcopy()`  
+a utility function added to `C.stdio` package  
+but not part of the C standard library nor POSIX.
+
+> **Note**:  
+> Relative to the Flash Player and/or AIR API  
+> non-standard extensions are marked  
+> by the "monkey head" icon.
+
+
+#### No Operation
 
 ```as3
 /**
@@ -213,6 +234,12 @@ Indicate a non-standard extension to the C "standard" library or POSIX.
 Indicate a "NO-OP", a [No Operation](https://en.wikipedia.org/wiki/NOP).  
 Something you can call or use but which will do nothing, either because  
 we can't or do not want to implement it.
+
+Example: `fork()`  
+a C function that is part of POSIX  
+but that we do not plan to implement  
+for a specific reason.
+
 
 Special Cases
 -------------
