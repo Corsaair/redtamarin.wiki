@@ -172,7 +172,7 @@ For the C libraries we ask a bit more
 Special Tags
 ------------
 
-### Blocking
+#### Blocking
 
 ```as3
 /**
@@ -183,7 +183,7 @@ Special Tags
 Indicate a blocking function.
 
 
-### Not Implemented
+#### Not Implemented
 
 ```as3
 /**
