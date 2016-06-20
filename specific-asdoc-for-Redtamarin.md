@@ -157,7 +157,6 @@ The Strict Minimum for the C Library
  * @playerversion AVM 0.4
  * 
  * @see http://pubs.opengroup.org/onlinepubs/9699919799/functions/NAME.html
- * @see NON STANDARD EXTENSION
  */
 ```
 
@@ -169,6 +168,47 @@ For the C libraries we ask a bit more
   - all throw errors have to be documented
   - at least one link towards a C or C++ reference documentation
   - if the function is not standard mark it with `@see NON STANDARD EXTENSION`
+
+Special Tags
+------------
+
+```as3
+/**
+ * @see "BLOCKING"
+ */
+```
+
+Indicate a blocking function.
+
+
+```as3
+/**
+ * @see "NOT IMPLEMENTED"
+ */
+```
+
+Indicate a not implemented functionality,  
+that we plan to implement later.
+
+
+```as3
+/**
+ * @see "NON STANDARD EXTENSION"
+ */
+```
+
+Indicate a non-standard extension to the C "standard" library or POSIX.
+
+
+```as3
+/**
+ * @see "NO OPERATION"
+ */
+```
+
+Indicate a "NO-OP", a [No Operation](https://en.wikipedia.org/wiki/NOP).  
+Something you can call or use but which will do nothing, either because  
+we can't or do not want to implement it.
 
 Special Cases
 -------------
