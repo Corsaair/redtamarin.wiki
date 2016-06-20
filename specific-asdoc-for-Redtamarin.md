@@ -209,9 +209,8 @@ Example: `printf()`
      * Print formatted output.
      *
      * @langversion 3.0
-     * @playerversion AVM 0.4.2
+     * @playerversion AVM 0.4
      * 
-     * @see http://pubs.opengroup.org/onlinepubs/9699919799/functions/printf.html printf (POSIX)
      * @see "NOT IMPLEMENTED"
      */
     public function printf( format:String, ... args ):int
