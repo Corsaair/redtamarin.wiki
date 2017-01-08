@@ -71,6 +71,7 @@ Features
 
   - Cross-platform API
     - C API
+      - POSIX everywhere (Windows too)
       - port scripts (bash/perl/etc.) to AS3
       - port small/medium C programs to AS3
       - "as if" you were writing C/C++ but easier
