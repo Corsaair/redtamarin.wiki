@@ -28,8 +28,9 @@ Programming Generalities
 [Application Programming Interface](API)  
 Essential read about the Redtamarin API
 
-[Libraries](Libraries)
-An overview of all the Redtamarin libraries
+[Libraries](Libraries)  
+An overview of all the Redtamarin libraries  
+embedded, external and hybrid
 
 [Features and Limitations](FeaturesAndLimitations)  
 All the Pros and Cons of using such thing as Redtamarin 
