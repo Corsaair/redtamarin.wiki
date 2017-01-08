@@ -8,6 +8,8 @@ All the Pros and Cons of using such thing as Redtamarin.
 Features
 --------
 
+**What come with the platform `AVM2+AS3`**
+
   - using the ActionScript 3.0 language
     - low barrier to entry
     - rapid flexible development
