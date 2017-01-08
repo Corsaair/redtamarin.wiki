@@ -22,16 +22,24 @@ How to install, setup and configure the Redtamarin SDK.
 How to organise a Redtamarin project.
 
 
-Application Programming Interface
----------------------------------
+Programming Generalities
+------------------------
 
 [Application Programming Interface](API)  
 Essential read about the Redtamarin API
 
+[Libraries](Libraries)
+An overview of all the Redtamarin libraries
+
+[Features and Limitations](FeaturesAndLimitations)  
+All the Pros and Cons of using such thing as Redtamarin 
 
 
 For Contributors
 ----------------
+
+Redtamarin is a huge beast to tame, if you plan to contribute please read
+[How To Contribute](HowToContribute).
 
 If you plan to write documentation,  
 some basic rules:
