@@ -64,7 +64,9 @@ Features
       ActionScript Workers
     - etc.
 
-Redtamarin adds to all that
+<br/>
+
+**What come with the `Redtamarin`**
 
   - Cross-platform API
     - C API
