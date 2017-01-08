@@ -27,7 +27,7 @@ Features
     - fast startup speed
       - starts faster than Java
       - starts faster than Node.js
-    - memory consumption footprint
+    - small memory footprint
       - single redtamarin process is ~5MB
       - less than Java
       - less than Node.js
@@ -47,6 +47,7 @@ Features
     - Flex SDK
       - open source
       - compilers (`ASC`, `MXMLC`, `COMPC`)
+      - documentation `asdoc`
     - Debuggers
     - Scout CC
   - reuse Flash Platform technology
@@ -70,7 +71,15 @@ Features
 
   - Cross-platform API
     - C API
+      - port scripts (bash/perl/etc.) to AS3
+      - port small/medium C programs to AS3
+      - "as if" you were writing C/C++ but easier
     - Redtamarin Native Library API (RNL)
+      - Operaring System
+      - File System
+      - Streams
+      - Sockets
+      - ...
     - AVMGlue API  
       open source implementation of  
       the Flash and Adobe AIR API
@@ -83,15 +92,42 @@ Features
     - redbean
     - as3shebang
   - CLI support
+    - a mature platform for building CLIs
     - shell scripts
-    - interactive shell
+    - interactive shell  
+      (local, remote, etc.)
+    - Read-Eval-Print-Loop (REPL)
     - command-line executables
     - daemons / background services
   - Server-side support
     - CGI
     - FastCGI (planed)
     - Multi-threaded (planed)
-    
+  - New Projectors
+    - merge the `redshell`  
+      with your `ABC` or `SWF` program
+    - no dependencies
+    - no need to have something pre-installed
+      it works "as is"
+  - more ...
 
 Limitations
 -----------
+
+  - SWF format support
+    - only support doABC tags
+    - you can not embed assets like images sounds, etc.
+    - ...
+  - Flash API support
+    - a lot of API are missing
+    - does not support any rendering
+    - forget about `MovieClip` and display list
+    - forget about Stage3D, etc.
+  - Adobe AIR support
+    - a lot of API are missing
+    - does not support ActionScript Native Extension
+  - support only Intel CPU
+    - Avmplus support ARM architecture  
+      but Redtamarin sources have not been ported to ARM
+    - same for PPC, SH4, Mips, etc.
+  - more ...
