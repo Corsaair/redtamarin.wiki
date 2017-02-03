@@ -47,7 +47,7 @@ This library is similar to the "Flash API" or "AIR API" but in the Redtamarin wo
 
 This library is defined in the **shell** package and define classes like `Program`, `Domain`, `FileSystem`, `OperatingSystem`, etc.
 
-This **rnib** is embedded in the **redshell** runtime so you will have access to it without the need to load an ABC library.
+This **rnlib** is embedded in the **redshell** runtime so you will have access to it without the need to load an external ABC library.
 
 avmglue
 -------
