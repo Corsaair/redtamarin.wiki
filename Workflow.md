@@ -18,3 +18,122 @@ What you need
 
 TODO
 
+How to Patch a Flex SDK
+-----------------------
+
+  1. copy the Flex SDK to another directory
+  2. replace `playerglobal.swc` with `redtamarin.swc`
+  3. add the new Flex SDK path to Flash Builder
+
+
+Quick Starts on using Redtamarin with Flash Builder
+---------------------------------------------------
+
+Create a new ActionScript 3.0 project, eg. the main class need to be `*.as` (not `*.mxml`).
+
+for example:
+```as3
+package 
+{
+
+	public class test_one
+	{
+		
+		public function test_one()
+		{
+			trace( "hello world" );
+			
+		}
+		
+	}
+	
+}
+```
+
+**test_one** is your main class.
+
+When compiled from the IDE this will produce `bin-debug/test_one.swf`
+
+As long as you don't use SWC libraries and only use the Redtamarin API  
+you can run the SWF "as is" from one of the Redtamarin shell
+
+`$ redshell bin-debug/test_one.swf`
+
+
+now add a SWC library, for example: `base64lib.swc`  
+you can find it here on the [base64lib project](https://github.com/Corsaair/base64lib/releases)
+
+use the library in your code
+```as3
+package 
+{
+    import encoding.base64.encodeBase64;
+
+	public class test_one
+	{
+		
+		public function test_one()
+		{
+			trace( "hello world" );
+			
+			var str:String = "hello world";
+			var b64:String = encodeBase64( str );
+			trace( "string: " + str );
+			trace( "base64: " + b64 );
+		}
+		
+	}
+	
+}
+```
+
+This will not work, because when Flash Builder compile the SWF using **MXMLC**  
+the main class definition is declared first, and the SWC library declarations  
+are declared after.
+
+So when your main class need to use the `encoding.base64.encodeBase64` definition,  
+even if the definition is loaded, the definition is not available yet.
+
+This is a problem of runtime, when the Redtamarin shell runtime load a SWF  
+it load the code definitions in the order of the declaration.
+
+To fix this problem we added a new API `Program.start()`  
+which allow us to be sure all definitions are available to the runtime  
+before using them.
+
+You use it after the main class package definition
+```as3
+package 
+{
+    import encoding.base64.encodeBase64;
+
+	public class test_one
+	{
+		
+		public function test_one()
+		{
+			trace( "hello world" );
+			
+			var str:String = "hello world";
+			var b64:String = encodeBase64( str );
+			trace( "string: " + str );
+			trace( "base64: " + b64 );
+		}
+		
+	}
+	
+}
+
+import shell.Program;
+Program.start( "test_one" );
+```
+
+Now after compiling the SWF from the IDE, if you run  
+`$ redshell bin-debug/test_one.swf`
+
+everything will execute in the correct order and output
+```
+hello world
+string: hello world
+base64: aGVsbG8gd29ybGQ=
+```
