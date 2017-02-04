@@ -151,7 +151,7 @@ Notes:
   - You can not use a SWC that would have been built with CrossBridge/FlaCC
   - You can not use a SWC that was compiled for `playerglobal.swc` or `airglobal.swc`  
     if this SWC use API that are implemented natively in the Flash Player runtime  
-    or the Adobe AIR runtime and are not available in the Redtamarin shell
+    or the Adobe AIR runtime and are not available in the Redtamarin shell runtime
     - compatible example  
       you want to use `flash.system.System`  
       that's OK, it will work as this one is defined and implemented in Redtamarin API
