@@ -140,3 +140,22 @@ hello world
 string: hello world
 base64: aGVsbG8gd29ybGQ=
 ```
+
+Notes:
+
+  - you can only define one `Program.start()`
+  - the SWF need to be compatible with Redtamarin
+    - you can use all of Redtamarin API defined in `redtamarin.swc`
+    - you can use external SWC libraries  
+      that are compatible with Redtamarin
+  - You can not use a SWC that would have been built with CrossBridge/FlaCC
+  - You can not use a SWC that was compiled for `playerglobal.swc` or `airglobal.swc`  
+    if this SWC use API that are implemented natively in the Flash Player runtime  
+    or the Adobe AIR runtime and are not available in the Redtamarin shell
+    - compatible example  
+      you want to use `flash.system.System`  
+      that's OK, it will work as this one is defined and implemented in Redtamarin API
+    - incompatible example  
+      you want to use `flash.display.Sprite`  
+      that will not work, Redtamarin at best provide a mock implementation of this class
+      but has no idea how to actually render a `Sprite` on the screen
