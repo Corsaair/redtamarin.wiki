@@ -69,7 +69,7 @@ Limitations
 
 Even if you write your native definition in pure AS3, you still need to be more careful about it.
 
-#### Always use full import paths
+#### Always use full `import` paths
 
 Do not use shortcuts like `import C.stdio.*;`,  
 use the full path like `import C.stdio.fread;`
