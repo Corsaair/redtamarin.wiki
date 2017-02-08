@@ -136,7 +136,7 @@ builtin
                |_ user_domain
 ```
 
-Native definitions are defined in the `shell_toplevel` domain environment, and not all definitions  
+Native definitions are defined in the `shell_toplevel` domain environment, and not all definitions
 could be available to create a **constant** inside the `shell_toplevel` domain.
 
 You need to wait to be inside the `user_domain` domain to be sure to have access to all `shell_toplevel` definitions.
