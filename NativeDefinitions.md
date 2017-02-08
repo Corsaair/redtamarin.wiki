@@ -151,7 +151,7 @@ This file is what we call our "boot system" or the "redtamarin boot sequence", i
 
 This boot is placed in such a way that we are sure it is always executing at the end of our native definitions (the `shell_toplevel` domain) but before any user code (the `user_domain` domain).
 
-So yeah with the `boot.as` we can lazy init some instantiations but it does not solve the problem of type definitions being available ahead of time for constants, see the following example
+So yeah with the `boot.as` we can lazy-init some instantiations but it does not solve the problem of type definitions being available ahead of time for constants, see the following example
 
 In the `Program` class you have 3 properties:  
 ```as3
