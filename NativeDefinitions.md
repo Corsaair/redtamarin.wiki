@@ -215,7 +215,8 @@ This can work because those properties are variables, it would not work with con
 
 **Example of workarounds**: with the `IPv4Address` class.
 
-**1.** Use variables and lazy-init from within the class itself:  
+**1.** Use variables and lazy-init from within the class itself:
+
 ```as3
 package shell.network
 {
@@ -253,7 +254,9 @@ IPv4Address.LOOPBACK = new IPv4Address( "192.168.0.1" );
 
 <br/>
 
-**2.** Use constants and builtin types:  
+**2.** Use constants and builtin types:
+
+```as3
 package shell.network
 {
 
@@ -281,7 +284,8 @@ someCall( new IPv4Address( IPv4Address.LOOPBACK ) ); // less convenient
 
 <br/>
 
-**3.** Use getters and lazy-init from within the class itself:  
+**3.** Use getters and lazy-init from within the class itself:
+
 ```as3
 package shell.network
 {
