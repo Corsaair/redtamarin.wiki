@@ -208,3 +208,101 @@ package shell
 ```
 
 This can work because those properties are variables, it would not work with constants.
+
+Example of workarounds with the `IPv4Address` class.
+
+1. Use variables and lazy-init from within the class itself:  
+```as3
+package shell.network
+{
+
+    public class IPv4Address
+    {
+
+        public static var LOOPBACK:IPv4Address;
+
+        public static function _init()
+        {
+            LOOPBACK = new IPv4Address( "127.0.0.1/32" );
+        }
+
+        public function IPv4Address( any:* = null )
+        {
+            //...
+        }
+    }
+
+    IPv4Address._init(); // the lazy-init happens here
+}
+```
+
+here some basic usage:  
+```as3
+// oh I need an IPv4 loopback
+someCall( IPv4Address.LOOPBACK ); // we reuse an already instantiated class
+```
+
+Problem is that this variable can be overridden  
+```
+IPv4Address.LOOPBACK = new IPv4Address( "192.168.0.1" );
+```
+
+
+2. Use constants and builtin types:  
+package shell.network
+{
+
+    public class IPv4Address
+    {
+
+        public static const LOOPBACK:String = "127.0.0.1/32";
+
+        public function IPv4Address( any:* = null )
+        {
+            //...
+        }
+    }
+
+}
+```
+
+But then the usage differ:  
+```as3
+// oh I need an IPv4 loopback
+someCall( new IPv4Address( IPv4Address.LOOPBACK ) ); // we have to instantiate a class
+```
+
+3. Use getters and lazy-init from within the class itself:  
+```as3
+package shell.network
+{
+
+    public class IPv4Address
+    {
+
+        private static var _LOOPBACK:IPv4Address;
+
+        public static function get LOOPBACK():IPv4Address { return _LOOPBACK; }
+
+        public static function _init()
+        {
+            _LOOPBACK = new IPv4Address( "127.0.0.1/32" );
+        }
+
+        public function IPv4Address( any:* = null )
+        {
+            //...
+        }
+    }
+
+    IPv4Address._init(); // the lazy-init happens here
+}
+```
+
+basic usage is the same as **1.**:  
+```as3
+// oh I need an IPv4 loopback
+someCall( IPv4Address.LOOPBACK ); // we reuse an already instantiated class
+```
+
+The big advantage being you can not override a read-only getter.
