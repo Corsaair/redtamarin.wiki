@@ -311,4 +311,4 @@ basic usage is the same as **1.**:
 someCall( IPv4Address.LOOPBACK ); // we reuse an already instantiated class
 ```
 
-The big advantage being you can not override a read-only getter.
+The big advantage being you can not override a read-only getter, but yeah the setup is a bit more complicated.
