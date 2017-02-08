@@ -78,7 +78,7 @@ Why?
 In most case it would work, but in some particular cases it may leak a definition into the unnamed package and then it will creates a bug when running the `nativegen.py` script.
 
 
-#### Always use full extend or implements paths
+#### Always use full `extends` or `implements` paths
 
 Do not use shortcuts like `public class Something implements IDataOutput`,  
 use the full path like `public class Something implements flash.utils.IDataOutput`
