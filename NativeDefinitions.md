@@ -209,9 +209,12 @@ package shell
 
 This can work because those properties are variables, it would not work with constants.
 
-Example of workarounds with the `IPv4Address` class.
+<br>
+<br>
 
-1. Use variables and lazy-init from within the class itself:  
+**Example of workarounds**: with the `IPv4Address` class.
+
+**1.** Use variables and lazy-init from within the class itself:  
 ```as3
 package shell.network
 {
@@ -247,8 +250,9 @@ Problem is that this variable can be overridden
 IPv4Address.LOOPBACK = new IPv4Address( "192.168.0.1" );
 ```
 
+<br/>
 
-2. Use constants and builtin types:  
+**2.** Use constants and builtin types:  
 package shell.network
 {
 
@@ -272,7 +276,9 @@ But then the usage differ:
 someCall( new IPv4Address( IPv4Address.LOOPBACK ) ); // we have to instantiate a class
 ```
 
-3. Use getters and lazy-init from within the class itself:  
+<br/>
+
+**3.** Use getters and lazy-init from within the class itself:  
 ```as3
 package shell.network
 {
