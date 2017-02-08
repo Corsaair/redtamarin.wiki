@@ -22,7 +22,7 @@ Here few properties of a native definition:
 Naming
 ------
 
-Any definition must be unique, especially class name.
+Any definition must be **unique**, especially class name.
 
 Even when a class definition is isolated by its package, the class name need to be unique.
 
@@ -35,7 +35,7 @@ Why?
 When we run the `nativegen.py` script to generates glue code for those native definitions
 it creates a "shell manifest", so the shell can access from the C/C++ frontend any definitions
 
-see `generated/shell_toplevel.h`   
+see `src/generated/shell_toplevel.h`   
 ```cpp
 class shell_toplevelClassManifest : public avmplus::ClassManifestBase
 {
@@ -58,7 +58,153 @@ public:
 };
 ```
 
+This is a limitation but also very convenient when you need to reuse an AS3 class from your C/C++ code.
+
+That's why we have `flash.filesystem.FileStream` and `shell.streams.FileIOStream`,  
+the **class name must be unique** but we do not want to change the Flash or AIR API classes name.
 
 
+Limitations
+-----------
+
+Even if you write your native definition in pure AS3, you still need to be more careful about it.
+
+#### Always use full import paths
+
+Do not use shortcuts like `import C.stdio.*;`,  
+use the full path like `import C.stdio.fread;`
+
+Why?  
+In most case it would work, but in some particular cases it may leak a definition into the unnamed package and then it will creates a bug when running the `nativegen.py` script.
 
 
+#### Always use full extend or implements paths
+
+Do not use shortcuts like `public class Something implements IDataOutput`,  
+use the full path like `public class Something implements flash.utils.IDataOutput`
+
+Why?  
+In most case it would work, but in some particular cases it may leak a definition into the unnamed package and then it will creates a bug when running the `nativegen.py` script.
+
+
+#### Always use builtin types for your constants
+
+In ActionScript 3.0, you can have this pattern of instantiating a class into a constant,  
+for example:
+
+```as3
+package test.whatever
+{
+
+    public class Something
+    {
+
+        public static const ONE:Something = new Something( "one" );
+        public static const TWO:Something = new Something( "two" );
+
+        private var _name:String;
+
+        public function Something( name:String )
+        {
+            _name = name;
+        }
+
+    }
+}
+```
+
+Which is valid and convenient when you want to pass a specially typed constant as an argument:  
+```as3
+
+public function doTheWorkWith( something:Something ):void
+{
+    // implementation
+}
+```
+
+Don't do that for native definitions, use builtin types only,  
+eg. `String`, `Number`, `int`, `uint`, etc.
+
+Why?  
+When the shell initialises it creates first the `builtin` domain environment, then it creates  
+the `shell_toplevel` domain environment, and finally it creates the `user_domain` domain environment.
+
+Each domain environments are linked as a parent of each other:
+```
+builtin
+    |_ shell_toplevel
+               |_ user_domain
+```
+
+Native definitions are defined in the `shell_toplevel` domain environment, and not all definitions  
+could be available to create a **constant** inside the `shell_toplevel` domain.
+
+You need to wait to be inside the `user_domain` domain to be sure to have access to all `shell_toplevel` definitions.
+
+So when you are inside the `shell_toplevel` domain environment, the only constants you can be sure to use safely are the ones defined in the `builtin` domain which is declared as the parent of the `shell_toplevel` domain.
+
+Now you know why all constants in the Flash and AIR API are mostly declared as `String`.
+
+**Note**:  
+A little trick and exception to this rule: the `boot.as` file (see `src/as3/shell/boot.as`).  
+This file is what we call our "boot system" or the "redtamarin boot sequence", it allows us to do some "wiring" like instantiating some variables that are defined in the native definitions.
+
+This boot is placed in such a way that we are sure it is always executing at the end of our native definitions (the `shell_toplevel` domain) but before any user code (the `user_domain` domain).
+
+So yeah with the `boot.as` we can lazy init some instantiations but it does not solve the problem of type definitions being available ahead of time for constants, see the following example
+
+In the `Program` class you have 3 properties:  
+```as3
+package shell
+{
+
+    import shell.streams.StandardInputStream;
+    import shell.streams.StandardOutputStream;
+    import shell.streams.StandardErrorStream;
+
+    [native(cls="::avmshell::ProgramClass", classgc="exact", methods="auto", construct="none")]
+    public class Program
+    {
+        //...
+
+        public static var standardInput:StandardInputStream;
+
+        public static var standardOutput:StandardOutputStream;
+
+        public static var standardError:StandardErrorStream;
+    }
+
+}
+```
+
+You can declare variables and constants using the type, but you could not instantiate the type itself.
+
+Doing something like that:  
+```as3
+        public static var standardOutput:StandardOutputStream = new StandardOutputStream();
+```
+
+This would create an error, even if the type is known it is not necessary available for instantiation.
+
+That's why we used the `boot.as` file to lazy-init these properties at the very end of the native definitions.
+
+in `boot.as`  
+```as3
+package shell
+{
+    
+    import shell.streams.StandardInputStream;
+    import shell.streams.StandardOutputStream;
+    import shell.streams.StandardErrorStream;
+
+    //...
+
+    Program.standardInput  = new StandardInputStream();
+    Program.standardOutput = new StandardOutputStream();
+    Program.standardError  = new StandardErrorStream();
+
+    //...
+}
+```
+
+This can work because those properties are variables, it would not work with constants.
