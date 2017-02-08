@@ -273,7 +273,9 @@ package shell.network
 But then the usage differ:  
 ```as3
 // oh I need an IPv4 loopback
-someCall( new IPv4Address( IPv4Address.LOOPBACK ) ); // we have to instantiate a class
+
+// we have to instantiate a class
+someCall( new IPv4Address( IPv4Address.LOOPBACK ) ); // less convenient
 ```
 
 <br/>
@@ -305,10 +307,22 @@ package shell.network
 }
 ```
 
-basic usage is the same as **1.**:  
+basic usage is the same as **workaround 1**:  
 ```as3
 // oh I need an IPv4 loopback
 someCall( IPv4Address.LOOPBACK ); // we reuse an already instantiated class
 ```
 
 The big advantage being you can not override a read-only getter, but yeah the setup is a bit more complicated.
+
+Now, all that said, we are still maintaining this statement  
+**Always use builtin types for your constants!!**
+
+So yeah, for "native code", we advise to use builtin types with constants, even if those are less convenient than a specific `Class` (eg. **workaround 2**).
+
+
+
+
+
+
+
