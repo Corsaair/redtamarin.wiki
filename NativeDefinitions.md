@@ -153,7 +153,8 @@ This boot is placed in such a way that we are sure it is always executing at the
 
 So yeah with the `boot.as` we can lazy-init some instantiations but it does not solve the problem of type definitions being available ahead of time for constants, see the following example
 
-In the `Program` class you have 3 properties:  
+In the `Program` class you have 3 properties:
+
 ```as3
 package shell
 {
