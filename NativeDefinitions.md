@@ -325,8 +325,105 @@ Now, all that said, we are still maintaining this statement
 
 So yeah, for "native code", we advise to use builtin types with constants, even if those are less convenient than a specific `Class` (eg. **workaround 2**).
 
+<br>
+<br>
 
+**Example of fail**: with the `SocketFamily` class.
 
+the original definition was  
+```as3
+package shell.network
+{
+    import C.sys.socket.AF_UNSPEC;
+    import C.sys.socket.AF_INET;
+    import C.sys.socket.AF_INET6;
+
+    public class SocketFamily
+    {
+        public static const UNSPECIFIED:int = AF_UNSPEC;
+
+        public static const IPv4:int = AF_INET;
+
+        public static const IPv6:int = AF_INET6;
+    }
+}
+```
+
+And this fail, yep even an integer definition will not be found from another package.
+
+Here our problem is that things like `AF_INET` are in fact getters defined in native classes.
+
+See `src/api/clib/CSysSocketClass.h`  
+```cpp
+namespace avmshell
+{
+    using namespace avmplus;
+
+    class CSysSocketClass : public ClassClosure
+    {
+    public:
+        CSysSocketClass(VTable* cvtable);
+        ~CSysSocketClass();
+        //...
+
+        int get_AF_INET();
+        int get_AF_INET6();
+        int get_AF_UNSPEC();
+
+        //...
+        DECLARE_SLOTS_CSysSocketClass;
+    };
+}
+```
+
+See `src/api/clib/CSysSocketClass.cpp`  
+```cpp
+namespace avmshell
+{
+
+    CSysSocketClass::CSysSocketClass(VTable *cvtable)
+        : ClassClosure(cvtable)
+    {
+        createVanillaPrototype();
+    }
+
+    CSysSocketClass::~CSysSocketClass()
+    {
+        
+    }
+
+    //...
+
+    int CSysSocketClass::get_AF_INET() { return AF_INET; }
+    int CSysSocketClass::get_AF_INET6() { return AF_INET6; }
+    int CSysSocketClass::get_AF_UNSPEC() { return AF_UNSPEC; }
+
+    //...
+}
+```
+
+We do that in case of different constant values between operating systems, but then it makes those constants "dynamic" sort of.
+
+So for this to work we need to do that:  
+```as3
+package shell.network
+{
+    import C.sys.socket.AF_UNSPEC;
+    import C.sys.socket.AF_INET;
+    import C.sys.socket.AF_INET6;
+
+    public class SocketFamily
+    {
+        public static function get UNSPECIFIED():int { return AF_UNSPEC; }
+
+        public static function get IPv4():int { return AF_INET; }
+
+        public static function get IPv6():int { return AF_INET6; }
+    }
+}
+```
+
+eg. we need to use getters instead of constants.
 
 
 
