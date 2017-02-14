@@ -426,5 +426,21 @@ package shell.network
 eg. we need to use getters instead of constants.
 
 
+C++ Front-end
+-------------
+
+TODO
+
+### Types
+
+| ActionScript 3.0 | C/C++            |
+|------------------|------------------|
+|                  |                  |
 
 
+ActionScript 3.0 Front-end
+--------------------------
+
+TODO
+
+### Native Metadata
