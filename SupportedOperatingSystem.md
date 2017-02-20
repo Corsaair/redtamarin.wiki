@@ -61,7 +61,7 @@ Windows
 | 8.1              | NT 6.3  | yes       | yes       | intel | 32-bit |
 | **8.1**          | **NT 6.3** | **yes** | **yes** | **intel** | **64-bit** |
 | RT 8.1           | NT 6.3  | no        | no        | ARM   | 32-bit |
-| 10               | NT 10   | yes?      | yes?      | intel | 32-bit |
+| 10               | NT 10   | yes?      | yes       | intel | 32-bit |
 | 10               | NT 10   | yes?      | yes       | intel | 64-bit |
 
 
@@ -90,6 +90,8 @@ Mac OS X
 | **10.10** | **Yosemite** | **yes**   | **yes**   | **Intel** | **64-bit** |
 | 10.11    | El Capitan    | yes       | yes       | Intel | 32-bit |
 | 10.11    | El Capitan    | yes       | yes       | Intel | 64-bit |
+| 10.12    | Sierra        | yes       | yes       | Intel | 32-bit |
+| 10.12    | Sierra        | yes       | yes       | Intel | 64-bit |
 
 
 Linux
@@ -120,7 +122,7 @@ Linux
 | Ubuntu           | 14.10      | Utopic Unicorn   | yes       | yes       | Intel | 32-bit / 64-bit |
 | Ubuntu           | 15.04      | Vivid Vervet     | yes       | yes       | Intel | 32-bit / 64-bit |
 | **Ubuntu**       | **15.10**  | **Wily Werewolf** | **yes**  | **yes**   | **Intel** | **32-bit / 64-bit** |
-| Ubuntu           | 16.04 LTS  | Xenial Xerus     | yes?      | yes?      | Intel | 32-bit / 64-bit |
+| Ubuntu           | 16.04 LTS  | Xenial Xerus     | yes       | yes       | Intel | 32-bit / 64-bit |
 | RedHat           | x.y.z      | ???              | yes?      | yes?      | Intel | 32-bit / 64-bit |
 | CentOS           | x.y.z      | ???              | yes?      | yes?      | Intel | 32-bit / 64-bit |
 | Gentoo           | x.y.z      | ???              | ???       | no        | x     | x      |
@@ -184,6 +186,28 @@ The only way I could see such platform supported would be for someone to sponsor
 This one is also a particular case, in the sources you can see some references to RT with `src/platform/winrt`, `AVMSYSTEM_WINDOWSSTOREAPP` but clearly a lot of things are not implemented.
 
 Again, this would require a dedicated hardware and a lot of work to support.
+
+
+### Linux on ARM
+
+Well this one would require some work but it would be quite feasible eg. "not that hard".
+
+First, because of the way that the original tamarin/avmplus project was setup by the Adobe Team, we can compile for multiple CPU architecture while targeting the same operating system, and in this case for Linux we would need to rely on the availability of glibc for ARM.
+
+All the "core code" have already been implemented in tamarin/avmplus, that means things like `AvmCore`, `NanoJIT`, `ShellCore`, the AS3 builtins etc. should be working "by default" for the ARM architecture.
+
+And because our implementations of native classes like `C.stdlib`, `C.unistd`, etc. rely mostly on `glibc` and that one is available for ARM then it should also work "by default" or almost, at worst a very few patching and other ifdef in the AVMPI/VMPI etc. should happen.
+
+Second, the original tamarin/avmplus project when implemented for ARM has been tested on [Beagle Board](https://beagleboard.org/) and from the `configure.py` we can see that ARMv5, ARMv6 and ARMv7 seems to be supported.
+
+So to test on real hardware the investment would be quite cheap with a [BeagleBone Black](https://beagleboard.org/black) (about $100), and then on this hardware we could install [Ubuntu's ARM port for BeagleBoard, BeagleBoard-xM and BeagleBone](https://beagleboard.org/project/ubuntu/).
+
+From that point we would need either to cross-compile from a Linux Desktop/Server with an Intel CPU to target an ARM CPU, or we could even install our tools/sources/etc. and compile from the beagle board itself.
+
+To test on virtual hardware (in a VM) we could also use something like that [Beagleboard Emulator in Ubuntu with Qemu](http://www.cnx-software.com/2011/09/26/beagleboard-emulator-in-ubuntu-with-qemu/) and other way to emulate things like a Raspberry Pi and even Android.
+
+So yeah this one is possible and very interesting (for IoT projects for ex), I'm just lacking time to do it myself right away.
+
 
 
 ### Conclusion
