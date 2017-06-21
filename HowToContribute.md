@@ -3,6 +3,7 @@ How To Contribute
 
 You don't need to be an expert dev to contribute, here a list of tasks where you could contribute and help us tremendously.
 
+See [Contributor Jobs](ContributorJobs) for easy contributing tasks.
 
 General Advices
 ---------------
