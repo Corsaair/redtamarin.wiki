@@ -53,7 +53,7 @@ A: no
 **Q: Can I embed a Flash produced SWF file?**  
 ~~A: not with the redshell projectors,~~  
 ~~yes with the Flash Standalone projectors~~  
-A: yes since redshell v0.4.2 with the `Program.start()` calls  
+A: yes since redtamarin v0.4.2 with the `Program.start( "MainClassName" )` method  
 and yes with the Flash Standalone projectors
 
 **Q: Do I need Visual Studio or GCC installed?**  
