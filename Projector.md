@@ -34,8 +34,12 @@ and pre-compiled code can be any ABC or SWF files using the Redtamarin API.
 #### FAQ
 
 **Q: Do I have to compile the AS3 code?**  
-A: yes, if you want to run AS3 without compiling the code  
-see [shell scripts](ShellScript)
+~~A: yes, if you want to run AS3 without compiling the code~~  
+~~see [shell scripts](ShellScript)~~  
+A: no, since redtamarin v0.4.2 you can build projectors with plain text `.as` files
+
+**Q: Can I embed multiple AS files?**  
+A: no, you will have to merge the `.as` files into one file
 
 **Q: Can I embed only one ABC file?**  
 A: yes
@@ -47,8 +51,10 @@ A: yes, by combining them in one SWF file
 A: no
 
 **Q: Can I embed a Flash produced SWF file?**  
-A: not with the redshell projectors,  
-yes with the Flash Standalone projectors
+~~A: not with the redshell projectors,~~  
+~~yes with the Flash Standalone projectors~~  
+A: yes since redshell v0.4.2 with the `Program.start()` calls  
+and yes with the Flash Standalone projectors
 
 **Q: Do I need Visual Studio or GCC installed?**  
 A: no
