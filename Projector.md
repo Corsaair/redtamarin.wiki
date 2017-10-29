@@ -17,6 +17,7 @@ Redtamarin projectors support the following architectures
 
 Other names for "projector"
   - static binary
+  - fat binary
   - one-file binary
   - standalone executable
   - independent executable
@@ -243,7 +244,7 @@ Redtamarin Runtime Support Advanced
 
 Because we own the source code of the runtime we can also change the way a projector is detected.
 
-In the **0.4.1** release we changed the length of the projector header.
+In the **0.4.2** release we changed the length of the projector header.
 
 Now we use `12 bytes` instead of `8 bytes`.
 
@@ -275,6 +276,7 @@ Other languages use more or less the same principle, here a non-exhaustive list 
 | PHP      | [bamcompile](http://www.bambalam.se/bamcompile/) | yes | support only Windows, may need extra DLL |
 | Python   | [py2exe](http://www.py2exe.org/) | yes | support only Windows |
 | Python   | [exxo](https://github.com/mbachry/exxo/) | yes | support only Linux 64-bit (x86_64) |
+| Python   | [pyinstaller](http://www.pyinstaller.org/) | yes |  |
 | Ruby     | [ocra](http://ocra.rubyforge.org/) | yes | support only Windows, may need extra DLL |
 | Ruby     | [RubyScript2Exe](http://www.erikveen.dds.nl/rubyscript2exe/index.html) | yes | support only Windows and Linux, Mac OS X is experimental |
 
