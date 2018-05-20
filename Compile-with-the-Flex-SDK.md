@@ -102,3 +102,50 @@ Also if you want to be able to launch the SWF from Flash Builder itself
 
 With that setting you will not need to manage includes manually
 but you will be only able to produce SWF files, not ABC files.
+
+> **Note:**  
+> This will not take care of SWC dependencies
+> see [Support for 'normal' SWF loading/instantiating](https://github.com/Corsaair/redtamarin/issues/76#issuecomment-277432815)
+
+In Redtamarin v0.4.2 we introduced `Program.start()`.
+
+Here what happen in details:
+
+  - When you build a SWF with MXMLC and that SWF has dependencies in SWC  
+    the resulting SWF will have many `doABC` tags  
+    
+    ```
+    doABC "1"
+    doABC "2"
+    doABC "3"
+    doABC "4"
+    ...
+    ```
+
+  - When you execute your main class it happens in the first `doABC` tag
+
+  - but when your main class depends on other definitions that are defined  
+    in other doABC tags (`doABC "2"`, doABC "3", etc.) following the first `doABC` tag  
+    those other `doABC` tags may not be completely loaded
+
+  - so when your main class try to use one of those definitions it may not be found
+
+What does `Program.start()` do ?
+
+  - it will execute at the very end of the stack of `doABC` tags
+
+  - this ensure that all other `doABC` tags are loaded in memory before they are needed
+
+  - even if your main class is defined in the first `doABC` tag
+    it is only instantiated after the last `doABC` tag has been loaded
+
+  - here the details
+    
+    ```
+    doABC "1" main class definition
+    doABC "2"
+    doABC "3"
+    doABC "4"
+    ...
+    main class instantiation
+    ```
