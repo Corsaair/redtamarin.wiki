@@ -107,7 +107,66 @@ but you will be only able to produce SWF files, not ABC files.
 > This will not take care of SWC dependencies
 > see [Support for 'normal' SWF loading/instantiating](https://github.com/Corsaair/redtamarin/issues/76#issuecomment-277432815)
 
+In Redtamarin 0.4.1 here how you deal with those dependencies
+```as3
+package
+{
+    // all the imports and syntax completion use redtamarin definitions
+    import C.unistd.*;
+    
+    // do not extends Sprite
+    public class Main
+    {
+        public function Main()
+        {
+            trace( "hello world" );
+            trace( "hostname: " + gethostname() );
+        }
+    }
+   
+}
+
+/* Note:
+   you need to create the entry point
+   eg. tell the runtime which class you want run
+*/
+import shell.Program;
+Program.atExit( function():void {
+   new Main(); // the entry point
+} );
+```
+
+<br/>
+
 In Redtamarin v0.4.2 we introduced `Program.start()`.
+
+```as3
+package
+{
+    // all the imports and syntax completion use redtamarin definitions
+    import C.unistd.*;
+    
+    // do not extends Sprite
+    public class Main
+    {
+        public function Main()
+        {
+            trace( "hello world" );
+            trace( "hostname: " + gethostname() );
+        }
+    }
+   
+}
+
+/* Note:
+   you need to create the entry point
+   eg. tell the runtime which class you want run
+*/
+import shell.Program;
+Program.start( "Main" ); // entry point
+```
+
+
 
 Here what happen in details:
 
