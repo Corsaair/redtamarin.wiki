@@ -92,6 +92,7 @@ Mac OS X
 | 10.11    | El Capitan    | yes       | yes       | Intel | 64-bit |
 | 10.12    | Sierra        | yes       | yes       | Intel | 32-bit |
 | 10.12    | Sierra        | yes       | yes       | Intel | 64-bit |
+| 10.13    | High Sierra   | no?       | yes       | Intel | 64-bit |
 
 
 Linux
@@ -99,12 +100,17 @@ Linux
 
 | Linux            | version    | codename         | can build | supported | CPU   | Arch   |
 |------------------|------------|------------------|-----------|-----------|-------|--------|
-| Debian           | 5.0        | Lenny            | yes?      | no        | Intel | 32-bit |
-| Debian           | 6.0        | Squeeze          | yes?      | no        | Intel | 32-bit |
-| Debian           | 7.0        | Wheezy           | yes?      | no*       | Intel | 32-bit |
-| Debian           | 7.0        | Wheezy           | yes?      | no*       | Intel | 64-bit |
-| Debian           | 8.0        | Jessie           | yes?      | yes       | Intel | 32-bit |
-| Debian           | 8.0        | Jessie           | yes?      | yes       | Intel | 64-bit |
+| Debian           |  5.0       | Lenny            | yes?      | no        | Intel | 32-bit |
+| Debian           |  6.0       | Squeeze          | yes?      | no        | Intel | 32-bit |
+| Debian           |  7.0       | Wheezy           | yes?      | no*       | Intel | 32-bit |
+| Debian           |  7.0       | Wheezy           | yes?      | no*       | Intel | 64-bit |
+| Debian           |  8.0       | Jessie           | yes?      | yes       | Intel | 32-bit |
+| Debian           |  8.0       | Jessie           | yes?      | yes       | Intel | 64-bit |
+| Debian           |  9.0       | Stretch          | yes?      | yes       | Intel | 32-bit |
+| Debian           |  9.0       | Stretch          | yes?      | yes       | Intel | 64-bit |
+| Debian           | 10.0       | Buster           | yes?      | yes       | Intel | 32-bit / 64-bit |
+| Debian           | 11.0       | Bullseye         | yes?      | yes       | Intel | 32-bit / 64-bit |
+| Debian           | 12.0       | Bookworm         | yes?      | yes       | Intel | 32-bit / 64-bit |
 | Ubuntu           |  8.04 LTS  | Hardy Heron      | yes?      | no        | Intel | 32-bit |
 | Ubuntu           |  8.10      | Intrepid Ibex    | yes?      | no        | Intel | 32-bit |
 | Ubuntu           |  9.04      | Jaunty Jackalope | yes?      | no        | Intel | 32-bit |
@@ -123,6 +129,10 @@ Linux
 | Ubuntu           | 15.04      | Vivid Vervet     | yes       | yes       | Intel | 32-bit / 64-bit |
 | **Ubuntu**       | **15.10**  | **Wily Werewolf** | **yes**  | **yes**   | **Intel** | **32-bit / 64-bit** |
 | Ubuntu           | 16.04 LTS  | Xenial Xerus     | yes       | yes       | Intel | 32-bit / 64-bit |
+| Ubuntu           | 16.10      | Yakkety Yak      | yes       | yes       | Intel | 32-bit / 64-bit |
+| Ubuntu           | 17.04 LTS  | Zesty Zapus      | yes?      | yes       | Intel | 32-bit / 64-bit |
+| Ubuntu           | 17.10      | Artful Aardvark  | yes?      | yes       | Intel | 32-bit / 64-bit |
+| Ubuntu           | 18.04 LTS  | Bionic Beaver    | yes?      | yes       | Intel | 32-bit / 64-bit |
 | RedHat           | x.y.z      | ???              | yes?      | yes?      | Intel | 32-bit / 64-bit |
 | CentOS           | x.y.z      | ???              | yes?      | yes?      | Intel | 32-bit / 64-bit |
 | Gentoo           | x.y.z      | ???              | ???       | no        | x     | x      |
