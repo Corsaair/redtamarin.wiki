@@ -64,6 +64,11 @@ Windows
 | 10               | NT 10   | yes?      | yes       | intel | 32-bit |
 | 10               | NT 10   | yes?      | yes       | intel | 64-bit |
 
+see:
+  - [Microsoft Windows version history](https://en.wikipedia.org/wiki/Microsoft_Windows_version_history)
+  - [Windows 10 version history](https://en.wikipedia.org/wiki/Windows_10_version_history)
+  - [Windows 10 release information](https://www.microsoft.com/en-us/itpro/windows-10/release-information)
+
 
 Mac OS X
 --------
@@ -93,6 +98,9 @@ Mac OS X
 | 10.12    | Sierra        | yes       | yes       | Intel | 32-bit |
 | 10.12    | Sierra        | yes       | yes       | Intel | 64-bit |
 | 10.13    | High Sierra   | no?       | yes       | Intel | 64-bit |
+
+see:
+  - [macOS version history](https://en.wikipedia.org/wiki/MacOS_version_history)
 
 
 Linux
@@ -139,6 +147,10 @@ Linux
 | Slackware        | x.y.z      | ???              | ???       | no        | x     | x      |
 | SuSE             | x.y.z      | ???              | ???       | no        | x     | x      |
 | Arch             | x.y.z      | ???              | ???       | no        | x     | x      |
+
+see:
+  - [Ubuntu version history](https://en.wikipedia.org/wiki/Ubuntu_version_history)
+  - [Debian version history](https://en.wikipedia.org/wiki/Debian_version_history)
 
 
 Other
