@@ -42,7 +42,7 @@ That said, here a way to use Flash Builder and the Flex SDK:
   2. Install (unzip) the Flex SDK to a path  
      for example: `/sdk/flex/4.6.0/`
   3. Find where is the `playerglobal.swc`  
-     in our example: `/sdk/flex/4.6.0/frameworks/libs/player/playerglobal.swc`
+     in our example: `/sdk/flex/4.6.0/frameworks/libs/player/11.1/playerglobal.swc`
   4. Copy the `redtamarin.swc`  
      and replace `playerglobal.swc` with it
   5. Launch Flash Builder
