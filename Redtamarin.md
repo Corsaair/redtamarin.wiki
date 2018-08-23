@@ -131,14 +131,15 @@ You can use redtamarin to run
 - shell scripts  
   `$ myscript`
 - server-side programs  
-  ```apache
+  
+```apache
 AddHandler cgi-script .abc
 Options +ExecCGI
 
 RewriteEngine On
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteRule ^ index.abc [QSA,L]
-  ```
+```
 
 Those are the tip of iceberg examples, the command-line provide great power to a programmer
 but in general this power come with a price: complexity.
