@@ -81,7 +81,7 @@ test
 | `@see String#charCodeAt()` | method in top level class |
 | `@see String#charCodeAt() String.charCodeAt()` | method in top level class with text description |
 | `@see #someMethod()` | method in same class of see tag |
-| `@see flash.util.#clearInterval()` | package level function |
+| `@see flash.utils.#clearInterval()` | package level function |
 | `@see flash.ui.ContextMenu#customItems` | property in class in different package |
 | `@see C.stdio#EOF` | package level constant |
 | `@see C.stdio#EOF EOF` | package level constant with text description |
