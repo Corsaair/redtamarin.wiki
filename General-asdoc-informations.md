@@ -106,15 +106,37 @@ Metadata
 
 #### [Deprecated]
 
-syntax
+**syntax:**
 ```
-[Deprecated(replacement="something",since="foobar")]
+[Deprecated(message="some reason why",replacement="something",since="foobar")]
 ```
 
-both **replacement** and **since** properties are optional
+  - **message** (optional)  
+    indicate a message for the deprecation
+  - **replacement** (optional)  
+    indicate another `method` or `property` or `class` as a replacement
+  - **since** (optional)  
+    allow to indicate since which version or product or time it is deprecated
+
+<br/>
+
+**notes:**
+
+If you use the **message** argument then you can not use **replacement**.
+
+For **replacement** you can use
+
+  - a method in the same class  
+    `[Deprecated(replacement="otherMethod()")`
+  - a class name (in the same package) followed by a method  
+    `[Deprecated(replacement="MyOtherClass.somethingElse()")`
 
 
-usage
+
+<br/>
+
+**usage:**
+
 ```as3
 [Deprecated]
 var property:String = "foobar;
@@ -125,7 +147,34 @@ will display in the documentation
 <b>Deprecated:</b> Deprecated
 ```
 
+<br/>
 
+```as3
+[Deprecated(message="some reason why")]
+var property:String = "foobar;
+```
+
+will display in the documentation
+```html
+<b>Deprecated:</b> some reason why
+```
+
+<br/>
+
+```as3
+[Deprecated(message="some reason why",since="2018/01/23: ")]
+var property:String = "foobar;
+```
+
+will display in the documentation
+```html
+<b>Deprecated Since</b> 2018/01/23: some reason why
+```
+
+> **Note:**  
+> Yes you will need to manually add the spacing in the **since** argument
+
+<br/>
 
 ```as3
 [Deprecated(replacement="something")]
@@ -137,6 +186,8 @@ will display in the documentation
 <b>Deprecated:</b> Please Use <a href="#something">something</a>
 ```
 
+<br/>
+
 ```as3
 [Deprecated(since="foobar")]
 var property:String = "foobar;
@@ -146,6 +197,8 @@ will display in the documentation
 ```html
 <b>Deprecated Since</b> foobar
 ```
+
+<br/>
 
 ```as3
 [Deprecated(replacement="something",since="foobar")]
