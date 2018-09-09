@@ -137,6 +137,8 @@ For **replacement** you can use
 
 **usage:**
 
+  - no arguments
+
 ```as3
 [Deprecated]
 var property:String = "foobar;
@@ -149,6 +151,8 @@ will display in the documentation
 
 <br/>
 
+  - **message** argument only
+
 ```as3
 [Deprecated(message="some reason why")]
 var property:String = "foobar;
@@ -160,6 +164,8 @@ will display in the documentation
 ```
 
 <br/>
+
+  - **message** and **since** arguments
 
 ```as3
 [Deprecated(message="some reason why",since="2018/01/23: ")]
@@ -176,6 +182,8 @@ will display in the documentation
 
 <br/>
 
+  - **replacement** argument only
+
 ```as3
 [Deprecated(replacement="something")]
 var property:String = "foobar;
@@ -188,6 +196,8 @@ will display in the documentation
 
 <br/>
 
+  - **since** argument only
+
 ```as3
 [Deprecated(since="foobar")]
 var property:String = "foobar;
@@ -199,6 +209,8 @@ will display in the documentation
 ```
 
 <br/>
+
+  - **message** and **since** arguments
 
 ```as3
 [Deprecated(replacement="something",since="foobar")]
