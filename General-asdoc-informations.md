@@ -210,7 +210,7 @@ will display in the documentation
 
 <br/>
 
-  - **message** and **since** arguments
+  - **replacement** and **since** arguments
 
 ```as3
 [Deprecated(replacement="something",since="foobar")]
