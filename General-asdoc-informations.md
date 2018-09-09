@@ -99,3 +99,62 @@ Undocumented Tags
 #### @langversion _text_
 
 #### @playerversion _name_ _[text]_
+
+
+Metadata
+--------
+
+#### [Deprecated]
+
+syntax
+```
+[Deprecated(replacement="something",since="foobar")]
+```
+
+both **replacement** and **since** properties are optional
+
+
+usage
+```as3
+[Deprecated]
+var property:String = "foobar;
+```
+
+will display in the documentation
+```html
+<b>Deprecated:</b> Deprecated
+```
+
+
+
+```as3
+[Deprecated(replacement="something")]
+var property:String = "foobar;
+```
+
+will display in the documentation
+```html
+<b>Deprecated:</b> Please Use <a href="#something">something</a>
+```
+
+```as3
+[Deprecated(since="foobar")]
+var property:String = "foobar;
+```
+
+will display in the documentation
+```html
+<b>Deprecated Since</b> foobar
+```
+
+```as3
+[Deprecated(replacement="something",since="foobar")]
+var property:String = "foobar;
+```
+
+will display in the documentation
+```html
+<b>Deprecated Since</b> foobar: Please Use <a href="#something">something</a>
+```
+
+
