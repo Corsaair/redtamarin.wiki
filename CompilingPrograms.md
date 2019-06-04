@@ -202,6 +202,8 @@ package
 new Program();
 ```
 
+> In fact, compc also allows such freedom with the `--include-sources` option; e.g., `$ acompc --include-sources src` takes every .as under `src` and puts no restriction on every script. However, because it produces a unified DoABC SWF-tag, Red Tamarin interpreter may crash.
+
 ### 4. ASC will not merge dependencies for you
 
 With MXMLC, if you use some SWC libraries and then compile a SWF,
